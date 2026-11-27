@@ -1,6 +1,6 @@
 # Toddler Arcade
 
-Calm little games for small people, in a single HTML file. Twenty-nine games for letters, phonics, numbers, colours, shapes and gentle play, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong". No frameworks, no build step, no tracking.
+Calm little games for small people, in a single HTML file. Thirty games for letters, phonics, numbers, colours, shapes and gentle play, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong". No frameworks, no build step, no tracking.
 
 The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
 
@@ -66,12 +66,13 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Trace Numbers](https://shanemc92.github.io/toddler-arcade/#trace-numbers) | Trace 1 to 10 (or 1 to 5). |
 | [Feed the Monster](https://shanemc92.github.io/toddler-arcade/#feed-the-monster) | "Can you give me 4 bananas, please?" Count food into a friendly monster. |
 
-### Colours & shapes (7)
+### Colours & shapes (8)
 
 | Game | What it is |
 |---|---|
 | [Colour Hunt](https://shanemc92.github.io/toddler-arcade/#colour-hunt) | Find the balloon in each colour. |
 | [Shape Sorter](https://shanemc92.github.io/toddler-arcade/#shape-sorter) | Drag each shape into its hole, or tap it and then tap the hole. |
+| [Find the Shape](https://shanemc92.github.io/toddler-arcade/#find-the-shape) | "Can you find the circle?" Look-alikes (circle and oval, square and rectangle or diamond) never appear together. With 2 answers it sticks to circle, square, triangle, star and heart. |
 | [Mix Colours](https://shanemc92.github.io/toddler-arcade/#mix-colours) | Pour two paints into the bowl and see what they make. |
 | [What Comes Next?](https://shanemc92.github.io/toddler-arcade/#what-comes-next) | Finish the pattern. Starts with AB, then mixes in AAB, ABB and ABC. |
 | [Big or Small](https://shanemc92.github.io/toddler-arcade/#big-or-small) | Tap the big one, or the small one. |

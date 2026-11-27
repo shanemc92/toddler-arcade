@@ -96,9 +96,9 @@ html:not(.calm) .logo i{animation:hop 4.8s ease-in-out infinite;animation-delay:
 .tiles-w{flex:1;min-height:0;display:grid;place-items:center;padding:6px 14px 18px}
 .tiles{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-content:center}
 .tile{width:var(--cell);height:var(--cell);border:0;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent),var(--lift);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:8%;transition:transform .15s}
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:calc(var(--cell)*.08);transition:transform .15s}
 .tile:active{transform:translateY(3px) scale(.98)}
-.tile .ic{font-size:calc(var(--cell)*.4);line-height:1;display:grid;place-items:center;height:calc(var(--cell)*.5);width:100%;flex:0 0 auto}
+.tile .ic{font-size:calc(var(--cell)*.4);line-height:1;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;height:calc(var(--cell)*.5);width:100%;flex:0 0 auto;white-space:nowrap}
 .tile .ic.abc{font-size:calc(var(--cell)*.34);color:var(--ink)}
 .tile .ic svg{height:100%;width:auto}
 .tile b{flex:0 0 auto;font-size:clamp(13px,calc(var(--cell)*.105),20px);font-weight:800;line-height:1.1;text-align:center;color:var(--ink)}
@@ -1500,6 +1500,31 @@ game('colours', 'Shape Sorter', () => { const e = s('svg', { viewBox: '0 0 120 1
     if (ctx.alive) roundWon(ctx, trail, round);
   }
   round();
+});
+
+/* "Can you find the circle?" Look-alikes (circle and oval, square and rectangle or diamond) never share a round, like b and d in Find the Letter. */
+const ALIKE = { circle: ['oval'], oval: ['circle'], square: ['rectangle', 'diamond'], rectangle: ['square'], diamond: ['square'] };
+game('colours', 'Find the Shape', () => s('svg', { viewBox: '0 0 120 108', 'aria-hidden': 'true' },
+  s('path', { d: 'M78 72 104 98', fill: 'none', stroke: '#a98467', 'stroke-width': 12, 'stroke-linecap': 'round' }),
+  s('circle', { cx: 52, cy: 46, r: 36, fill: '#ddedfa', stroke: '#6ea7da', 'stroke-width': 8 }),
+  s('g', { transform: 'translate(33 25) scale(.38)' }, s('path', { d: SHAPES.heart.d, fill: '#ef8b7f' }))), (el, ctx) => {
+  const COLS = ['#ef8b7f', '#6ea7da', '#efbd45', '#86c08f', '#b49ddc', '#f06292'];
+  const pool = S.choices >= 3 ? SHAPE_KEYS : SHAPE_KEYS.slice(0, 5), deck = makeDeck(pool), nm = k => SHAPES[k].name;
+  quiz(el, ctx, {
+    grid: { max: 210 },
+    round() {
+      const k = deck(), cols = shuffle(COLS.slice());
+      const others = sample(pool.filter(x => x !== k && !(ALIKE[k] || []).includes(x)), S.choices - 1);
+      return {
+        prompt: [`Find the ${nm(k)}`, `Can you find the ${nm(k)}?`],
+        options: shuffle([k, ...others]).map((x, i) => ({ value: x, node: shapeSvg(x, cols[i % cols.length], 'rgba(59,53,80,.22)', 2.5), label: nm(x) })),
+        answer: k,
+        right: () => `${praise()} That's the ${nm(k)}.`,
+        wrong: o => `That's the ${nm(o.value)}. Can you find the ${nm(k)}?`
+      };
+    },
+    onRight(o) { fx(o.el.firstChild, [{ transform: 'scale(1)' }, { transform: 'scale(1.2) rotate(6deg)' }, { transform: 'scale(1)' }], 520); }
+  });
 });
 
 game('colours', 'Mix Colours', '🎨', (el, ctx) => {
