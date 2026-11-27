@@ -88,7 +88,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Bath Time](https://shanemc92.github.io/toddler-arcade/#bath-time) | Rub the mud off a muddy animal. |
 | [Peekaboo](https://shanemc92.github.io/toddler-arcade/#peekaboo) | Watch an animal hide behind a bush, then find it. |
 | [Memory Match](https://shanemc92.github.io/toddler-arcade/#memory-match) | Turn over the cards and find the pairs. |
-| [Fish Tank](https://shanemc92.github.io/toddler-arcade/#fish-tank) | Tap the water to feed the fish. |
+| [Fish Tank](https://shanemc92.github.io/toddler-arcade/#fish-tank) | Tap the water to feed the fish. A different crowd of painted fish, a puffer, a turtle or an octopus, and a jellyfish live in the tank each visit, and every so often a big, smiley, friendly shark swims past (tap it for a giggle and a roll). |
 | [Coffee Machine](https://shanemc92.github.io/toddler-arcade/#coffee-machine) | An animal asks for a drink with a topping ("a hot chocolate with marshmallows"). Press the right button, watch the cup fill, add the topping and serve it. Four customers earn a sticker. |
 | [Cooking](https://shanemc92.github.io/toddler-arcade/#cooking) | Make soup, pizza, salad, a smoothie, a sandwich, pancakes or a cake. Add the three ingredients the recipe card shows, one at a time, then tap to cook it and the finished dish appears. Three dishes earn a sticker. |
 
@@ -97,7 +97,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | Game | What it is |
 |---|---|
 | [Xylophone](https://shanemc92.github.io/toddler-arcade/#xylophone) | Eight bars to play. Or pick Twinkle Twinkle, Mary Had a Little Lamb or Row, Row, Row Your Boat, and every tap plays the next note of the song. |
-| [Drums](https://shanemc92.github.io/toddler-arcade/#drums) | Six big pads: crash and hi-hat cymbals, two toms, a snare and a bass drum. Every finger sounds, so two hands can bang at once. |
+| [Drums](https://shanemc92.github.io/toddler-arcade/#drums) | A proper drum kit: bass drum, snare, three toms, hi-hat and a crash cymbal. Every finger sounds, so two hands can bang at once, and sliding a finger across the kit rolls over the drums. |
 | [Synth](https://shanemc92.github.io/toddler-arcade/#synth) | Slide a finger across eight colours to make a held note that glides (up to four fingers at once). Pick a sound: organ, robot, space or buzzy bee. The notes are a pentatonic scale, so anything sounds tuneful. |
 | [Who Says Moo?](https://shanemc92.github.io/toddler-arcade/#who-says-moo) | Which animal makes that sound? |
 
@@ -106,7 +106,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | Game | What it is |
 |---|---|
 | [Fire Rescue](https://shanemc92.github.io/toddler-arcade/#fire-rescue) | Fires start in the windows. Hold a finger on one and the fire engine sprays it until it is out. Five fires put out earn a sticker. |
-| [Ghost Catcher](https://shanemc92.github.io/toddler-arcade/#ghost-catcher) | Ghosts pop up out of holes. Touch one with the green laser and drag it, wiggling, into the ghost trap. Ghosts that are left alone just sink back down. Five ghosts caught earn a sticker. |
+| [Ghost Catcher](https://shanemc92.github.io/toddler-arcade/#ghost-catcher) | Ghosts fade in and out of the night sky at random. Touch one with the green laser and drag it, wiggling, into the ghost trap. Ghosts that are left alone just fade away again. Five ghosts caught earn a sticker. |
 | [Fruit Slice](https://shanemc92.github.io/toddler-arcade/#fruit-slice) | Fruit floats up slowly. Swipe through it to slice it in two, with juice and its name said aloud. Eight slices earn a sticker. |
 | [Race Car](https://shanemc92.github.io/toddler-arcade/#race-car) | Touch the left or right of the road to steer the car between three lanes, around cones, rocks and wandering sheep and cows. A bump only slows the car down. Reach the chequered flag for a sticker. |
 
