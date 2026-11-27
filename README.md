@@ -1,6 +1,6 @@
 # Toddler Arcade
 
-Calm little games for small people, in a single HTML file. Forty-six games for letters, phonics, numbers, colours, shapes, music, gentle play, first science and building, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong". No frameworks, no build step, no tracking.
+Calm little games for small people, in a single HTML file. Forty-seven games for letters, phonics, numbers, colours, shapes, music, gentle play, first science and building, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong". No frameworks, no build step, no tracking.
 
 The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
 
@@ -12,7 +12,7 @@ The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
 
 - **Spoken, not written.** A three-year-old can't read, so every prompt is read aloud by the device's own text-to-speech ("Can you find bee?"). The words also show as a caption for grown-ups, and the speaker button says the last thing again.
 - **Pictures and big buttons.** Eight big doors (Letters, Numbers, Colours & shapes, Play, Music & sounds, Action, Science, Build & code) lead to 3 to 8 games each. Every button is sized for small fingers.
-- **No losing.** A wrong tap gets a soft wobble and the answer said out loud ("That's dee. Can you find bee?"). After two misses the right answer gently glows. No timers, scores or lives. Even the Action games can't be lost: a fire never grows, a ghost only sinks back into its hole, fruit that is missed just falls, and a bump in Race Car only slows the car. The Science and Build games can't be lost either: a tower can always be knocked down and built again, a marble that misses just rolls back, a cup that is too full pours out, and a wrong turn only sends the bee home.
+- **No losing.** A wrong tap gets a soft wobble and the answer said out loud ("That's dee. Can you find bee?"). After two misses the right answer gently glows. No timers, scores or lives. Even the Action games can't be lost: a fire never grows, a ghost only sinks back into its hole, fruit that is missed just falls, a bump in Race Car only slows the car, and the aliens in Space Blasters never reach the rocket. The Science and Build games can't be lost either: a tower can always be knocked down and built again, a marble that misses just rolls back, a cup that is too full pours out, and a wrong turn only sends the bee home.
 - **Calm by design.** Soft colours, soft sounds and slow movement. No flashing, tickets, streaks or prizes. The Action games move more, but only in slow arcs and soft sounds. Five right answers (or five fires out, five ghosts caught, eight fruits sliced, a finished race, three dishes cooked, five cups filled, three plants grown and so on) fill a row of dots and earn a sticker, then the game stops and waits for **Again**, which gives you a natural point to stop. The music games have no end: they are for playing with.
 - **Calm mode.** Cuts the movement right down (the Action games run slower, with fewer sparkles). It starts on if the device asks for reduced motion.
 - **Guards for little hands.** Leaving a game needs a one-second hold on the house button (you can switch that off), and settings need a two-second hold on the cog. Long-press menus and pinch zoom are blocked. To lock the device to the app, use Guided Access on iPhone and iPad or Screen pinning on Android.
@@ -101,7 +101,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Synth](https://shanemc92.github.io/toddler-arcade/#synth) | Slide a finger across eight colours to make a held note that glides (up to four fingers at once). Pick a sound: organ, robot, space or buzzy bee. The notes are a pentatonic scale, so anything sounds tuneful. |
 | [Who Says Moo?](https://shanemc92.github.io/toddler-arcade/#who-says-moo) | Which animal makes that sound? |
 
-### Action (4)
+### Action (5)
 
 | Game | What it is |
 |---|---|
@@ -109,6 +109,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Ghost Catcher](https://shanemc92.github.io/toddler-arcade/#ghost-catcher) | Ghosts fade in and out of the night sky at random. Touch one with the green laser and drag it, wiggling, into the ghost trap. Ghosts that are left alone just fade away again. Five ghosts caught earn a sticker. |
 | [Fruit Slice](https://shanemc92.github.io/toddler-arcade/#fruit-slice) | Fruit floats up slowly. Swipe through it to slice it in two, with juice and its name said aloud. Eight slices earn a sticker. |
 | [Race Car](https://shanemc92.github.io/toddler-arcade/#race-car) | Touch the left or right of the road to steer the car between three lanes, around cones, rocks and wandering sheep and cows. A bump only slows the car down. Reach the chequered flag for a sticker. |
+| [Space Blasters](https://shanemc92.github.io/toddler-arcade/#space-blasters) | A gentle take on the arcade classic. Slide a finger to move the rocket and hold to zap rows of pixel aliens as they march from side to side. They never drop anything and never come near the rocket, and each one pops into stars. Three waves earn a sticker. Arrow keys and space work too. |
 
 ### Science (5)
 

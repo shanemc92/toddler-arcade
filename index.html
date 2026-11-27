@@ -4608,6 +4608,127 @@ game('science', 'Magnets', '🧲', (el, ctx) => {
   });
 });
 
+/* =====================================================================
+   Space Blasters: a gentle take on the arcade classic. The aliens march
+   side to side and drift up and down, but they never drop anything and
+   never reach the rocket. Slide to move, hold to zap.
+   ===================================================================== */
+const INV_SPRITES = [
+  [['..#.....#..', '...#...#...', '..#######..', '.##.###.##.', '###########', '#.#######.#', '#.#.....#.#', '...##.##...'],
+   ['..#.....#..', '#..#...#..#', '#.#######.#', '###.###.###', '###########', '.#########.', '..#.....#..', '.#.......#.']],
+  [['...##...', '..####..', '.######.', '##.##.##', '########', '..#..#..', '.#.##.#.', '#.#..#.#'],
+   ['...##...', '..####..', '.######.', '##.##.##', '########', '.#.##.#.', '#......#', '.#....#.']],
+  [['....####....', '.##########.', '############', '###..##..###', '############', '...##..##...', '..##.##.##..', '##........##'],
+   ['....####....', '.##########.', '############', '###..##..###', '############', '..###..###..', '.##..##..##.', '..##....##..']]
+];
+const INV_COL = ['#7fd6a0', '#c4a8f0', '#f6b26b'];
+
+game('action', 'Space Blasters', '👾', (el, ctx) => {
+  const WAVES = [[2, 4], [3, 4], [3, 5]];
+  const box = h('div', { class: 'play-box' }), trail = makeTrail(WAVES.length);
+  el.append(box, h('div', { class: 'pt' }, trail.el));
+  const C = fillCanvas(ctx, box, () => {}), g = C.g;
+  const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.6, p: Math.random() * 6 }));
+  const keys = { L: 0, R: 0, F: 0 }, shots = [], parts = [];
+  let t = 0, u = 50, wave = 0, aliens = [], total = 1, fx = 0, fy = 0, dir = 1, vdir = 1, enter = 0, shipF = .5, tF = .5, held = false, moved = false, fireT = 0, state = 'play', idle = 0;
+  const SX = 1.7, SY = 1.35;   // cell size of the fleet, in u
+  function lay() { const W = C.W, H = C.H; u = clamp(Math.min(W / 9.5, H / 8.5), 22, 64); }
+  function newWave() {
+    const [rows, cols] = WAVES[wave]; aliens = [];
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) aliens.push({ r, c, type: (r + wave) % 3, bob: Math.random() * 6, pop: 0 });
+    lay(); total = aliens.length; dir = Math.random() < .5 ? 1 : -1; vdir = 1; enter = 0; state = 'play'; shots.length = 0; fx = (C.W - cols * SX * u) / 2; fy = -3.6 * u;
+    UI.prompt('Zap the aliens!', wave === 0 ? 'Zap the aliens! Slide your finger to move the rocket, and hold to zap.' : 'More aliens! Zap them!');
+  }
+  const fleetBox = () => {
+    let c0 = 99, c1 = -1, r0 = 99, r1 = -1;
+    for (const a of aliens) { c0 = Math.min(c0, a.c); c1 = Math.max(c1, a.c); r0 = Math.min(r0, a.r); r1 = Math.max(r1, a.r); }
+    return { c0, c1, r0, r1 };
+  };
+  const apos = a => [fx + (a.c + .5) * SX * u, fy + (a.r + .5) * SY * u];
+  function fire() {
+    if (state !== 'play' || shots.length >= 5) return;
+    shots.push({ x: shipF * C.W, y: C.H - 2.0 * u }); Sound.tone(900, .12, 'square', .03, { slide: -520 });
+  }
+  const aim = e => { const [x] = localXY(C.cv, e); tF = clamp(x / C.W, .06, .94); moved = true; };
+  onDrag(ctx, C.cv, { down: e => { aim(e); held = true; if (fireT < .2) { fire(); fireT = .42; } }, move: aim, up: () => { held = false; } });
+  ctx.on(window, 'keydown', e => { if (e.key === 'ArrowLeft') keys.L = 1; else if (e.key === 'ArrowRight') keys.R = 1; else if (e.key === ' ') { keys.F = 1; e.preventDefault(); } });
+  ctx.on(window, 'keyup', e => { if (e.key === 'ArrowLeft') keys.L = 0; else if (e.key === 'ArrowRight') keys.R = 0; else if (e.key === ' ') keys.F = 0; });
+  function pop(a, x, y) {
+    Sound.pop(.7 + a.type * .35); Sound.tone(700 + a.type * 160, .12, 'triangle', .05, { slide: 260 });
+    const n = calmNow() ? 4 : 9; for (let i = 0; i < n; i++) { const an = Math.random() * TAU, sp = 60 + Math.random() * 150; parts.push({ x, y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 40, life: .6 + Math.random() * .4, c: i % 3 ? INV_COL[a.type] : '#ffe27a', star: i % 3 === 0 }); }
+  }
+  async function won() {
+    state = 'won'; Sound.chime(); cheer(box, true); const full = trail.add();
+    UI.say(`${praise()} All the aliens popped!`); await ctx.wait(calmNow() ? 1500 : 2200); if (!ctx.alive) return;
+    if (full) finale(ctx, { again: () => { trail.reset(); wave = 0; newWave(); }, text: 'Hooray! You zapped all the aliens. Tap again to play more.' }); else { wave++; newWave(); }
+  }
+  function sprite(type, x, y, w, frame, col) {
+    const sp = INV_SPRITES[type][frame], cols = sp[0].length, cs = w / cols, rows = sp.length;
+    g.fillStyle = col; const x0 = x - w / 2, y0 = y - rows * cs / 2;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (sp[r][c] === '#') g.fillRect(x0 + c * cs - .4, y0 + r * cs - .4, cs + .8, cs + .8);
+  }
+  newWave();
+  ctx.loop(dt => {
+    const s = Math.min(dt, 50) / 1000, W = C.W, H = C.H; t += s; lay();
+    const calm = calmNow(), shipY = H - 1.0 * u;
+    /* the rocket: finger, or the arrow keys */
+    if (keys.L || keys.R) { tF = clamp(tF + (keys.R - keys.L) * s * .7, .06, .94); moved = true; }
+    shipF += (tF - shipF) * Math.min(1, s * 14);
+    fireT -= s; if ((held || keys.F) && fireT <= 0 && state === 'play') { fire(); fireT = .42; }
+    idle = moved ? 0 : idle + s;
+    /* the fleet: side to side, a little lower each time, then back up. It never gets near the rocket. */
+    if (state === 'play' || state === 'won') {
+      enter = Math.min(1, enter + s * .9); const k = 1 - Math.pow(1 - enter, 3);
+      if (aliens.length) {
+        const b = fleetBox(), cellW = SX * u;
+        const speed = u * (calm ? .55 : .9) * (1 + .5 * (1 - aliens.length / total)) * k;
+        fx += dir * speed * s;
+        const l2 = fx + b.c0 * cellW + (cellW - 1.25 * u) / 2, r2 = fx + (b.c1 + 1) * cellW - (cellW - 1.25 * u) / 2, m = .35 * u;
+        if (l2 < m) { fx += m - l2; dir = 1; fy += vdir * .4 * u * (enter >= 1 ? 1 : 0); }
+        else if (r2 > W - m) { fx -= r2 - (W - m); dir = -1; fy += vdir * .4 * u * (enter >= 1 ? 1 : 0); }
+        const topY = fy + b.r0 * SY * u, botY = fy + (b.r1 + 1) * SY * u;
+        if (botY > Math.min(shipY - 2.2 * u, H * .62)) vdir = -1; else if (topY < 1.0 * u) vdir = 1;
+      }
+      if (enter < 1) { fy += (1.2 * u - fy) * Math.min(1, s * 3); if (fy < -4 * u) fy = -4 * u; }
+    }
+    if (aliens.length === 0 && state === 'play') won();
+    for (const a of aliens) a.bob += s;
+    /* shots */
+    for (const sh of shots) {
+      sh.y -= u * 10.5 * s; if (sh.y < -u) { sh.dead = true; continue; }
+      for (let i = 0; i < aliens.length; i++) { const a = aliens[i], [ax, ay] = apos(a); if (Math.abs(sh.x - ax) < .72 * u && Math.abs(sh.y - ay) < .55 * u) { pop(a, ax, ay); aliens.splice(i, 1); sh.dead = true; break; } }
+    }
+    for (let i = shots.length - 1; i >= 0; i--) if (shots[i].dead) shots.splice(i, 1);
+    for (const p of parts) { p.x += p.vx * s; p.y += p.vy * s; p.vy += 220 * s; p.life -= s; }
+    while (parts.length && parts[0].life <= 0) parts.shift();
+
+    /* ---- draw ---- */
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1e1b4d'); bg.addColorStop(.7, '#3a2d78'); bg.addColorStop(1, '#5a3f93'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    for (const st of stars) { const y = ((st.y * H + (calm ? 0 : t * 6 * st.r)) % H); g.globalAlpha = .45 + .45 * Math.sin(t * 1.8 + st.p) * (calm ? .3 : 1); g.fillStyle = '#fff'; g.beginPath(); g.arc(st.x * W, y, st.r, 0, TAU); g.fill(); }
+    g.globalAlpha = 1;
+    /* a little planet along the bottom */
+    const pg = g.createRadialGradient(W / 2, H + u * 2, u, W / 2, H + u * 2, Math.max(W * .8, u * 6)); pg.addColorStop(0, '#6ad6c4'); pg.addColorStop(1, '#3f9fa8');
+    g.fillStyle = pg; g.beginPath(); g.ellipse(W / 2, H + u * 3.4, W * .75, u * 4.1, 0, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.18)'; for (const [cx, cy, r] of [[.2, 1.0, .5], [.62, 1.35, .35], [.82, .75, .28]]) { g.beginPath(); g.arc(W * cx, H + u * cy - u * .25, u * r, 0, TAU); g.fill(); }
+    /* the aliens */
+    const fr = Math.floor(t * 2.2) % 2;
+    for (const a of aliens) { const [ax, ay] = apos(a); sprite(a.type, ax, ay + Math.sin(a.bob * 3) * u * .04, 1.25 * u, fr, INV_COL[a.type]); }
+    /* zaps */
+    for (const sh of shots) { g.fillStyle = 'rgba(255,230,120,.35)'; rrect(g, sh.x - u * .13, sh.y - u * .2, u * .26, u * .9, u * .13); g.fill(); g.fillStyle = '#ffe27a'; rrect(g, sh.x - u * .07, sh.y - u * .3, u * .14, u * .62, u * .07); g.fill(); }
+    /* the rocket */
+    const sx = shipF * W, S = u * .62, wob = !moved && idle > 4 && !calm ? Math.sin(t * 5) * u * .12 : 0;
+    g.save(); g.translate(sx + wob, shipY);
+    g.fillStyle = '#ffb347'; g.beginPath(); g.ellipse(0, S * 1.15, S * .26, S * (.45 + Math.sin(t * 28) * .12 + (held ? .25 : 0)), 0, 0, TAU); g.fill(); g.fillStyle = '#fff1a8'; g.beginPath(); g.ellipse(0, S * 1.0, S * .13, S * .3, 0, 0, TAU); g.fill();
+    g.fillStyle = '#ef6f6c'; g.beginPath(); g.moveTo(-S * .5, S * .2); g.lineTo(-S * 1.0, S * .95); g.lineTo(-S * .4, S * .8); g.closePath(); g.fill(); g.beginPath(); g.moveTo(S * .5, S * .2); g.lineTo(S * 1.0, S * .95); g.lineTo(S * .4, S * .8); g.closePath(); g.fill();
+    g.fillStyle = '#f4f1ff'; g.beginPath(); g.moveTo(0, -S * 1.35); g.bezierCurveTo(S * .65, -S * .8, S * .62, S * .35, S * .5, S * .85); g.lineTo(-S * .5, S * .85); g.bezierCurveTo(-S * .62, S * .35, -S * .65, -S * .8, 0, -S * 1.35); g.fill();
+    g.fillStyle = '#ef6f6c'; g.beginPath(); g.moveTo(0, -S * 1.35); g.bezierCurveTo(S * .3, -S * 1.1, S * .42, -S * .85, S * .46, -S * .62); g.lineTo(-S * .46, -S * .62); g.bezierCurveTo(-S * .42, -S * .85, -S * .3, -S * 1.1, 0, -S * 1.35); g.fill();
+    g.fillStyle = '#6ea7da'; g.beginPath(); g.arc(0, -S * .1, S * .27, 0, TAU); g.fill(); g.strokeStyle = '#3b3550'; g.lineWidth = Math.max(1.5, S * .08); g.stroke(); g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(-S * .08, -S * .18, S * .08, 0, TAU); g.fill();
+    g.restore();
+    for (const p of parts) { g.globalAlpha = clamp(p.life * 2, 0, 1); g.fillStyle = p.c; if (p.star) { g.font = `${Math.round(u * .32)}px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('⭐', p.x, p.y); } else { g.beginPath(); g.arc(p.x, p.y, u * .09, 0, TAU); g.fill(); } }
+    g.globalAlpha = 1;
+  });
+});
+
 /* ---------- door art ---------- */
 const DOOR_ART = {
   science: ICO.science,
