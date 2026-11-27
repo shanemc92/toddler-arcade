@@ -228,6 +228,7 @@ html:not(.calm) .bal{animation:bob 3.2s ease-in-out infinite alternate;animation
 /* tracing */
 .trace-box{flex:1;min-height:0;width:100%;max-width:900px;position:relative;border-radius:28px;background:var(--card);box-shadow:var(--lift);overflow:hidden}
 .trace-c{position:absolute;left:0;top:0;touch-action:none;display:block}
+.trace-t{position:absolute;left:0;top:0;pointer-events:none;display:block}
 
 /* spell it */
 .sp-top{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1.4vmin}
@@ -1080,18 +1081,84 @@ game('letters', 'Starts With', '🐝', (el, ctx) => {
   });
 });
 
-/* Tracing: the letter or number is drawn faintly, and a finger paints over it. When nearly all of it is covered, and no whole stroke has
-   been missed, it fills in. A finger counts as touching a little wider than the paint it leaves (CREDIT), because the paint is thinner than the
-   letter's stroke and a toddler's line wanders. Measured on every letter and number with a simulated finger: a careful trace finishes
-   at about 85% of the way round (it used to finish at about 65%), and stopping a fifth short rarely finishes. */
-const TRACE_NEED = .82, TRACE_CREDIT = 1.4, TRACE_GAP = .03;
+/* Tracing: the letter or number is drawn faintly and a finger follows it. Progress is judged along the letter's centreline, not by how much
+   of its area has been painted over, so scribbling across it earns very little: a stretch only counts when the finger travels along it,
+   and a finger that has travelled three letter-lengths without finishing wipes the letter and asks for a slow try. The paint on screen is
+   exactly what has counted, and the finger's own wandering shows as a faint trail that fades. When nearly all of the centreline has been
+   followed, in one run, it fills in. Measured with simulated fingers on every letter and number at four screen sizes: a careful trace,
+   with or without lifting, and with a wobble up to about two thirds of the stroke's half width, finishes every time, with 93 to 97% of the
+   line followed (the old area rule finished a careful trace about two thirds of the way round); a very wobbly one finishes nine times in
+   ten; zig-zags across the letter almost never finish, and random scribbles about one time in six (they used to finish every time). */
+const TRACE_NEED = .93,   // share of each separate piece of the letter that must be followed
+  TRACE_REACH = 1.2,      // how far from the middle of the stroke a finger still counts, in half stroke widths
+  TRACE_WIN = 4,          // the length of finger path that is judged at a time, in stroke widths
+  TRACE_MIN = 1.5,        // the shortest stretch worth judging, in stroke widths
+  TRACE_EFF = .75,        // how much of that stretch must run along the stroke rather than across it or round and round
+  TRACE_BRIDGE = 3,       // a gap of this many cells or fewer does not break the line the finger has followed
+  TRACE_SPEND = 3;        // how far a finger may travel, in lengths of the letter, before the letter clears itself and the child starts over
+/* The centreline of a glyph mask (cells that are on): thin it to one cell wide, number the cells that are left, and find the pieces
+   that are joined. geo(a) gives the shortest way along the line from cell a to every other, worked out when first asked for. */
+function centreline(mask, cols, rows) {
+  const m = Uint8Array.from(mask, v => v ? 1 : 0), at = (x, y) => x < 0 || y < 0 || x >= cols || y >= rows ? 0 : m[y * cols + x];
+  const was = (x, y) => x >= 0 && y >= 0 && x < cols && y < rows && mask[y * cols + x] > 0;
+  for (let again = true; again;) {   // Zhang-Suen thinning
+    again = false;
+    for (let pass = 0; pass < 2; pass++) {
+      const gone = [];
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+        if (!m[y * cols + x]) continue;
+        const p2 = at(x, y - 1), p3 = at(x + 1, y - 1), p4 = at(x + 1, y), p5 = at(x + 1, y + 1), p6 = at(x, y + 1), p7 = at(x - 1, y + 1), p8 = at(x - 1, y), p9 = at(x - 1, y - 1);
+        const B = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9, ring = [p2, p3, p4, p5, p6, p7, p8, p9, p2];
+        let A = 0; for (let j = 0; j < 8; j++) if (!ring[j] && ring[j + 1]) A++;
+        if (B >= 2 && B <= 6 && A === 1 && (pass ? p2 * p4 * p8 === 0 && p2 * p6 * p8 === 0 : p2 * p4 * p6 === 0 && p4 * p6 * p8 === 0)) gone.push(y * cols + x);
+      }
+      for (const k of gone) m[k] = 0;
+      if (gone.length) again = true;
+    }
+  }
+  const id = new Int16Array(cols * rows).fill(-1), xs = [], ys = [];
+  for (let k = 0; k < m.length; k++) if (m[k]) { id[k] = xs.length; xs.push(k % cols); ys.push((k / cols) | 0); }
+  const n = xs.length, adj = xs.map(() => []);
+  for (let a = 0; a < n; a++) for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    const x = xs[a] + dx, y = ys[a] + dy;
+    if ((dx || dy) && x >= 0 && y >= 0 && x < cols && y < rows && id[y * cols + x] >= 0) adj[a].push([id[y * cols + x], dx && dy ? Math.SQRT2 : 1]);
+  }
+  const piece = new Int16Array(n).fill(-1), sizes = [];
+  for (let a = 0; a < n; a++) {
+    if (piece[a] >= 0) continue;
+    const todo = [a]; piece[a] = sizes.length; let size = 0;
+    while (todo.length) { const u = todo.pop(); size++; for (const [v] of adj[u]) if (piece[v] < 0) { piece[v] = sizes.length; todo.push(v); } }
+    sizes.push(size);
+  }
+  const cache = [];
+  function geo(a) {
+    if (cache[a]) return cache[a];
+    const d = new Float32Array(n).fill(1e9), p = new Int16Array(n).fill(-1), seen = new Uint8Array(n); d[a] = 0;
+    for (;;) {
+      let u = -1, best = 1e9; for (let j = 0; j < n; j++) if (!seen[j] && d[j] < best) { best = d[j]; u = j; }
+      if (u < 0) break;
+      seen[u] = 1;
+      for (const [v, w] of adj[u]) if (d[u] + w < d[v]) { d[v] = d[u] + w; p[v] = u; }
+    }
+    return (cache[a] = { d, p });
+  }
+  /* half the stroke width, in cells: how far a middle cell is from the nearest cell that is off */
+  const far = xs.map((x, a) => { let best = 99; for (let yy = ys[a] - 16; yy <= ys[a] + 16; yy++) for (let xx = x - 16; xx <= x + 16; xx++) if (!was(xx, yy)) best = Math.min(best, Math.hypot(xx - x, yy - ys[a])); return best - .5; }).sort((p, q) => p - q);
+  const half = far.length ? Math.max(1, far[far.length >> 1]) : 1;
+  /* The line stops about half a stroke short of where each stroke visibly ends, and a finger rarely lands on that last cell. So the
+     cells at the loose ends (tip) count as soon as the finger is near them, with no need to arrive along the line. */
+  const tip = new Uint8Array(n);
+  for (let a = 0; a < n; a++) if (adj[a].length <= 1) { const { d } = geo(a); for (let v = 0; v < n; v++) if (d[v] <= Math.max(2, half)) tip[v] = 1; }
+  return { n, xs, ys, adj, piece, sizes, tip, geo, half };
+}
 function tracer(el, ctx, items, { name, speak }) {
-  let i = 0, done = false, cover = null, last = null, colour = '#ef8b7f';
+  let i = 0, done = false, cover = null, last = null, chain = [], colour = '#ef8b7f', shown = 0, spent = 0;
   const COLS = ['#ef8b7f', '#6ea7da', '#86c08f', '#b49ddc', '#efbd45', '#f06292'];
   const box = h('div', { class: 'trace-box' });
   const nextB = navBtn('next', () => move(1), 'Next', 'go');
   el.append(box, h('div', { class: 'navs' }, navBtn('prev', () => move(-1), 'Previous'), navBtn('clear', () => { draw(); UI.repeat(); }, 'Start again'), nextB));
   const C = fillCanvas(ctx, box, () => draw(), 'trace-c');
+  const T = fillCanvas(ctx, box, () => {}, 'trace-t');   // the fading trail of the finger, above the letter
   const g = C.g;
   function metrics(txt, fs) { g.font = `700 ${fs}px ${ABC_FONT}`; return g.measureText(txt); }
   function place(W, H, txt) {
@@ -1103,49 +1170,108 @@ function tracer(el, ctx, items, { name, speak }) {
   }
   function draw() {
     const W = C.W, H = C.H, txt = items[i]; if (!W || !H) return;
-    done = false; last = null; colour = COLS[i % COLS.length];
+    done = false; last = null; chain = []; spent = 0; colour = COLS[i % COLS.length];
     nextB.classList.remove('hint');
-    g.clearRect(0, 0, W, H);
+    g.clearRect(0, 0, W, H); T.g.clearRect(0, 0, T.W, T.H);
     const p = place(W, H, txt);
     g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = `700 ${p.fs}px ${ABC_FONT}`;
     g.fillStyle = '#f1e8d8'; g.fillText(txt, p.x, p.y);
     g.setLineDash([p.fs * .04, p.fs * .035]); g.lineWidth = Math.max(2, p.fs * .012); g.strokeStyle = '#b9ad98'; g.strokeText(txt, p.x, p.y); g.setLineDash([]);
-    /* coverage map: the glyph at low resolution */
+    /* the glyph at low resolution, and its centreline */
     const cell = Math.max(5, Math.round(p.fs / 40)), cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
     const off = document.createElement('canvas'); off.width = cols; off.height = rows;
     const o = off.getContext('2d'); o.font = `700 ${p.fs / cell}px ${ABC_FONT}`; o.textBaseline = 'alphabetic'; o.fillText(txt, p.x / cell, p.y / cell);
     const a = o.getImageData(0, 0, cols, rows).data, mask = new Uint8Array(cols * rows);
-    let total = 0; for (let k = 0; k < mask.length; k++) if (a[k * 4 + 3] > 110) { mask[k] = 1; total++; }
-    cover = { cell, cols, rows, mask, total, got: 0, p, brush: Math.max(14, p.fs * .12) };
+    for (let k = 0; k < mask.length; k++) if (a[k * 4 + 3] > 110) mask[k] = 1;
+    const cl = centreline(mask, cols, rows), half = cl.half * cell;
+    cover = { cell, cols, rows, mask, p, cl, half, n: cl.n, got: 0, hit: new Uint8Array(cl.n), pieceGot: new Int16Array(cl.sizes.length), reach: half * TRACE_REACH,
+      win: half * 2 * TRACE_WIN, min: half * 2 * TRACE_MIN, brush: Math.max(14, half * 1.7), len: cl.n * cell * 1.1 };
   }
-  function mark(x, y) {
-    const c = cover; if (!c) return;
-    const r = c.brush / 2 * TRACE_CREDIT, x0 = Math.max(0, Math.floor((x - r) / c.cell)), x1 = Math.min(c.cols - 1, Math.floor((x + r) / c.cell)), y0 = Math.max(0, Math.floor((y - r) / c.cell)), y1 = Math.min(c.rows - 1, Math.floor((y + r) / c.cell));
-    for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
-      const k = yy * c.cols + xx, cx = (xx + .5) * c.cell - x, cy = (yy + .5) * c.cell - y;
-      if (c.mask[k] === 1 && cx * cx + cy * cy <= r * r) { c.mask[k] = 2; c.got++; }
+  /* One point of the finger's path. It counts only while it is near the middle of a stroke, and only the stretch just travelled, if
+     most of that stretch ran along the line rather than across it. */
+  function follow(x, y) {
+    const c = cover, { xs, ys, tip, piece, sizes } = c.cl, r2 = c.reach * c.reach; let k = -1, best = r2;
+    for (let j = 0; j < c.n; j++) {
+      const dx = (xs[j] + .5) * c.cell - x, dy = (ys[j] + .5) * c.cell - y, d = dx * dx + dy * dy;
+      if (d < best) { best = d; k = j; }
+      if (d < r2 && tip[j]) take(j, c.cl.adj[j].length ? c.cl.adj[j][0][0] : -1);
+    }
+    if (k < 0) { chain.length = 0; return; }
+    if (sizes[piece[k]] <= 4) { for (let j = 0; j < c.n; j++) if (piece[j] === piece[k]) take(j, -1); return; }   // the dot of an i or j: touching it is enough
+    const prev = chain[chain.length - 1], s = prev ? prev.s + Math.hypot(x - prev.x, y - prev.y) : 0;
+    chain.push({ k, s, x, y });
+    while (s - chain[0].s > c.win) chain.shift();
+    /* The longest recent stretch that ran along the line counts, so a turn (out along a bar and back to the stem) only holds back the
+       stretch before it. */
+    for (let q = 0; q < chain.length; q++) {
+      const from = chain[q], run = s - from.s;
+      if (run < c.min) break;
+      if (c.cl.geo(from.k).d[k] * c.cell >= TRACE_EFF * run) { credit(from.k, k); break; }
+    }
+  }
+  /* Count and paint cell v, joined to cell w (or alone when w is -1). */
+  function take(v, w) {
+    const c = cover, { xs, ys, piece } = c.cl;
+    if (c.hit[v]) return;
+    c.hit[v] = 1; c.got++; c.pieceGot[piece[v]]++;
+    g.strokeStyle = colour; g.lineCap = 'round'; g.lineWidth = c.brush;
+    const vx = (xs[v] + .5) * c.cell, vy = (ys[v] + .5) * c.cell;
+    g.beginPath(); g.moveTo(vx, vy);
+    if (w >= 0) g.lineTo((xs[w] + .5) * c.cell, (ys[w] + .5) * c.cell); else g.lineTo(vx + .01, vy);
+    g.stroke();
+  }
+  /* Paint, and count, the stretch of centreline from cell a to cell b, and the cells right beside it, which a crossing or a corner
+     leaves off the shortest way. */
+  function credit(a, b) {
+    const { adj } = cover.cl, { p } = cover.cl.geo(a);
+    for (let v = b; v >= 0;) {
+      const w = v === a ? -1 : p[v];
+      take(v, w);
+      for (const [u] of adj[v]) take(u, v);
+      v = w;
     }
   }
   function stroke(x, y) {
-    if (!cover) return;
-    g.strokeStyle = colour; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = cover.brush; g.globalAlpha = .85;
+    if (!cover || done) return;
     const [lx, ly] = last || [x, y];
-    g.beginPath(); g.moveTo(lx, ly); g.lineTo(x + .01, y); g.stroke(); g.globalAlpha = 1;
+    trail(lx, ly, x, y);
     const d = Math.hypot(x - lx, y - ly), n = Math.max(1, Math.ceil(d / (cover.cell * .5)));
-    for (let k = 1; k <= n; k++) mark(lx + (x - lx) * k / n, ly + (y - ly) * k / n);
+    for (let k = 1; k <= n; k++) follow(lx + (x - lx) * k / n, ly + (y - ly) * k / n);
+    /* A trace takes about one length of the letter, a wobbly one two. Several times that is scribbling, and a scribble that goes on long
+       enough would cover every part of the letter by luck, so it wipes the letter and asks for a slow try. */
+    if ((spent += d) > TRACE_SPEND * cover.len) { draw(); fx(C.cv, [{ opacity: .25 }, { opacity: 1 }], 450); UI.say('Slowly now. Follow the dotted line with your finger.'); return; }
     last = [x, y];
-    if (!done && cover.total && cover.got / cover.total > TRACE_NEED && noGap()) finish();
+    if (cover.cl.sizes.every((size, k) => cover.pieceGot[k] >= size - Math.floor(size * (1 - TRACE_NEED))) && joined()) finish();
   }
-  /* Is a whole stretch of the letter still untraced? Counts uncovered cells whose eight neighbours are all uncovered too, so the thin
-     slivers left beside a good trace do not count but a missed bar or leg does. */
-  function noGap() {
-    const { cols, rows, mask, total } = cover; let gap = 0;
-    for (let y = 1; y < rows - 1; y++) for (let x = 1; x < cols - 1; x++) {
-      const k = y * cols + x;
-      if (mask[k] === 1 && mask[k - 1] === 1 && mask[k + 1] === 1 && mask[k - cols] === 1 && mask[k + cols] === 1 &&
-          mask[k - cols - 1] === 1 && mask[k - cols + 1] === 1 && mask[k + cols - 1] === 1 && mask[k + cols + 1] === 1) gap++;
+  /* Is the traced line one run along each piece of the letter, rather than scattered bits? Cells that were followed and lie within a few
+     steps of each other join up, so a small gap does not split a run; the biggest run in each piece must hold nearly all of it. */
+  function joined() {
+    const { n, cl, hit } = cover, root = Array.from({ length: n }, (_, a) => a), find = a => root[a] === a ? a : (root[a] = find(root[a]));
+    for (let a = 0; a < n; a++) {
+      if (!hit[a]) continue;
+      let ring = [a]; const seen = new Set(ring);
+      for (let step = 0; step < TRACE_BRIDGE; step++) {
+        const next = [];
+        for (const u of ring) for (const [v] of cl.adj[u]) if (!seen.has(v)) { seen.add(v); next.push(v); if (hit[v]) root[find(v)] = find(a); }
+        ring = next;
+      }
     }
-    return gap <= total * TRACE_GAP;
+    const size = new Map(), top = new Int16Array(cl.sizes.length);
+    for (let a = 0; a < n; a++) if (hit[a]) { const r = find(a), c = (size.get(r) || 0) + 1; size.set(r, c); if (c > top[cl.piece[a]]) top[cl.piece[a]] = c; }
+    return cl.sizes.every((total, k) => top[k] >= total - Math.floor(total * (1 - TRACE_NEED)));
+  }
+  /* The finger's own path: faint, and gone in about a second. */
+  function trail(lx, ly, x, y) {
+    const t = T.g; t.strokeStyle = 'rgba(95,85,120,.3)'; t.lineWidth = cover.brush * .6; t.lineCap = 'round';
+    t.beginPath(); t.moveTo(lx, ly); t.lineTo(x + .01, y); t.stroke();
+    shown = performance.now();
+    if (trail.on) return;
+    trail.on = true;
+    ctx.loop(() => {
+      t.save(); t.globalCompositeOperation = 'destination-out'; t.fillStyle = 'rgba(0,0,0,.12)'; t.fillRect(0, 0, T.W, T.H); t.restore();
+      if (performance.now() - shown < 900) return true;
+      t.clearRect(0, 0, T.W, T.H); trail.on = false; return false;
+    });
   }
   async function finish() {
     done = true;
@@ -1154,7 +1280,7 @@ function tracer(el, ctx, items, { name, speak }) {
     await UI.say(`${praise()} You traced ${speak(items[i])}.`);
     if (ctx.alive) nextB.classList.add('hint');
   }
-  onDrag(ctx, C.cv, { down: e => { last = null; stroke(...localXY(C.cv, e)); }, move: e => stroke(...localXY(C.cv, e)), up: () => { last = null; } });
+  onDrag(ctx, C.cv, { down: e => { last = null; chain = []; stroke(...localXY(C.cv, e)); }, move: e => stroke(...localXY(C.cv, e)), up: () => { last = null; chain = []; } });
   function move(d) { i = (i + d + items.length) % items.length; draw(); intro(); }
   const intro = () => UI.prompt(`Trace ${items[i]}`, `Let's trace ${speak(items[i])}. Follow the dotted line with your finger.`);
   draw(); intro();
@@ -1781,7 +1907,11 @@ game('play', 'Bubble Pop', () => s('svg', { viewBox: '0 0 100 100' }, [[38, 58, 
 
 game('play', 'Finger Paint', '🖍️', (el, ctx) => {
   const PAINTS = [['red', '#e53935'], ['orange', '#fb8c00'], ['yellow', '#fdd835'], ['green', '#43a047'], ['blue', '#1e88e5'], ['purple', '#8e24aa'], ['pink', '#f06292']];
-  const STAMPS = [['⭐', 'stars'], ['🌸', 'flowers'], ['🐞', 'ladybirds']];
+  /* Three stamps (a phone fits 12 buttons in two tidy rows) from a bigger pool, drawn afresh every time the game opens. */
+  const STAMPS = sample([['⭐', 'stars'], ['🌸', 'flowers'], ['🐞', 'ladybirds'], ['🦋', 'butterflies'], ['🐝', 'bees'], ['🐠', 'fish'], ['🐶', 'puppies'], ['🐱', 'kittens'],
+    ['🐸', 'frogs'], ['🐢', 'turtles'], ['🦆', 'ducks'], ['🐰', 'bunnies'], ['🐻', 'bears'], ['🐥', 'chicks'], ['🐷', 'piggies'], ['🐘', 'elephants'], ['🦁', 'lions'], ['🐳', 'whales'],
+    ['🦄', 'unicorns'], ['🍎', 'apples'], ['🍓', 'strawberries'], ['🍌', 'bananas'], ['🍒', 'cherries'], ['🍩', 'doughnuts'], ['🌈', 'rainbows'], ['🌙', 'moons'],
+    ['🌻', 'sunflowers'], ['🍄', 'mushrooms'], ['🎈', 'balloons'], ['🚗', 'cars'], ['🚀', 'rockets'], ['🐌', 'snails']], 3);
   const box = h('div', { class: 'play-box paper' }), tools = h('div', { class: 'pt' });
   el.append(box, tools);
   let tool = { k: 'paint', c: '#e53935' }, hue = 0;

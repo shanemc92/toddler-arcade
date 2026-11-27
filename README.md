@@ -52,7 +52,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Find the Sound](https://shanemc92.github.io/toddler-arcade/#find-the-sound) | "Which one says sss? Sss, as in sun." Pick the letters that make the sound, from the groups set in settings. |
 | [Big and Little](https://shanemc92.github.io/toddler-arcade/#big-and-little) | Match a capital to its small letter, and back again. |
 | [Starts With](https://shanemc92.github.io/toddler-arcade/#starts-with) | Pick the picture that starts with the letter. |
-| [Trace Letters](https://shanemc92.github.io/toddler-arcade/#trace-letters) | Follow the dotted letter with a finger. It fills with colour once nearly all of it is covered and no whole stroke has been missed. |
+| [Trace Letters](https://shanemc92.github.io/toddler-arcade/#trace-letters) | Follow the dotted letter with a finger. Only travelling along a stroke counts, so scribbling across it does not, and the colour shows exactly what has counted. It fills in once nearly all of the line has been followed; a long scribble wipes it and asks for a slow try. |
 | [Spell It](https://shanemc92.github.io/toddler-arcade/#spell-it) | Tap the letters in order to spell a short word. If you set a name, it spells that first. |
 
 ### Numbers (6)
@@ -84,7 +84,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | Game | What it is |
 |---|---|
 | [Bubble Pop](https://shanemc92.github.io/toddler-arcade/#bubble-pop) | Slow, floating bubbles to pop. |
-| [Finger Paint](https://shanemc92.github.io/toddler-arcade/#finger-paint) | Seven colours, a rainbow brush and stamps. Picking a colour says its name. |
+| [Finger Paint](https://shanemc92.github.io/toddler-arcade/#finger-paint) | Seven colours, a rainbow brush and three stamps picked at random from a pool of 32 every time it opens. Picking a colour or stamp says its name. |
 | [Xylophone](https://shanemc92.github.io/toddler-arcade/#xylophone) | Eight bars to play. Or pick Twinkle Twinkle, Mary Had a Little Lamb or Row, Row, Row Your Boat, and every tap plays the next note of the song. |
 | [Bath Time](https://shanemc92.github.io/toddler-arcade/#bath-time) | Rub the mud off a muddy animal. |
 | [Peekaboo](https://shanemc92.github.io/toddler-arcade/#peekaboo) | Watch an animal hide behind a bush, then find it. |
