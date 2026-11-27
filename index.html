@@ -1,0 +1,2287 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf5ea">
+<meta name="description" content="Calm little games for small people: letters, numbers, colours, shapes and gentle play.">
+<meta name="apple-mobile-web-app-title" content="Toddler Arcade">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<title>Toddler Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23fbf5ea'/%3E%3Crect x='1.5' y='1.5' width='6' height='6' rx='1.6' fill='%23ef8b7f'/%3E%3Crect x='8.5' y='1.5' width='6' height='6' rx='1.6' fill='%236ea7da'/%3E%3Crect x='1.5' y='8.5' width='6' height='6' rx='1.6' fill='%23efbd45'/%3E%3Crect x='8.5' y='8.5' width='6' height='6' rx='1.6' fill='%2386c08f'/%3E%3C/svg%3E">
+<script>
+/* Calm mode (less motion)? A saved choice wins, otherwise follow the system's reduce-motion setting. Runs before first paint. */
+(function () {
+  var v = null; try { v = JSON.parse(localStorage.getItem('toddler-arcade:settings') || '{}').calm; } catch (e) { /* storage unavailable */ }
+  if (v === true || (v !== false && matchMedia('(prefers-reduced-motion: reduce)').matches)) document.documentElement.classList.add('calm');
+})();
+</script>
+<style>
+:root{
+  --paper:#fbf5ea; --paper2:#f3eadb; --ink:#3b3550; --soft:#7d7592; --card:#fff; --line:#e7dcc8;
+  --coral:#ef8b7f; --coral2:#fde3de; --blue:#6ea7da; --blue2:#ddedfa; --sun:#efbd45; --sun2:#fcefc8; --sage:#86c08f; --sage2:#e0f1e2; --lilac:#b49ddc; --lilac2:#ece5f8;
+  --c:var(--coral); --c2:var(--coral2);
+  --ui:"Nunito","Quicksand","Varela Round","SF Pro Rounded",ui-rounded,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;
+  --abc:"Andika","Century Gothic","Comic Neue","Comic Sans MS",ui-rounded,"Segoe UI",system-ui,sans-serif;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif;
+  --r:24px;
+  --lift:0 5px 0 rgba(59,53,80,.10),0 10px 26px rgba(59,53,80,.07);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);font-size:18px;line-height:1.4;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:4px dashed var(--ink);outline-offset:4px}
+.emo{font-family:var(--emoji);line-height:1}
+.abc{font-family:var(--abc);font-weight:700;line-height:1}
+
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+
+/* ---------- top bar ---------- */
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:12px;padding:12px 14px 6px}
+.round{position:relative;flex:0 0 auto;width:64px;height:64px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--lift);display:grid;place-items:center;font-size:32px;padding:0;transition:transform .12s}
+.round:active{transform:translateY(3px)}
+.round svg{width:34px;height:34px;display:block}
+.round.hold{touch-action:none}
+.round.hold::after{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(var(--c) calc(var(--p,0)*360deg),transparent 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px))}
+.cap{flex:1;min-width:0;text-align:center;font-weight:800;font-size:clamp(18px,4.2vw,30px);line-height:1.15;color:var(--ink);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 14px 14px}
+
+/* ---------- splash ---------- */
+.splash{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center}
+.splash .tip{color:var(--soft);font-size:16px;max-width:34ch;margin:0}
+.play-b{width:min(46vmin,220px);aspect-ratio:1;border-radius:50%;border:0;background:var(--sage);box-shadow:0 8px 0 #6aa874,0 16px 36px rgba(59,53,80,.14);display:grid;place-items:center;transition:transform .12s}
+.play-b:active{transform:translateY(5px);box-shadow:0 3px 0 #6aa874}
+.play-b svg{width:44%;height:44%;margin-left:8%}
+html:not(.calm) .play-b{animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+
+/* ---------- logo ---------- */
+.logo{margin:0;font-family:var(--abc);font-weight:700;font-size:clamp(34px,8vw,64px);line-height:1;letter-spacing:.01em;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .3em}
+.logo span{display:inline-flex}
+.logo i{font-style:normal;display:inline-block}
+html:not(.calm) .logo i{animation:hop 4.8s ease-in-out infinite;animation-delay:calc(var(--k)*.12s)}
+@keyframes hop{0%,12%,100%{transform:none}6%{transform:translateY(-.12em)}}
+
+/* ---------- home: four doors ---------- */
+.home-top{display:flex;align-items:center;gap:12px;padding:14px 14px 0}
+.home-top .logo{flex:1;font-size:clamp(28px,6.4vw,52px)}
+.gear-w{display:flex;flex-direction:column;align-items:center;gap:2px}
+.gear-w small{font-size:11px;color:var(--soft);font-weight:700;letter-spacing:.02em}
+.round.gear{width:52px;height:52px;--c:var(--soft)}
+.round.gear svg{width:28px;height:28px}
+.doors{flex:1;min-height:0;display:grid;gap:clamp(12px,2.4vmin,22px);padding:clamp(12px,3vmin,26px);grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+@media (min-aspect-ratio:7/4){.doors{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}}
+.door{--c:var(--coral);--c2:var(--coral2);border:0;border-radius:calc(var(--r) + 6px);background:var(--c2);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent),var(--lift);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;padding:6%;min-height:0;transition:transform .15s}
+.door:active{transform:translateY(4px) scale(.99)}
+.door .art{flex:1;min-height:0;width:100%;position:relative}
+.door .art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.door b{font-size:clamp(20px,4.4vmin,34px);font-weight:900;color:var(--ink)}
+
+/* ---------- section: game tiles ---------- */
+.tiles-w{flex:1;min-height:0;display:grid;place-items:center;padding:6px 14px 18px}
+.tiles{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-content:center}
+.tile{width:var(--cell);height:var(--cell);border:0;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent),var(--lift);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6%;padding:8%;transition:transform .15s}
+.tile:active{transform:translateY(3px) scale(.98)}
+.tile .ic{font-size:calc(var(--cell)*.4);line-height:1;display:grid;place-items:center;height:calc(var(--cell)*.5);width:100%;flex:0 0 auto}
+.tile .ic.abc{font-size:calc(var(--cell)*.34);color:var(--ink)}
+.tile .ic svg{height:100%;width:auto}
+.tile b{flex:0 0 auto;font-size:clamp(13px,calc(var(--cell)*.105),20px);font-weight:800;line-height:1.1;text-align:center;color:var(--ink)}
+
+/* ---------- shared game parts ---------- */
+.quiz{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+.q-show{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:.2em;min-height:0}
+.q-area{flex:1;width:100%;min-height:0;display:grid;place-items:center}
+.opts{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-content:center}
+.opt{width:var(--cell);height:var(--cell);border:0;border-radius:var(--r);background:var(--card);box-shadow:var(--lift);display:grid;place-items:center;padding:0;font-size:calc(var(--cell)*.6);line-height:1;transition:transform .15s,background-color .3s,box-shadow .3s;color:var(--ink)}
+.opt:active{transform:translateY(3px) scale(.98)}
+.opt.abc{font-size:calc(var(--cell)*.62)}
+.opt.yes{background:var(--sage2);box-shadow:inset 0 0 0 6px var(--sage),var(--lift)}
+.opt.hint{animation:hint 1.4s ease-in-out infinite}
+@keyframes hint{50%{box-shadow:inset 0 0 0 6px var(--sun),0 0 0 8px color-mix(in srgb,var(--sun) 35%,transparent)}}
+.opt svg{width:72%;height:72%;display:block;overflow:visible}
+.wob{animation:wob .5s ease-in-out}
+@keyframes wob{20%{transform:rotate(-7deg)}45%{transform:rotate(6deg)}70%{transform:rotate(-3deg)}}
+.trail{flex:0 0 auto;display:flex;gap:10px;justify-content:center;padding:2px 0 4px}
+.trail i{width:22px;height:22px;border-radius:50%;background:var(--paper2);box-shadow:inset 0 0 0 3px var(--line);transition:background-color .4s,box-shadow .4s,transform .4s}
+.trail i.on{background:var(--sun);box-shadow:inset 0 0 0 3px #d9a52f;transform:scale(1.12)}
+.big-btn{border:0;border-radius:999px;background:var(--c);color:#fff;font-weight:900;font-size:clamp(22px,5vmin,32px);padding:16px 34px;box-shadow:0 6px 0 color-mix(in srgb,var(--c) 70%,#000 12%),var(--lift);display:inline-flex;align-items:center;gap:12px;transition:transform .12s}
+.big-btn:active{transform:translateY(4px)}
+.big-btn svg{width:1.1em;height:1.1em}
+.navs{display:flex;gap:18px;justify-content:center;align-items:center;flex:0 0 auto;padding-top:8px}
+.nav-b{width:72px;height:72px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--lift);display:grid;place-items:center;transition:transform .12s;padding:0}
+.nav-b:active{transform:translateY(3px)}
+.nav-b svg{width:38px;height:38px}
+.nav-b.go{background:var(--c);color:#fff}
+
+/* celebration */
+.floaty{position:fixed;pointer-events:none;z-index:30;font-size:34px;line-height:1;will-change:transform,opacity}
+.finale{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:color-mix(in srgb,var(--paper) 95%,transparent);padding:20px}
+.finale-in{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.finale .sticker{font-size:min(34vmin,200px);line-height:1}
+.finale h2{margin:0;font-size:clamp(28px,6vmin,46px);font-weight:900}
+
+/* ---------- settings ---------- */
+dialog{border:0;border-radius:22px;padding:0;max-width:min(560px,94vw);width:100%;max-height:92dvh;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(59,53,80,.25)}
+dialog::backdrop{background:rgba(59,53,80,.35)}
+.set{padding:22px 22px 18px;display:flex;flex-direction:column;gap:16px;-webkit-user-select:text;user-select:text}
+.set h2{margin:0;font-size:26px}
+.set p.note{margin:-6px 0 0;color:var(--soft);font-size:15px}
+.set fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.set legend{font-weight:800;padding:0;margin-bottom:6px}
+.set .help{font-size:14px;color:var(--soft);margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);font-weight:700;font-size:16px}
+.seg input:checked+span{background:var(--blue2);box-shadow:inset 0 0 0 3px var(--blue)}
+.seg input:focus-visible+span{outline:3px dashed var(--ink);outline-offset:2px}
+.set input[type=text],.set select{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--paper);color:var(--ink);width:100%}
+.set input[type=range]{width:100%}
+.set .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.set .btn{border:0;border-radius:999px;padding:10px 18px;font-weight:800;background:var(--paper2);box-shadow:inset 0 0 0 2px var(--line)}
+.set .btn.main{background:var(--blue);color:#fff;box-shadow:none}
+.set .foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px}
+.set small{color:var(--soft)}
+
+/* screen change */
+.enter{animation:enter .28s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}
+html.calm .enter{animation-duration:.12s}
+html.calm *{scroll-behavior:auto!important}
+
+/* ---------- ABC Book ---------- */
+.book-w-wrap{flex:1;min-height:0;width:100%;display:flex;justify-content:center}
+.book{flex:1;max-width:900px;min-height:0;border:0;border-radius:32px;background:var(--card);box-shadow:var(--lift);display:grid;grid-template-areas:"l" "p" "w";grid-template-rows:1fr 1fr auto;align-items:center;justify-items:center;padding:2.5vmin;gap:1vmin;touch-action:pan-y}
+.book-l{grid-area:l;font-size:min(24vh,34vw);color:#d86b5e;line-height:1}
+.book-p{grid-area:p;font-size:min(20vh,28vw)}
+.book-w{grid-area:w;font-size:min(7vh,9vw);font-weight:800;color:var(--ink);padding-bottom:1vmin}
+.book-w b{color:#d86b5e;font-weight:900}
+@media (orientation:landscape){
+  .book{grid-template-areas:"l p" "w w";grid-template-columns:1fr 1fr;grid-template-rows:1fr auto}
+  .book-l{font-size:min(36vh,22vw)} .book-p{font-size:min(32vh,19vw)}
+}
+.strip{flex:0 0 auto;display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:10px 4px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.strip::-webkit-scrollbar{display:none}
+.strip-b{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:0;background:var(--paper2);font-size:22px;color:var(--ink);padding:0}
+.strip-b.on{background:var(--c);color:#fff}
+.strip-b.wide{width:auto;min-width:42px;padding:0 8px}
+.book{position:relative}
+.book-tag{position:absolute;top:12px;left:16px;font-size:13px;font-weight:800;color:var(--soft);background:var(--paper);border-radius:999px;padding:3px 10px}
+.show-snd .snd-pic{font-size:min(16vh,24vw)}
+.nosnd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:var(--soft);max-width:30ch}
+.nosnd .snd-pic{font-size:min(20vh,30vw)}
+
+/* ---------- quiz shows ---------- */
+.show-l .show-letter{font-size:min(20vh,30vw);color:#d86b5e;padding:0 .2em}
+.show-grow{flex:1 1 0;width:100%;min-height:0}
+.hm-box{width:100%;height:100%;display:grid;place-items:center}
+.opt.two{font-size:calc(var(--cell)*.46)}
+.show-sh .sh-target{font-size:min(22vh,30vw)}
+.shadow{filter:brightness(0) opacity(.72);transition:filter .6s}
+.shadow.lit{filter:none}
+.bs-big{font-size:calc(var(--cell)*.8)}
+.bs-small{font-size:calc(var(--cell)*.3)}
+.show-moo .moo{position:relative;background:#fff;border-radius:28px;padding:.25em .7em;font-size:min(9vh,11vw);font-weight:900;color:var(--ink);box-shadow:var(--lift)}
+.show-moo .moo::after{content:"";position:absolute;left:50%;bottom:-18px;margin-left:-14px;border:14px solid transparent;border-top:18px solid #fff;border-bottom:0}
+.pat{flex-wrap:wrap;gap:min(1.6vmin,12px);padding:1vmin}
+.pitem,.pslot{width:min(14vw,16vh);height:min(14vw,16vh);display:grid;place-items:center;font-size:min(10.5vw,12vh);border-radius:18px;background:var(--card);box-shadow:var(--lift)}
+.pslot{background:var(--paper2);box-shadow:inset 0 0 0 4px var(--sun);color:#d9a52f;font-weight:900;font-family:var(--abc)}
+.pslot.got{background:var(--sage2);box-shadow:inset 0 0 0 4px var(--sage)}
+.pdot{display:block;width:72%;height:72%;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.opt .pdot{width:62%;height:62%}
+
+/* balloons */
+.opt.balloon{height:var(--cellh);background:none;box-shadow:none;overflow:visible}
+.opt.balloon.yes{background:none;box-shadow:none}
+.opt.balloon svg{width:100%;height:100%}
+html:not(.calm) .bal{animation:bob 3.2s ease-in-out infinite alternate;animation-delay:calc(var(--d) * -1)}
+@keyframes bob{to{transform:translateY(-6%) rotate(2deg)}}
+.opt.balloon.hint{animation:none}
+.opt.balloon.hint .bal{filter:drop-shadow(0 0 12px var(--sun)) drop-shadow(0 0 4px var(--sun))}
+
+/* counting */
+.cgrid{display:flex;flex-wrap:wrap;justify-content:center;align-content:center}
+.cnt{position:relative;width:var(--cell);height:var(--cell);border:0;background:none;padding:0;font-size:calc(var(--cell)*.74);display:grid;place-items:center;border-radius:50%}
+.cnt-n{position:absolute;right:0;top:0;min-width:40%;height:40%;padding:0 .2em;border-radius:999px;background:var(--blue);color:#fff;font-size:calc(var(--cell)*.25);display:grid;place-items:center;font-family:var(--abc);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.cb{flex:1;min-height:0;width:100%;display:flex;align-items:center;gap:2vmin}
+.cb-num{border:0;background:none;color:#5b8fc2;font-size:min(20vh,26vw);padding:0 .15em}
+.cb-box{flex:1;min-height:0;align-self:stretch;display:grid;place-items:center}
+@media (orientation:portrait){.cb{flex-direction:column}.cb-box{width:100%}}
+@media (orientation:landscape){.cb-num{font-size:min(42vh,20vw)}}
+
+/* tracing */
+.trace-box{flex:1;min-height:0;width:100%;max-width:900px;position:relative;border-radius:28px;background:var(--card);box-shadow:var(--lift);overflow:hidden}
+.trace-c{position:absolute;left:0;top:0;touch-action:none;display:block}
+
+/* spell it */
+.sp-top{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1.4vmin}
+.sp-pic{font-size:min(15vh,24vw)}
+.sp-slots{display:flex;gap:min(1.4vmin,10px);justify-content:center}
+.sp-slot{--sz:min(17vmin,calc((100vw - 60px) / var(--len) - 10px),110px);width:var(--sz);height:calc(var(--sz)*1.12);border-radius:16px;display:grid;place-items:center;font-size:calc(var(--sz)*.7);color:transparent;-webkit-text-stroke:2px #cdbfa7;background:var(--paper2);transition:background-color .3s,box-shadow .3s}
+.sp-slot.now{box-shadow:inset 0 0 0 4px var(--sun);background:#fff}
+.sp-slot.got{color:#d86b5e;-webkit-text-stroke:0;background:#fff;box-shadow:var(--lift)}
+.opt.used{opacity:.2;transform:scale(.9)}
+
+/* dot to dot */
+.dd{flex:1;min-height:0;width:100%;max-width:900px;position:relative;touch-action:none;border-radius:28px;background:var(--card);box-shadow:var(--lift)}
+.dd-svg{position:absolute;left:3%;top:3%;width:94%;height:94%;overflow:visible}
+.dd-c{fill:#3b3550;transform-box:fill-box;transform-origin:center;transition:fill .3s}
+.dd-dot.next .dd-c{fill:#e8594f;transform:scale(1.6)}
+.dd-dot.next text{fill:#d86b5e}
+.dd-dot.done .dd-c{fill:#5ea56b}
+html:not(.calm) .dd-dot.next .dd-c{animation:ddp 1.3s ease-in-out infinite}
+@keyframes ddp{50%{transform:scale(2.1)}}
+
+/* monster */
+.mon-w{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:3vmin;height:min(36vh,58vw)}
+.mon{height:100%;width:auto;overflow:visible}
+.mon circle,.mon ellipse{transform-box:fill-box;transform-origin:center}
+.mon-sign{display:flex;flex-direction:column;align-items:center;gap:8px;background:#fff;border-radius:20px;padding:10px 16px;box-shadow:var(--lift)}
+.mon-sign b{font-size:min(13vh,16vw);color:#5b8fc2;line-height:1}
+.mon-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:130px}
+.mon-dots i{width:16px;height:16px;border-radius:50%;background:var(--paper2);box-shadow:inset 0 0 0 2px var(--line);transition:background-color .3s}
+.mon-dots i.on{background:var(--sage);box-shadow:none}
+.opt.food.gone{visibility:hidden}
+
+/* shape sorter */
+.ss{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:2vmin}
+.ss-board{display:grid;grid-template-columns:repeat(var(--sc,4),var(--ss));gap:14px;justify-content:center;padding:16px 18px;border-radius:26px;background:#d9b98f;box-shadow:inset 0 -8px 0 #c19f72,var(--lift)}
+.ss-tray{display:grid;grid-template-columns:repeat(var(--sc,4),var(--ss));gap:14px;justify-content:center}
+.ss-hole,.ss-piece{width:var(--ss);height:var(--ss);border:0;padding:6%;background:none;display:grid;place-items:center;border-radius:18px}
+.ss-hole svg,.ss-piece svg{width:100%;height:100%;display:block;overflow:visible}
+.ss-hole{background:#cfab7c}
+.ss-hole path{opacity:.85}
+.ss-hole.filled{background:#e9d3b3}
+.ss-piece{touch-action:none;position:relative;z-index:1;transition:filter .2s}
+.ss-piece.lift,.jg-piece.lift{z-index:10;filter:drop-shadow(0 10px 10px rgba(59,53,80,.25))}
+.ss-piece.sel,.jg-piece.sel{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 10px var(--sun));transform:translateY(-8px)}
+.ss-piece.placed{visibility:hidden;pointer-events:none}
+
+/* mix colours */
+.mx{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:2vmin}
+.mx-bowl{position:relative;width:min(42vh,64vw);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:inset 0 -12px 0 #eee6d8,inset 0 0 0 10px #f6f0e6,var(--lift);overflow:hidden}
+.mx-paint{position:absolute;inset:9%;border-radius:50%;transform:scale(0);transition:transform .5s cubic-bezier(.2,.8,.2,1),background-color .9s}
+.mx-paint.one{transform:scale(.55)}
+.mx-paint.full{transform:scale(1)}
+.mx-res{position:absolute;inset:0;display:grid;place-items:center;font-size:min(16vh,24vw)}
+.mx-pots{display:flex;gap:min(4vmin,26px);justify-content:center}
+.mx-pot{width:min(22vmin,130px);aspect-ratio:100/110;border:0;background:none;padding:0;transition:transform .12s}
+.mx-pot:active{transform:translateY(4px)}
+.mx-pot svg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 0 rgba(59,53,80,.12))}
+.mx-blob{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+
+/* jigsaw */
+.jg{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-around;gap:14px}
+.jg.land{flex-direction:row}
+.jg-board{display:grid;border-radius:20px;background:var(--card);box-shadow:var(--lift);position:relative;overflow:hidden}
+.jg-board::before{content:"";position:absolute;inset:0;background:var(--img) center/cover;opacity:.18;transition:opacity .6s}
+.jg-board.done::before{opacity:1}
+.jg-slot{position:relative;outline:2px dashed #d9cdb8;outline-offset:-4px}
+.jg-board.done .jg-slot{outline-color:transparent}
+.jg-slot .jg-piece{width:100%;height:100%;border-radius:0;box-shadow:none}
+.jg-tray{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-content:center;flex:1;min-height:0;min-width:0}
+.jg-piece{width:var(--pw);height:var(--ph);border-radius:10px;box-shadow:0 0 0 3px #fff,var(--lift);touch-action:none;position:relative;z-index:1;cursor:grab}
+.jg-gap{flex:0 0 auto}
+
+/* play boxes */
+.play-box{flex:1;min-height:0;width:100%;position:relative;border-radius:28px;overflow:hidden;box-shadow:var(--lift)}
+.play-box canvas{position:absolute;left:0;top:0;display:block;touch-action:none}
+.sky{background:linear-gradient(180deg,#dff0fb 0%,#f3ecfb 60%,#fdf3e6 100%)}
+.paper{background:#fffdf8}
+.tank{background:#cfeaf8}
+.bath{background:linear-gradient(180deg,#eaf6fc 0%,#fdf6ec 100%)}
+.bath .bath-m{transition:opacity .6s}
+.bath-nav{min-height:72px}
+.nav-b.away{visibility:hidden}
+
+/* finger paint tools */
+.pt{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding-top:10px;max-width:100%}
+.pt-b{width:52px;height:52px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--lift);display:grid;place-items:center;padding:0;font-size:28px;transition:transform .15s}
+.pt-b i{display:block;width:70%;height:70%;border-radius:50%}
+.pt-b i.rb{background:conic-gradient(#e53935,#fb8c00,#fdd835,#43a047,#1e88e5,#8e24aa,#e53935)}
+.pt-b.on{transform:translateY(-5px);box-shadow:0 0 0 4px var(--ink),var(--lift)}
+.pt-b.clr svg{width:30px;height:30px}
+
+/* xylophone */
+.xy-songs{flex:0 0 auto;display:flex;gap:14px;justify-content:center;padding-bottom:10px}
+.xy-song{width:64px;height:64px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--lift);font-size:32px;display:grid;place-items:center;padding:0}
+.xy-song.on{box-shadow:0 0 0 4px var(--sun),var(--lift)}
+.xy{flex:1;min-height:0;width:100%;max-width:1000px;display:flex;align-items:center;justify-content:center;gap:1.2vmin;touch-action:none;padding:2vmin;border-radius:28px;background:linear-gradient(180deg,#e9d3b3,#d9b98f);box-shadow:var(--lift)}
+.xy-bar{position:relative;flex:1;height:calc(96% - var(--i)*5.5%);border:0;border-radius:14px;background:var(--bc);box-shadow:inset 0 -8px 0 rgba(0,0,0,.14),inset 0 6px 0 rgba(255,255,255,.25);padding:0;transition:transform .08s,filter .2s;touch-action:none}
+.xy-bar::before,.xy-bar::after{content:"";position:absolute;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#efe6d6;box-shadow:inset 0 2px 2px rgba(0,0,0,.25)}
+.xy-bar::before{top:8%}.xy-bar::after{bottom:8%}
+.xy-bar.hit{animation:hit .35s ease-out}
+@keyframes hit{20%{transform:translateY(5px) scale(.97);filter:brightness(1.25)}}
+.xy-bar.nexty{filter:brightness(1.12) drop-shadow(0 0 10px #fff)}
+@media (orientation:portrait){
+  .xy{flex-direction:column}
+  .xy-bar{width:calc(96% - var(--i)*5.5%);height:auto;flex:1}
+  .xy-bar::before,.xy-bar::after{top:50%;margin-top:-6px;margin-left:0}
+  .xy-bar::before{left:7%}.xy-bar::after{left:auto;right:7%;bottom:auto}
+}
+
+/* peekaboo */
+.pk{flex:1;min-height:0;width:100%;position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#e3f2fb 0%,#f3f9ee 70%,#dcefd9 70.2%,#cfe8cb 100%);box-shadow:var(--lift)}
+.pk-bush{position:absolute;border:0;background:none;padding:0;z-index:2}
+.pk-bush svg{width:100%;height:100%;display:block;overflow:visible}
+.pk-bush.hint{animation:rustle 1.2s ease-in-out infinite}
+@keyframes rustle{0%,60%,100%{transform:none}70%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}90%{transform:rotate(-2deg)}}
+.pk-pet{position:absolute;left:0;top:0;line-height:1;z-index:3;transition-property:transform;transition-timing-function:cubic-bezier(.3,.7,.3,1);pointer-events:none}
+.pk-pet.behind{z-index:1}
+
+/* memory */
+.mm-card{width:var(--cell);height:var(--cellh);border:0;padding:0;background:none;perspective:800px}
+.mm-in{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
+.mm-card.up .mm-in{transform:rotateY(180deg)}
+.mm-back,.mm-front{position:absolute;inset:0;border-radius:var(--r);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;box-shadow:var(--lift)}
+.mm-back{background:radial-gradient(circle at 30% 30%,#fff 0 9%,transparent 10%) 0 0/34% 30%,var(--lilac)}
+.mm-front{background:var(--card);transform:rotateY(180deg);font-size:calc(var(--cell)*.6)}
+.mm-card.got .mm-front{background:var(--sage2);box-shadow:inset 0 0 0 5px var(--sage),var(--lift)}
+html.calm .mm-in{transition-duration:.12s}
+.tiles>*,.opts>*,.cgrid>*{flex:0 0 auto}
+</style>
+</head>
+<body>
+<main id="app" aria-live="off"></main>
+<noscript><p style="padding:24px;font-size:20px">Toddler Arcade needs JavaScript switched on.</p></noscript>
+<script>
+(() => {
+'use strict';
+/* =====================================================================
+   Toddler Arcade: calm little games for small people.
+   One file, no dependencies, no tracking. Nothing leaves this page,
+   apart from the words an online voice reads out (see Voice below).
+   ===================================================================== */
+const $ = (q, r = document) => r.querySelector(q);
+const NS = 'http://www.w3.org/2000/svg';
+const TAU = Math.PI * 2;
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sample = (a, n) => shuffle(a.slice()).slice(0, n);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const calmNow = () => document.documentElement.classList.contains('calm');
+
+/* Element builder. Text always goes through textContent, never innerHTML. */
+function h(tag, props, ...kids) {
+  const el = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k === 'text') el.textContent = v;
+    else if (k === 'style') el.style.cssText = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c);
+  return el;
+}
+function s(tag, attrs, ...kids) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) if (v != null) el.setAttribute(k, v);
+  for (const c of kids.flat(Infinity)) if (c != null && c !== false) el.append(c);
+  return el;
+}
+/* Deck: random order, no repeats until every entry has been used. */
+function makeDeck(arr) {
+  let d = [], last;
+  return () => {
+    if (!d.length) { d = shuffle(arr.slice()); if (d.length > 1 && d[d.length - 1] === last) [d[0], d[d.length - 1]] = [d[d.length - 1], d[0]]; }
+    return (last = d.pop());
+  };
+}
+const NOANIM = { finished: Promise.resolve(), cancel() {} };
+function fx(el, frames, ms = 320, opt = {}) {
+  if (!el || !el.animate) return NOANIM;
+  return el.animate(frames, { duration: calmNow() ? Math.min(ms, 140) : ms, easing: 'cubic-bezier(.2,.8,.2,1)', ...opt });
+}
+const POP = [{ transform: 'scale(.5)', opacity: 0 }, { transform: 'scale(1.08)', opacity: 1, offset: .65 }, { transform: 'scale(1)', opacity: 1 }];
+function wobble(el) { el.classList.remove('wob'); void el.offsetWidth; el.classList.add('wob'); el.addEventListener('animationend', () => el.classList.remove('wob'), { once: true }); }
+const emo = (t, cls = '') => h('span', { class: 'emo ' + cls, text: t, 'aria-hidden': 'true' });
+
+/* Icons are fixed strings written here, never anything typed in. */
+const ICONS = {
+  home: '<path d="M5.4 10.6V20h13.2v-9.4L12 5z" fill="#ef8b7f"/><path d="M3 11.6 12 4l9 7.6" fill="none" stroke="#3b3550" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="10" y="14" width="4" height="6" rx="1.2" fill="#fff"/>',
+  speaker: '<path d="M3.5 9.4h3.6L12 5.3v13.4l-4.9-4.1H3.5z" fill="#3b3550" stroke="#3b3550" stroke-width="1.2" stroke-linejoin="round"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18.2 6.3a8 8 0 0 1 0 11.4" fill="none" stroke="#6ea7da" stroke-width="2.3" stroke-linecap="round"/>',
+  gear: '<g fill="currentColor">' + [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<rect x="10.4" y="1.6" width="3.2" height="5" rx="1.1" transform="rotate(${a} 12 12)"/>`).join('') + '<circle cx="12" cy="12" r="6.7"/></g><circle cx="12" cy="12" r="2.7" fill="#fff"/>',
+  next: '<path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+  prev: '<path d="M19 12H6M11.5 5.5 5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+  again: '<path d="M19.2 12.5a7.2 7.2 0 1 1-2.2-5.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M19.6 3.8v4.6H15" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  play: '<path d="M7 4.6v14.8l12-7.4z" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>',
+  clear: '<path d="M4.5 15.5 13 7l5.5 5.5-6 6H8z" fill="#f4b7c8" stroke="#3b3550" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 11.4l5.5 5.5" stroke="#3b3550" stroke-width="1.8"/><path d="M12 19.5h8" stroke="#3b3550" stroke-width="2" stroke-linecap="round"/>'
+};
+function icon(n) { const e = s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' }); e.innerHTML = ICONS[n]; return e; }
+
+/* =====================================================================
+   Settings: a grown-up's choices, kept on this device only.
+   Everything read back from storage is checked against what is allowed.
+   ===================================================================== */
+const PFX = 'toddler-arcade:';
+const DEFAULTS = Object.freeze({ name: '', case: 'upper', upto: 10, choices: 3, phon: 1, voice: true, voiceURI: '', rate: 'normal', sound: true, volume: .7, calm: null, lock: true });
+const cleanName = v => String(v).normalize('NFC').replace(/[^\p{L}\p{M}' -]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+function loadSettings() {
+  let raw = {};
+  try { raw = JSON.parse(localStorage.getItem(PFX + 'settings') || '{}') || {}; } catch { /* storage unavailable or damaged */ }
+  if (typeof raw !== 'object' || Array.isArray(raw)) raw = {};
+  const o = { ...DEFAULTS };
+  if (typeof raw.name === 'string') o.name = cleanName(raw.name);
+  if (['upper', 'lower', 'both'].includes(raw.case)) o.case = raw.case;
+  if ([5, 10, 20].includes(raw.upto)) o.upto = raw.upto;
+  if ([2, 3, 4].includes(raw.choices)) o.choices = raw.choices;
+  if ([1, 2, 3, 4, 5, 6, 7].includes(raw.phon)) o.phon = raw.phon;
+  for (const k of ['voice', 'sound', 'lock']) if (typeof raw[k] === 'boolean') o[k] = raw[k];
+  if (typeof raw.calm === 'boolean') o.calm = raw.calm;
+  if (typeof raw.voiceURI === 'string' && raw.voiceURI.length < 300) o.voiceURI = raw.voiceURI;
+  if (['slow', 'normal'].includes(raw.rate)) o.rate = raw.rate;
+  if (typeof raw.volume === 'number' && raw.volume >= 0 && raw.volume <= 1) o.volume = raw.volume;
+  return o;
+}
+let S = loadSettings();
+function saveSettings() { try { localStorage.setItem(PFX + 'settings', JSON.stringify(S)); } catch { /* storage unavailable */ } }
+
+/* =====================================================================
+   Voice: the browser's own text-to-speech. A toddler cannot read, so
+   every prompt is spoken and also shown as a caption for grown-ups.
+   On-device voices are preferred, because online ones send the words
+   to the browser maker to be read out.
+   ===================================================================== */
+const LETTER_SAY = { A: 'A', B: 'bee', C: 'see', D: 'dee', E: 'E', F: 'eff', G: 'jee', H: 'aitch', I: 'eye', J: 'jay', K: 'kay', L: 'ell', M: 'em', N: 'en', O: 'oh', P: 'pee', Q: 'cue', R: 'are', S: 'ess', T: 'tee', U: 'you', V: 'vee', W: 'double you', X: 'ex', Y: 'why', Z: 'zed' };
+const sayL = L => LETTER_SAY[L.toUpperCase()] || L;
+const Voice = {
+  ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
+  list: [], v: null, seq: 0, chain: 0, unlocked: false, cur: null, _done: null,
+  load() {
+    if (!this.ok) return;
+    let all = [];
+    try { all = speechSynthesis.getVoices(); } catch { /* not ready */ }
+    this.list = all.filter(v => /^en([-_]|$)/i.test(v.lang));
+    this.v = this.choose();
+  },
+  rank(v) {
+    let r = /en[-_]IE/i.test(v.lang) ? 0 : /en[-_]GB/i.test(v.lang) ? 1 : /en[-_](AU|NZ|ZA)/i.test(v.lang) ? 2 : /en[-_]US/i.test(v.lang) ? 3 : 4;
+    if (!v.localService) r += 10;
+    if (/enhanced|premium|natural|neural/i.test(v.name)) r -= .5;
+    if (/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|pipe|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i.test(v.name)) r += 20;   // novelty voices
+    return r;
+  },
+  choose() {
+    if (S.voiceURI) { const m = this.list.find(v => v.voiceURI === S.voiceURI); if (m) return m; }
+    return this.list.slice().sort((a, b) => this.rank(a) - this.rank(b))[0] || null;
+  },
+  unlock() {   // iOS only lets a page talk after it has spoken once inside a tap
+    if (!this.ok || this.unlocked) return;
+    this.unlocked = true;
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch { /* ignore */ }
+  },
+  stop() {
+    this.seq++; this.chain++; Phon.stop();
+    if (this.ok) { try { speechSynthesis.cancel(); } catch { /* ignore */ } }
+    if (this._done) { const d = this._done; this._done = null; d(); }
+  },
+  /* Speak, and resolve when finished (or when interrupted, or after a fallback time for engines that never say they are done). */
+  say(text, inChain = false) {
+    if (!inChain) { this.chain++; Phon.stop(); }
+    if (this._done) { const d = this._done; this._done = null; d(); }
+    const id = ++this.seq, t = String(text || '');
+    const est = 450 + t.length * (S.rate === 'slow' ? 85 : 68);
+    if (!t) return Promise.resolve();
+    if (this.ok && !this.list.length) this.load();   // iOS often never fires voiceschanged
+    if (!this.ok || !S.voice) return new Promise(r => setTimeout(r, Math.min(est * .5, 900)));
+    return new Promise(resolve => {
+      let fin = false, timer = 0;
+      const done = () => { if (fin) return; fin = true; clearTimeout(timer); if (this._done === done) this._done = null; resolve(); };
+      this._done = done;
+      timer = setTimeout(done, est + 2500);
+      const go = () => {
+        if (id !== this.seq) return done();
+        const u = new SpeechSynthesisUtterance(t);
+        if (this.v) { u.voice = this.v; u.lang = this.v.lang; } else u.lang = 'en-IE';
+        u.rate = S.rate === 'slow' ? .78 : .92; u.pitch = 1.08; u.volume = 1;
+        u.onend = done; u.onerror = done;
+        this.cur = u;   // keep a reference so Chrome cannot garbage-collect it mid-sentence
+        try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch { done(); }
+      };
+      let busy = false;
+      try { busy = speechSynthesis.speaking || speechSynthesis.pending; } catch { /* ignore */ }
+      if (busy) { try { speechSynthesis.cancel(); } catch { /* ignore */ } setTimeout(go, 70); } else go();
+    });
+  }
+};
+if (Voice.ok) { Voice.load(); try { speechSynthesis.addEventListener('voiceschanged', () => Voice.load()); } catch { speechSynthesis.onvoiceschanged = () => Voice.load(); } }
+
+/* =====================================================================
+   Sound: soft synthesised tones, no audio files. Gentle on purpose:
+   nothing harsh, no buzzers, no losing noises.
+   ===================================================================== */
+const Sound = {
+  ac: null, out: null,
+  init() {
+    if (this.ac) { if (this.ac.state !== 'running') this.ac.resume().catch(() => {}); return true; }   // iOS leaves it 'interrupted' after a lock
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    try { this.ac = new AC(); } catch { return false; }
+    this.out = this.ac.createGain(); this.out.gain.value = S.volume; this.out.connect(this.ac.destination);
+    return true;
+  },
+  setVol(v) { if (this.out) this.out.gain.value = v; },
+  get live() { return S.sound && !!this.ac; },
+  tone(f, d = .2, type = 'sine', v = .15, { slide = 0, delay = 0, attack = .012 } = {}) {
+    if (!this.live) return;
+    const a = this.ac, t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + d);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + attack); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g).connect(this.out); o.start(t); o.stop(t + d + .05);
+  },
+  noise(d = .08, v = .06, freq = 1800, delay = 0) {
+    if (!this.live) return;
+    const a = this.ac, len = Math.max(1, Math.floor(a.sampleRate * d)), buf = a.createBuffer(1, len, a.sampleRate), ch = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
+    const src = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+    src.buffer = buf; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = .8; g.gain.value = v;
+    src.connect(f).connect(g).connect(this.out); src.start(a.currentTime + delay);
+  },
+  tap() { this.tone(620, .08, 'sine', .07); },
+  chime() { [784, 988, 1319].forEach((f, i) => this.tone(f, .55, 'sine', .11, { delay: i * .09 })); },
+  yay() { [523, 659, 784, 1047, 1319].forEach((f, i) => this.tone(f, .7, 'triangle', .08, { delay: i * .11 })); },
+  soft() { this.tone(392, .22, 'sine', .07, { slide: -50 }); this.tone(349, .3, 'sine', .06, { delay: .13 }); },
+  pop(size = 1) { const f = clamp(1100 / size, 260, 1400); this.tone(f, .1, 'sine', .14, { slide: -f * .55 }); this.noise(.04, .04, 2600); },
+  mallet(f, v = .22) { this.tone(f, 1.3, 'sine', v, { attack: .004 }); this.tone(f * 3.98, .22, 'sine', v * .18, { attack: .002 }); this.tone(f * 2, .55, 'triangle', v * .12, { attack: .004 }); },
+  giggle() { [740, 900, 800, 1040, 920].forEach((f, i) => this.tone(f, .1, 'sine', .07, { delay: i * .075, slide: 140 })); },
+  munch() { [0, .15, .3].forEach(d => { this.noise(.07, .08, 500, d); this.tone(180, .06, 'sine', .05, { delay: d }); }); },
+  blub() { this.tone(300 + Math.random() * 250, .14, 'sine', .06, { slide: 380 }); },
+  whoosh() { this.noise(.3, .035, 900); },
+  rustle() { for (let i = 0; i < 4; i++) this.noise(.06, .05, 3200 + Math.random() * 1500, i * .06); },
+  squeak() { this.tone(1500 + Math.random() * 400, .06, 'sine', .035, { slide: 300 }); }
+};
+
+/* Phonics sounds: real recordings in the sounds/ folder beside this page, one MP3 per sound in PHONICS order.
+   The device voice can't make pure letter sounds, so it only says the word after. Sounds count as voice,
+   so the Voice setting switches them off too. If the folder isn't there, the games fall back to words. */
+const Phon = {
+  bufs: [], src: null, _end: null, ok: null,
+  ready: null,
+  check() {   // one small fetch tells us whether the sounds folder is there
+    if (!this.ready) this.ready = fetch(PHONICS[0].f, { cache: 'force-cache' }).then(r => (this.ok = r.ok), () => (this.ok = false));
+    return this.ready;
+  },
+  async buffer(i) {
+    if (this.bufs[i]) return this.bufs[i];
+    if (!Sound.init() || !PHONICS[i]) return null;
+    try {
+      const r = await fetch(PHONICS[i].f);
+      if (!r.ok) return null;
+      const bin = await r.arrayBuffer();
+      this.bufs[i] = await new Promise((res, rej) => { const p = Sound.ac.decodeAudioData(bin, res, rej); if (p && p.then) p.then(res, rej); });
+    } catch { return null; }
+    return this.bufs[i];
+  },
+  stop() {
+    if (this.src) { try { this.src.stop(); } catch { /* already ended */ } this.src = null; }
+    if (this._end) { const e = this._end; this._end = null; e(); }
+  },
+  async play(i, token) {
+    this.stop();
+    if (!S.voice) return;
+    const b = await this.buffer(i);
+    if (!b || token !== Voice.chain) return;
+    const a = Sound.ac;
+    if (a.state !== 'running') await a.resume().catch(() => {});
+    return new Promise(res => {
+      const src = a.createBufferSource();
+      src.buffer = b; src.connect(a.destination);
+      const done = () => { clearTimeout(t); if (this.src === src) this.src = null; if (this._end === done) this._end = null; res(); };
+      const t = setTimeout(done, b.duration * 1000 + 600);
+      src.onended = done; this.src = src; this._end = done;
+      src.start();
+    });
+  }
+};
+/* Speak a mix of words and phonics clips in order: ['Which one says', { clip: 3 }, { gap: 300 }, 'as in pig.'].
+   Anything else spoken meanwhile cuts it off. */
+async function speakSeq(parts) {
+  const my = ++Voice.chain; Phon.stop();
+  for (const p of parts) {
+    if (my !== Voice.chain) return;
+    if (typeof p === 'string') await Voice.say(p, true);
+    else if (p.gap) await new Promise(r => setTimeout(r, p.gap));
+    else if (p.clip != null) await Phon.play(p.clip, my);
+  }
+}
+
+/* =====================================================================
+   Shared game parts
+   ===================================================================== */
+const UI = {
+  cap: null, stage: null, last: '',
+  prompt(cap, speech = cap) { if (this.cap) this.cap.textContent = cap; this.last = speech; return this.say(speech); },
+  say(t) { return Array.isArray(t) ? speakSeq(t) : Voice.say(t); },
+  repeat() { if (this.last) this.say(this.last); }
+};
+const PRAISE = ['Well done', 'Brilliant', 'Super', 'Great job', 'Fantastic', 'Lovely', 'Yes', 'Amazing', 'Good job'];
+const praise = () => pick(PRAISE) + (S.name && Math.random() < .4 ? ', ' + S.name : '') + '!';
+
+/* A few soft stars drift up from whatever was got right. Calm mode skips them. */
+function cheer(from, quiet) {
+  if (!quiet) Sound.chime();
+  if (calmNow() || !from || !from.getBoundingClientRect) return;
+  const r = from.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < 6; i++) {
+    const f = h('span', { class: 'floaty emo', text: pick(['⭐', '🌟', '💛']), 'aria-hidden': 'true' });
+    f.style.left = cx + 'px'; f.style.top = cy + 'px'; document.body.append(f);
+    const a = -Math.PI / 2 + (Math.random() - .5) * 1.8, d = 70 + Math.random() * 90;
+    f.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d}px)) scale(1)`, opacity: 0 }],
+      { duration: 1300 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' }).finished.then(() => f.remove(), () => f.remove());
+  }
+}
+
+/* Size a grid of square (or ratio) cells to fill its parent box, at any orientation. */
+function fitGrid(ctx, grid, opt = {}) {
+  const { max = 280, ratio = 1, min = 56 } = opt;
+  const box = grid.parentElement;
+  const fit = () => {
+    const n = grid.children.length; if (!n) return;
+    const cs = getComputedStyle(box), W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    if (W <= 0 || H <= 0) return;
+    const gap = Math.round(clamp(Math.min(W, H) * .035, 10, 22));
+    let best = { cols: 1, cell: 0 };
+    for (let cols = 1; cols <= n; cols++) {
+      const rows = Math.ceil(n / cols), cell = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) / ratio);
+      if (cell > best.cell + .5) best = { cols, cell };
+    }
+    const c = Math.max(min, Math.floor(Math.min(max, best.cell)));
+    grid.style.width = (best.cols * c + (best.cols - 1) * gap) + 'px'; grid.style.gap = gap + 'px';   // flex-wrap inside an exact width: a part-filled last row stays centred
+    grid.style.setProperty('--cell', c + 'px'); grid.style.setProperty('--cellh', Math.round(c * ratio) + 'px');
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box); ctx.onDestroy(() => ro.disconnect());
+  fit();
+  return fit;
+}
+
+/* Every round of a pick-the-answer game: a prompt, big buttons, a soft wobble for a miss (and a hint after two),
+   stars for a hit. Five right answers fill the trail and earn a sticker, then it can go again. Nothing is ever lost. */
+function quiz(el, ctx, cfg) {
+  const goal = cfg.goal || 5;
+  const show = h('div', { class: 'q-show' + (cfg.showClass ? ' ' + cfg.showClass : '') });
+  const opts = h('div', { class: 'opts' }), area = h('div', { class: 'q-area' }, opts);
+  const trail = h('div', { class: 'trail', 'aria-hidden': 'true' }, Array.from({ length: goal }, () => h('i')));
+  el.append(h('div', { class: 'quiz' }, show, area, trail));
+  let step = 0, lock = false, misses = 0, round = null;
+  const refit = fitGrid(ctx, opts, cfg.grid);
+  const next = () => {
+    show.replaceChildren();
+    round = cfg.round(show);
+    show.hidden = !show.childNodes.length;
+    misses = 0; lock = false;
+    opts.replaceChildren(...round.options.map(o => {
+      const b = h('button', { class: 'opt' + (o.cls ? ' ' + o.cls : ''), 'aria-label': o.label || null, onclick: () => choose(o, b) }, o.node);
+      o.el = b; return b;
+    }));
+    refit();
+    if (!calmNow()) [...opts.children].forEach((b, i) => fx(b, POP, 360, { delay: i * 60, fill: 'backwards' }));
+    if (cfg.onRound) cfg.onRound(round);
+    UI.prompt(...round.prompt);
+  };
+  async function choose(o, b) {
+    if (lock) return;
+    if (o.value === round.answer) {
+      lock = true; b.classList.remove('hint'); b.classList.add('yes'); cheer(b);
+      trail.children[step]?.classList.add('on'); step++;
+      if (cfg.onRight) cfg.onRight(o, round);
+      await UI.say(typeof round.right === 'function' ? round.right(o) : (round.right || praise()));
+      if (!ctx.alive) return;
+      await ctx.wait(calmNow() ? 300 : 500);
+      if (step >= goal) finale(ctx, { again: () => { step = 0; [...trail.children].forEach(i => i.classList.remove('on')); next(); } });
+      else next();
+    } else {
+      wobble(b); Sound.soft(); misses++;
+      if (misses >= 2) round.options.find(x => x.value === round.answer)?.el?.classList.add('hint');
+      UI.say(round.wrong ? round.wrong(o) : 'Try again!');
+    }
+  }
+  next();
+  return { next };
+}
+
+/* The sticker at the end of a set. "Again" is the only button, so the next step is obvious. */
+function finale(ctx, { again, text }) {
+  const st = pick(['🌟', '🏆', '🎈', '🌈', '🦄', '🐣', '🌻', '🎉', '🐳', '🦋', '🍦', '🚀']);
+  const head = S.name ? `Well done, ${S.name}!` : 'Well done!';
+  const stk = h('div', { class: 'sticker emo', text: st, 'aria-hidden': 'true' });
+  const ov = h('div', { class: 'finale' }, h('div', { class: 'finale-in' }, stk, h('h2', { text: head }),
+    h('button', { class: 'big-btn', onclick: () => { Sound.tap(); ov.remove(); again(); } }, icon('again'), 'Again')));
+  UI.stage.append(ov);
+  fx(stk, POP, 700);
+  Sound.yay();
+  UI.prompt(head, text || head + ' You did it! Tap again to play more.');
+}
+
+/* Finger or mouse drags. Which pointers are down is tracked here rather than read from buttons or pressure,
+   because iOS reports a touch's pressure as 0 and some browsers report no buttons for touch. */
+function onDrag(ctx, el, { down, move, up }) {
+  const live = new Set();
+  ctx.on(el, 'pointerdown', e => { e.preventDefault(); live.add(e.pointerId); try { el.setPointerCapture(e.pointerId); } catch { /* gone */ } if (down) down(e); });
+  ctx.on(el, 'pointermove', e => { if (live.has(e.pointerId) || (e.pointerType === 'mouse' && e.buttons & 1)) move(e); });
+  const end = e => { if (live.delete(e.pointerId) && up) up(e); };
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => ctx.on(el, ev, end));
+}
+/* "two bunnies", "two foxes", "two dogs" */
+const plural2 = w => /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|x|ch|sh)$/.test(w) ? w + 'es' : w + 's';
+/* Pointer position inside an element, in its own CSS pixels. */
+const localXY = (el, e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+/* A canvas that fills its parent at device resolution. onSize(w, h) runs on every resize. */
+function fillCanvas(ctx, parent, onSize, cls = '', opts) {
+  const cv = h('canvas', { class: cls }), g = cv.getContext('2d', opts);
+  parent.append(cv);
+  let W = 0, H = 0, first = true;
+  const size = () => {
+    const r = parent.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), hh = Math.max(1, Math.round(r.height));
+    if (w === W && hh === H) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = w; H = hh; cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); cv.style.width = w + 'px'; cv.style.height = hh + 'px';
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!first) onSize(W, H);   // the caller draws the first frame itself, once it holds the returned object
+  };
+  const ro = new ResizeObserver(size); ro.observe(parent); ctx.onDestroy(() => ro.disconnect());
+  size(); first = false;
+  return { cv, g, get W() { return W; }, get H() { return H; } };
+}
+const EMOJI_FONT = '"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif';
+const ABC_FONT = getComputedStyle(document.documentElement).getPropertyValue('--abc').trim() || 'sans-serif';
+
+/* Lifecycle. Every game gets a ctx; anything that outlives the DOM goes through it, so leaving a game tears it all down. */
+function makeCtx() {
+  const ac = new AbortController(), tm = new Set(), rf = new Set(), fin = [];
+  let alive = true;
+  const c = {
+    get alive() { return alive; },
+    on(t, ev, fn, o) { t.addEventListener(ev, fn, { ...(o || {}), signal: ac.signal }); },
+    timeout(fn, ms) { const id = setTimeout(() => { tm.delete(id); if (alive) fn(); }, ms); tm.add(id); return id; },
+    interval(fn, ms) { const id = setInterval(() => { if (alive) fn(); }, ms); tm.add(id); return id; },
+    clear(id) { clearTimeout(id); clearInterval(id); tm.delete(id); },
+    wait(ms) { return new Promise(r => c.timeout(r, ms)); },
+    loop(fn) {
+      let last = null, id;
+      const step = t => {
+        rf.delete(id); if (!alive) return;
+        const dt = last === null ? 16 : Math.min(50, t - last); last = t;
+        if (fn(dt, t) !== false) { id = requestAnimationFrame(step); rf.add(id); }
+      };
+      id = requestAnimationFrame(step); rf.add(id);
+    },
+    onDestroy(fn) { fin.push(fn); },
+    destroy() {
+      alive = false; ac.abort();
+      tm.forEach(id => { clearTimeout(id); clearInterval(id); }); tm.clear();
+      rf.forEach(cancelAnimationFrame); rf.clear();
+      fin.forEach(fn => { try { fn(); } catch { /* ignore */ } });
+      Voice.stop();
+    }
+  };
+  return c;
+}
+
+/* =====================================================================
+   The four sections and the games in them.
+   ===================================================================== */
+const SECTIONS = [
+  { id: 'letters', name: 'Letters', say: 'Letters!', c: 'var(--coral)', c2: 'var(--coral2)' },
+  { id: 'numbers', name: 'Numbers', say: 'Numbers!', c: 'var(--blue)', c2: 'var(--blue2)' },
+  { id: 'colours', name: 'Colours & shapes', say: 'Colours and shapes!', c: 'var(--sun)', c2: 'var(--sun2)' },
+  { id: 'play', name: 'Play', say: 'Let’s play!', c: 'var(--sage)', c2: 'var(--sage2)' }
+];
+const GAMES = [];
+const slugify = t => t.toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+/* icon: an emoji string, { abc: 'Aa' } for letters in the teaching font, or a function that returns an SVG. */
+const game = (sec, title, ic, mount) => GAMES.push({ sec, title, ic, mount, slug: slugify(title) });
+
+/* ---------- shared data ---------- */
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const ABC = [
+  ['A', '🍎', 'apple'], ['B', '⚽', 'ball'], ['C', '🐱', 'cat'], ['D', '🐶', 'dog'], ['E', '🐘', 'elephant'], ['F', '🐟', 'fish'],
+  ['G', '🍇', 'grapes'], ['H', '🏠', 'house'], ['I', '🍦', 'ice cream'], ['J', '🧃', 'juice'], ['K', '🔑', 'key'], ['L', '🦁', 'lion'],
+  ['M', '🐵', 'monkey'], ['N', '👃', 'nose'], ['O', '🐙', 'octopus'], ['P', '🐷', 'pig'], ['Q', '👑', 'queen'], ['R', '🌈', 'rainbow'],
+  ['S', '🌞', 'sun'], ['T', '🐯', 'tiger'], ['U', '🦄', 'unicorn'], ['V', '🚐', 'van'], ['W', '🐳', 'whale'], ['X', '🦊', 'fox'],
+  ['Y', '🪀', 'yo-yo'], ['Z', '🦓', 'zebra']
+];
+const WORDS = {
+  A: [['🍎', 'apple'], ['🐜', 'ant']], B: [['⚽', 'ball'], ['🐝', 'bee'], ['🍌', 'banana'], ['🐻', 'bear'], ['🚌', 'bus'], ['🐦', 'bird']],
+  C: [['🐱', 'cat'], ['🚗', 'car'], ['🎂', 'cake'], ['🐮', 'cow'], ['🥕', 'carrot']], D: [['🐶', 'dog'], ['🦆', 'duck'], ['🥁', 'drum'], ['🦕', 'dinosaur']],
+  E: [['🐘', 'elephant'], ['🥚', 'egg']], F: [['🐟', 'fish'], ['🐸', 'frog'], ['🌸', 'flower'], ['🦊', 'fox']], G: [['🍇', 'grapes'], ['🦒', 'giraffe'], ['🐐', 'goat']],
+  H: [['🏠', 'house'], ['🐴', 'horse'], ['🎩', 'hat'], ['❤️', 'heart']], I: [['🍦', 'ice cream']], J: [['🧃', 'juice']],
+  K: [['🔑', 'key'], ['🦘', 'kangaroo'], ['🐨', 'koala']], L: [['🦁', 'lion'], ['🍋', 'lemon'], ['🍃', 'leaf']], M: [['🐵', 'monkey'], ['🌙', 'moon'], ['🐭', 'mouse'], ['🥛', 'milk']],
+  N: [['👃', 'nose']], O: [['🐙', 'octopus'], ['🍊', 'orange'], ['🦉', 'owl']], P: [['🐷', 'pig'], ['🐧', 'penguin'], ['🍕', 'pizza'], ['🐼', 'panda']],
+  Q: [['👑', 'queen']], R: [['🌈', 'rainbow'], ['🐰', 'rabbit'], ['🚀', 'rocket'], ['🤖', 'robot']], S: [['🌞', 'sun'], ['🐍', 'snake'], ['⭐', 'star'], ['🧦', 'sock'], ['🍓', 'strawberry']],
+  T: [['🐯', 'tiger'], ['🌳', 'tree'], ['🚂', 'train'], ['🚜', 'tractor']], U: [['🦄', 'unicorn'], ['☂️', 'umbrella']], V: [['🚐', 'van'], ['🎻', 'violin']],
+  W: [['🐳', 'whale'], ['🍉', 'watermelon']], Y: [['🪀', 'yo-yo']], Z: [['🦓', 'zebra']]
+};
+const COLOURS = [
+  { n: 'red', c: '#e53935' }, { n: 'blue', c: '#1e88e5' }, { n: 'yellow', c: '#fdd835' }, { n: 'green', c: '#43a047' },
+  { n: 'orange', c: '#fb8c00' }, { n: 'purple', c: '#8e24aa' }, { n: 'pink', c: '#f06292' }, { n: 'brown', c: '#8d6e63' }
+];
+const ANIMALS = [['🐶', 'dog'], ['🐱', 'cat'], ['🐰', 'bunny'], ['🐻', 'bear'], ['🐼', 'panda'], ['🐸', 'frog'], ['🐵', 'monkey'], ['🦊', 'fox'], ['🐷', 'pig'], ['🐨', 'koala'],
+  ['🦁', 'lion'], ['🐯', 'tiger'], ['🐮', 'cow'], ['🐔', 'hen'], ['🐧', 'penguin'], ['🐥', 'chick'], ['🦆', 'duck'], ['🐢', 'turtle'], ['🐘', 'elephant'], ['🦒', 'giraffe']];
+const THINGS = [['🦆', 'duck', 'ducks'], ['⭐', 'star', 'stars'], ['🍎', 'apple', 'apples'], ['🐞', 'ladybird', 'ladybirds'], ['🌸', 'flower', 'flowers'], ['🚗', 'car', 'cars'],
+  ['🐟', 'fish', 'fish'], ['🎈', 'balloon', 'balloons'], ['🐝', 'bee', 'bees'], ['🍓', 'strawberry', 'strawberries'], ['🐢', 'turtle', 'turtles'], ['🧁', 'cupcake', 'cupcakes'], ['🐣', 'chick', 'chicks'], ['🍪', 'biscuit', 'biscuits']];
+const plural = (t, n) => n === 1 ? t[1] : t[2];
+/* Which case to show a letter in, from the grown-up setting. 'both' picks one per round. */
+const roundCase = () => S.case === 'both' ? (Math.random() < .5 ? 'upper' : 'lower') : S.case;
+const inCase = (L, c) => c === 'lower' ? L.toLowerCase() : L.toUpperCase();
+const caseWord = c => c === 'lower' ? 'little' : 'big';
+
+/* ---------- shapes, drawn in a 100 by 100 box ---------- */
+const starPts = (n = 5, R = 46, r = 20, cx = 50, cy = 52) => Array.from({ length: n * 2 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / n, k = i % 2 ? r : R; return [cx + Math.cos(a) * k, cy + Math.sin(a) * k]; });
+const SHAPES = {
+  circle: { name: 'circle', d: 'M50 8a42 42 0 1 1 0 84a42 42 0 1 1 0-84z' },
+  square: { name: 'square', d: 'M14 10h72a4 4 0 0 1 4 4v72a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z' },
+  triangle: { name: 'triangle', d: 'M50 9 93 88H7z' },
+  star: { name: 'star', d: 'M' + starPts().map(p => p.map(v => v.toFixed(1)).join(' ')).join('L') + 'z' },
+  heart: { name: 'heart', d: 'M50 89C14 63 5 40 18 23c11-14 27-11 32 4c5-15 21-18 32-4c13 17 4 40-32 66z' },
+  rectangle: { name: 'rectangle', d: 'M8 25h84a4 4 0 0 1 4 4v42a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V29a4 4 0 0 1 4-4z' },
+  oval: { name: 'oval', d: 'M50 20c26 0 45 13 45 30S76 80 50 80S5 67 5 50S24 20 50 20z' },
+  diamond: { name: 'diamond', d: 'M50 4 90 50 50 96 10 50z' }
+};
+const SHAPE_KEYS = ['circle', 'square', 'triangle', 'star', 'heart', 'rectangle', 'oval', 'diamond'];
+function shapeSvg(key, fill, stroke = 'rgba(59,53,80,.25)', sw = 3) {
+  return s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('path', { d: SHAPES[key].d, fill, stroke, 'stroke-width': sw, 'stroke-linejoin': 'round' }));
+}
+
+/* =====================================================================
+   Little helpers the games share
+   ===================================================================== */
+const navBtn = (n, fn, label, cls = '') => h('button', { class: 'nav-b ' + cls, 'aria-label': label, onclick: () => { Sound.tap(); fn(); } }, icon(n));
+const art = w => ['grapes', 'juice', 'milk', 'pizza'].includes(w) ? w : (/^[aeiou]/.test(w) && !/^u[nst]i|^uni/.test(w) ? 'an ' : 'a ') + w;
+const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+/* Swipe left or right on an element. */
+function swipe(ctx, el, onLeft, onRight) {
+  let x0 = null, y0 = 0;
+  ctx.on(el, 'pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+  ctx.on(el, 'pointerup', e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) { el.dataset.swiped = '1'; (dx < 0 ? onLeft : onRight)(); }
+  });
+}
+/* Best square cells for n items in a W by H box. */
+function bestCell(W, H, n, gap = 10) {
+  let best = { cols: 1, cell: 0 };
+  for (let cols = 1; cols <= n; cols++) { const rows = Math.ceil(n / cols), cell = Math.min((W - gap * (cols - 1)) / cols, (H - gap * (rows - 1)) / rows); if (cell > best.cell + .5) best = { cols, cell }; }
+  return best;
+}
+/* A grid of things to count, sized to its box. Tapping them counts out loud, one number per thing. */
+function countGrid(ctx, box, thing, n, { onCount, max = 150 } = {}) {
+  const grid = h('div', { class: 'cgrid' });
+  let counted = 0;
+  const items = Array.from({ length: n }, () => {
+    const b = h('button', { class: 'cnt', 'aria-label': thing[1] }, emo(thing[0]));
+    b.addEventListener('click', () => {
+      if (b.dataset.n) { wobble(b); UI.say(b.dataset.n); return; }
+      counted++; b.dataset.n = counted;
+      b.append(h('b', { class: 'cnt-n', text: String(counted), 'aria-hidden': 'true' }));
+      fx(b, [{ transform: 'scale(1)' }, { transform: 'scale(1.18)' }, { transform: 'scale(1)' }], 300);
+      Sound.tone(440 + counted * 40, .15, 'sine', .08);
+      if (onCount) onCount(counted, b); else UI.say(String(counted));
+    });
+    return b;
+  });
+  grid.append(...items);
+  box.append(grid);
+  const fit = () => {
+    const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+    const gap = Math.round(clamp(Math.min(W, H) * .03, 6, 16)), b = bestCell(W, H, n, gap), c = Math.floor(Math.min(max, b.cell));
+    grid.style.width = (b.cols * c + (b.cols - 1) * gap) + 'px'; grid.style.gap = gap + 'px'; grid.style.setProperty('--cell', c + 'px');
+  };
+  const ro = new ResizeObserver(fit); ro.observe(box); ctx.onDestroy(() => ro.disconnect());
+  fit();
+  return { grid, items, get counted() { return counted; }, reset() { counted = 0; items.forEach(b => { delete b.dataset.n; b.querySelector('.cnt-n')?.remove(); }); } };
+}
+
+/* =====================================================================
+   LETTERS
+   ===================================================================== */
+game('letters', 'ABC Book', '📖', (el, ctx) => {
+  let i = 0;
+  const big = h('div', { class: 'book-l abc' }), pic = h('div', { class: 'book-p emo', 'aria-hidden': 'true' }), word = h('div', { class: 'book-w' });
+  const card = h('button', { class: 'book', 'aria-label': 'Hear it again' }, big, pic, word);
+  const strip = h('div', { class: 'strip', 'aria-label': 'Jump to a letter' }, LETTERS.map((L, k) => h('button', { class: 'strip-b abc', text: S.case === 'lower' ? L.toLowerCase() : L, onclick: () => { Sound.tap(); i = k; show(); } })));
+  el.append(h('div', { class: 'book-w-wrap' }, card), h('div', { class: 'navs' }, navBtn('prev', () => { i = (i + 25) % 26; show(-1); }, 'Previous letter'), navBtn('next', () => { i = (i + 1) % 26; show(1); }, 'Next letter', 'go')), strip);
+  card.addEventListener('click', () => { if (card.dataset.swiped) { delete card.dataset.swiped; return; } fx(pic, [{ transform: 'scale(1)' }, { transform: 'scale(1.15) rotate(-6deg)' }, { transform: 'scale(1)' }], 500); UI.repeat(); });
+  swipe(ctx, card, () => { i = (i + 1) % 26; show(1); }, () => { i = (i + 25) % 26; show(-1); });
+  function show(dir = 0) {
+    const [L, e, w] = ABC[i], c = S.case;
+    big.textContent = c === 'upper' ? L : c === 'lower' ? L.toLowerCase() : L + L.toLowerCase();
+    pic.textContent = e;
+    const shown = c === 'lower' ? w : capFirst(w), at = L === 'X' ? shown.toLowerCase().indexOf('x') : 0;
+    word.replaceChildren(shown.slice(0, at), h('b', { text: shown.charAt(at) }), shown.slice(at + 1));
+    [...strip.children].forEach((b, k) => b.classList.toggle('on', k === i));
+    strip.children[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: calmNow() ? 'auto' : 'smooth' });
+    if (dir) fx(card, [{ transform: `translateX(${dir * 40}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], 320);
+    if (L === 'X') UI.prompt('X is in fox', `${sayL('X')}. Fox ends with ${sayL('X')}.`);
+    else UI.prompt(`${L} is for ${w}`, `${sayL(L)}. ${capFirst(sayL(L))} is for ${w}.`);
+  }
+  show();
+});
+
+/* =====================================================================
+   PHONICS: the 42 letter sounds, in the order most Irish schools teach
+   them (seven groups of six). The sounds are recordings in sounds/,
+   named NN-name.mp3 in this order. The device voice only says the word.
+   ===================================================================== */
+const SOUND_NAMES = ['s', 'a', 't', 'i', 'p', 'n', 'ck', 'e', 'h', 'r', 'm', 'd', 'g', 'o', 'u', 'l', 'f', 'b', 'ai', 'j', 'oa', 'ie', 'ee', 'or',
+  'z', 'w', 'ng', 'v', 'oo-book', 'oo-moon', 'y', 'x', 'ch', 'sh', 'th-feather', 'th-thumb', 'qu', 'ou', 'oi', 'ue', 'er', 'ar'];
+const PHONICS = [
+  { g: 's', e: '🌞', w: 'sun' }, { g: 'a', e: '🍎', w: 'apple' }, { g: 't', e: '🐯', w: 'tiger' },
+  { g: 'i', e: '🦗', w: 'insect' }, { g: 'p', e: '🐷', w: 'pig' }, { g: 'n', e: '👃', w: 'nose' },
+  { g: 'c k', e: '🐱', w: 'cat', hl: 'c' }, { g: 'e', e: '🥚', w: 'egg' }, { g: 'h', e: '🎩', w: 'hat' },
+  { g: 'r', e: '🐰', w: 'rabbit' }, { g: 'm', e: '🐭', w: 'mouse' }, { g: 'd', e: '🐶', w: 'dog' },
+  { g: 'g', e: '🐐', w: 'goat' }, { g: 'o', e: '🐙', w: 'octopus' }, { g: 'u', e: '☂️', w: 'umbrella' },
+  { g: 'l', e: '🦁', w: 'lion' }, { g: 'f', e: '🐟', w: 'fish' }, { g: 'b', e: '🚌', w: 'bus' },
+  { g: 'ai', e: '🐌', w: 'snail' }, { g: 'j', e: '🧃', w: 'juice' }, { g: 'oa', e: '⛵', w: 'boat' },
+  { g: 'ie', e: '🥧', w: 'pie' }, { g: 'ee', e: '🐝', w: 'bee' }, { g: 'or', e: '🌽', w: 'corn' },
+  { g: 'z', e: '🦓', w: 'zebra' }, { g: 'w', e: '🍉', w: 'watermelon' }, { g: 'ng', e: '💍', w: 'ring' },
+  { g: 'v', e: '🚐', w: 'van' }, { g: 'oo', e: '📖', w: 'book' }, { g: 'oo', e: '🌙', w: 'moon' },
+  { g: 'y', e: '🪀', w: 'yo-yo' }, { g: 'x', e: '🦊', w: 'fox' }, { g: 'ch', e: '🐥', w: 'chick' },
+  { g: 'sh', e: '🚢', w: 'ship' }, { g: 'th', e: '🪶', w: 'feather' }, { g: 'th', e: '👍', w: 'thumb' },
+  { g: 'qu', e: '👑', w: 'queen' }, { g: 'ou', e: '☁️', w: 'cloud' }, { g: 'oi', e: '🪙', w: 'coin' },
+  { g: 'ue', e: '💙', w: 'blue' }, { g: 'er', e: '🔨', w: 'hammer' }, { g: 'ar', e: '⭐', w: 'star' }
+].map((p, i) => ({ ...p, i, group: Math.floor(i / 6) + 1, f: `sounds/${String(i + 1).padStart(2, '0')}-${SOUND_NAMES[i]}.mp3` }));
+const PHONIC_GROUPS = Array.from({ length: 7 }, (_, k) => PHONICS.filter(p => p.group === k + 1).map(p => p.g).join(' '));
+const clip = p => ({ clip: p.i });
+/* "s ... s ... sun." */
+const soundLine = p => Phon.ok === false ? [capFirst(p.w) + '.'] : [clip(p), { gap: 350 }, clip(p), { gap: 300 }, capFirst(p.w) + '.'];
+
+game('letters', 'Letter Sounds', { abc: 'sh' }, (el, ctx) => {
+  let i = 0;
+  const tag = h('div', { class: 'book-tag' }), big = h('div', { class: 'book-l abc' }), pic = h('div', { class: 'book-p emo', 'aria-hidden': 'true' }), word = h('div', { class: 'book-w' });
+  const card = h('button', { class: 'book', 'aria-label': 'Hear it again' }, tag, big, pic, word);
+  const strip = h('div', { class: 'strip', 'aria-label': 'Jump to a sound' }, PHONICS.map((p, k) => h('button', { class: 'strip-b abc' + (p.g.length > 1 ? ' wide' : ''), text: p.g, onclick: () => { Sound.tap(); i = k; show(); } })));
+  const n = PHONICS.length;
+  el.append(h('div', { class: 'book-w-wrap' }, card), h('div', { class: 'navs' }, navBtn('prev', () => { i = (i + n - 1) % n; show(-1); }, 'Previous sound'), navBtn('next', () => { i = (i + 1) % n; show(1); }, 'Next sound', 'go')), strip);
+  card.addEventListener('click', () => { if (card.dataset.swiped) { delete card.dataset.swiped; return; } fx(pic, [{ transform: 'scale(1)' }, { transform: 'scale(1.15) rotate(-6deg)' }, { transform: 'scale(1)' }], 500); UI.repeat(); });
+  swipe(ctx, card, () => { i = (i + 1) % n; show(1); }, () => { i = (i + n - 1) % n; show(-1); });
+  function show(dir = 0) {
+    const p = PHONICS[i], hl = p.hl || p.g, at = Math.max(0, p.w.indexOf(hl));
+    tag.textContent = `Group ${p.group}`;
+    big.textContent = p.g; pic.textContent = p.e;
+    word.replaceChildren(p.w.slice(0, at), h('b', { text: p.w.slice(at, at + hl.length) }), p.w.slice(at + hl.length));
+    [...strip.children].forEach((b, k) => b.classList.toggle('on', k === i));
+    strip.children[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: calmNow() ? 'auto' : 'smooth' });
+    if (dir) fx(card, [{ transform: `translateX(${dir * 40}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], 320);
+    UI.prompt(`${p.g}, as in ${p.w}`, soundLine(p));
+  }
+  Phon.check().then(() => { if (ctx.alive) show(); });
+});
+
+/* Lower-case letters little ones mix up are kept apart. */
+const LOOKALIKE = ['bdpq', 'mw', 'nu', 'il'];
+const lookalike = (a, b, c) => c === 'lower' && LOOKALIKE.some(g => g.includes(a.toLowerCase()) && g.includes(b.toLowerCase()));
+
+game('letters', 'Find the Letter', '🔍', (el, ctx) => {
+  const deck = makeDeck(LETTERS);
+  quiz(el, ctx, {
+    round() {
+      const L = deck(), c = roundCase(), others = sample(LETTERS.filter(x => x !== L && !lookalike(x, L, c)), S.choices - 1);
+      return {
+        prompt: [`Find ${inCase(L, c)}`, `Can you find ${c === 'lower' ? 'little ' : ''}${sayL(L)}?`],
+        options: shuffle([L, ...others]).map(x => ({ value: x, node: inCase(x, c), cls: 'abc', label: inCase(x, c) })),
+        answer: L,
+        right: () => `${praise()} That's ${sayL(L)}.`,
+        wrong: o => `That's ${sayL(o.value)}. Can you find ${sayL(L)}?`
+      };
+    }
+  });
+});
+
+game('letters', 'Find the Sound', '👂', (el, ctx) => Phon.check().then(() => {
+  if (!ctx.alive) return;
+  if (!Phon.ok) {
+    el.append(h('div', { class: 'nosnd' }, emo('👂', 'snd-pic'), h('p', { text: 'The letter sounds are missing. They live in the sounds folder next to this page.' })));
+    UI.prompt('No sounds yet', 'This game needs its sounds. Ask a grown-up.');
+    return;
+  }
+  const pool = PHONICS.filter(p => p.group <= S.phon), deck = makeDeck(pool);
+  quiz(el, ctx, {
+    showClass: 'show-snd',
+    round(show) {
+      const p = deck(), unique = [...new Map(pool.filter(x => x.g !== p.g).map(x => [x.g, x])).values()];
+      const others = sample(unique, Math.min(S.choices - 1, unique.length));
+      show.append(emo(p.e, 'snd-pic'));
+      return {
+        prompt: [`Which one makes the sound in ${p.w}?`, ['Which one says', clip(p), { gap: 400 }, clip(p), `, as in ${p.w}?`]],
+        options: shuffle([p, ...others]).map(x => ({ value: x.g, node: x.g, cls: 'abc' + (x.g.length > 1 ? ' two' : ''), label: x.g })),
+        answer: p.g,
+        right: () => [praise(), clip(p), `, as in ${p.w}.`],
+        wrong: o => { const x = pool.find(q => q.g === o.value); return ['That one says', clip(x), `, as in ${x.w}. Which one says`, clip(p)]; }
+      };
+    }
+  });
+}));
+
+game('letters', 'Big and Little', { abc: 'Aa' }, (el, ctx) => {
+  const deck = makeDeck(LETTERS);
+  quiz(el, ctx, {
+    showClass: 'show-l',
+    round(show) {
+      const L = deck(), from = Math.random() < .5 ? 'upper' : 'lower', to = from === 'upper' ? 'lower' : 'upper';
+      const others = sample(LETTERS.filter(x => x !== L && !lookalike(x, L, to)), S.choices - 1);
+      show.append(h('div', { class: 'abc show-letter', text: inCase(L, from) }));
+      return {
+        prompt: [`${capFirst(caseWord(from))} ${inCase(L, from)}: find ${caseWord(to)} ${inCase(L, to)}`, `This is ${caseWord(from)} ${sayL(L)}. Can you find ${caseWord(to)} ${sayL(L)}?`],
+        options: shuffle([L, ...others]).map(x => ({ value: x, node: inCase(x, to), cls: 'abc', label: inCase(x, to) })),
+        answer: L,
+        right: () => `${praise()} Big ${sayL(L)} and little ${sayL(L)}.`,
+        wrong: o => `That's ${caseWord(to)} ${sayL(o.value)}. Find ${caseWord(to)} ${sayL(L)}.`
+      };
+    }
+  });
+});
+
+game('letters', 'Starts With', '🐝', (el, ctx) => {
+  const have = LETTERS.filter(L => WORDS[L]), deck = makeDeck(have);
+  quiz(el, ctx, {
+    showClass: 'show-l',
+    round(show) {
+      const L = deck(), c = roundCase(), [e, w] = pick(WORDS[L]);
+      const others = sample(have.filter(x => x !== L), S.choices - 1).map(x => pick(WORDS[x]));
+      show.append(h('div', { class: 'abc show-letter', text: inCase(L, c) }));
+      return {
+        prompt: [`What starts with ${inCase(L, c)}?`, `${capFirst(sayL(L))}. Which one starts with ${sayL(L)}?`],
+        options: shuffle([[e, w], ...others]).map(([e2, w2]) => ({ value: w2, node: emo(e2), label: w2 })),
+        answer: w,
+        right: () => `${praise()} ${capFirst(w)} starts with ${sayL(L)}.`,
+        wrong: o => `That's ${art(o.value)}. ${capFirst(o.value)} starts with ${sayL(o.value[0])}.`
+      };
+    }
+  });
+});
+
+/* Tracing: the letter or number is drawn faintly, and a finger paints over it. When most of it is covered, it fills in. */
+function tracer(el, ctx, items, { name, speak }) {
+  let i = 0, done = false, cover = null, last = null, colour = '#ef8b7f';
+  const COLS = ['#ef8b7f', '#6ea7da', '#86c08f', '#b49ddc', '#efbd45', '#f06292'];
+  const box = h('div', { class: 'trace-box' });
+  const nextB = navBtn('next', () => move(1), 'Next', 'go');
+  el.append(box, h('div', { class: 'navs' }, navBtn('prev', () => move(-1), 'Previous'), navBtn('clear', () => { draw(); UI.repeat(); }, 'Start again'), nextB));
+  const C = fillCanvas(ctx, box, () => draw(), 'trace-c');
+  const g = C.g;
+  function metrics(txt, fs) { g.font = `700 ${fs}px ${ABC_FONT}`; return g.measureText(txt); }
+  function place(W, H, txt) {
+    let fs = H * .82, m = metrics(txt, fs);
+    const bw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight, bh = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+    const k = Math.min((W * .8) / (bw || 1), (H * .8) / (bh || 1)); fs *= k; m = metrics(txt, fs);
+    const x = W / 2 - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, y = H / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+    return { fs, x, y };
+  }
+  function draw() {
+    const W = C.W, H = C.H, txt = items[i]; if (!W || !H) return;
+    done = false; last = null; colour = COLS[i % COLS.length];
+    nextB.classList.remove('hint');
+    g.clearRect(0, 0, W, H);
+    const p = place(W, H, txt);
+    g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = `700 ${p.fs}px ${ABC_FONT}`;
+    g.fillStyle = '#f1e8d8'; g.fillText(txt, p.x, p.y);
+    g.setLineDash([p.fs * .04, p.fs * .035]); g.lineWidth = Math.max(2, p.fs * .012); g.strokeStyle = '#b9ad98'; g.strokeText(txt, p.x, p.y); g.setLineDash([]);
+    /* coverage map: the glyph at low resolution */
+    const cell = Math.max(5, Math.round(p.fs / 40)), cols = Math.ceil(W / cell), rows = Math.ceil(H / cell);
+    const off = document.createElement('canvas'); off.width = cols; off.height = rows;
+    const o = off.getContext('2d'); o.font = `700 ${p.fs / cell}px ${ABC_FONT}`; o.textBaseline = 'alphabetic'; o.fillText(txt, p.x / cell, p.y / cell);
+    const a = o.getImageData(0, 0, cols, rows).data, mask = new Uint8Array(cols * rows);
+    let total = 0; for (let k = 0; k < mask.length; k++) if (a[k * 4 + 3] > 110) { mask[k] = 1; total++; }
+    cover = { cell, cols, rows, mask, total, got: 0, p, brush: Math.max(14, p.fs * .12) };
+  }
+  function mark(x, y) {
+    const c = cover; if (!c) return;
+    const r = c.brush / 2, x0 = Math.max(0, Math.floor((x - r) / c.cell)), x1 = Math.min(c.cols - 1, Math.floor((x + r) / c.cell)), y0 = Math.max(0, Math.floor((y - r) / c.cell)), y1 = Math.min(c.rows - 1, Math.floor((y + r) / c.cell));
+    for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
+      const k = yy * c.cols + xx, cx = (xx + .5) * c.cell - x, cy = (yy + .5) * c.cell - y;
+      if (c.mask[k] === 1 && cx * cx + cy * cy <= r * r) { c.mask[k] = 2; c.got++; }
+    }
+  }
+  function stroke(x, y) {
+    if (!cover) return;
+    g.strokeStyle = colour; g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = cover.brush; g.globalAlpha = .85;
+    const [lx, ly] = last || [x, y];
+    g.beginPath(); g.moveTo(lx, ly); g.lineTo(x + .01, y); g.stroke(); g.globalAlpha = 1;
+    const d = Math.hypot(x - lx, y - ly), n = Math.max(1, Math.ceil(d / (cover.cell * .5)));
+    for (let k = 1; k <= n; k++) mark(lx + (x - lx) * k / n, ly + (y - ly) * k / n);
+    last = [x, y];
+    if (!done && cover.total && cover.got / cover.total > .62) finish();
+  }
+  async function finish() {
+    done = true;
+    const p = cover.p; g.globalAlpha = .92; g.fillStyle = colour; g.font = `700 ${p.fs}px ${ABC_FONT}`; g.fillText(items[i], p.x, p.y); g.globalAlpha = 1;
+    cheer(box);
+    await UI.say(`${praise()} You traced ${speak(items[i])}.`);
+    if (ctx.alive) nextB.classList.add('hint');
+  }
+  onDrag(ctx, C.cv, { down: e => { last = null; stroke(...localXY(C.cv, e)); }, move: e => stroke(...localXY(C.cv, e)), up: () => { last = null; } });
+  function move(d) { i = (i + d + items.length) % items.length; draw(); intro(); }
+  const intro = () => UI.prompt(`Trace ${items[i]}`, `Let's trace ${speak(items[i])}. Follow the dotted line with your finger.`);
+  draw(); intro();
+}
+game('letters', 'Trace Letters', { abc: 'Ss' }, (el, ctx) => {
+  const items = S.case === 'upper' ? LETTERS : S.case === 'lower' ? LETTERS.map(L => L.toLowerCase()) : LETTERS.flatMap(L => [L, L.toLowerCase()]);
+  tracer(el, ctx, items, { speak: t => (t === t.toLowerCase() && S.case !== 'lower' ? 'little ' : '') + sayL(t) });
+});
+
+game('letters', 'Spell It', '✏️', (el, ctx) => {
+  const WORDLIST = [['CAT', '🐱'], ['DOG', '🐶'], ['SUN', '🌞'], ['BUS', '🚌'], ['PIG', '🐷'], ['HAT', '🎩'], ['BEE', '🐝'], ['COW', '🐮'], ['CAR', '🚗'], ['EGG', '🥚'], ['FOX', '🦊'], ['OWL', '🦉'],
+    ['ANT', '🐜'], ['KEY', '🔑'], ['MOON', '🌙'], ['FISH', '🐟'], ['DUCK', '🦆'], ['FROG', '🐸'], ['STAR', '⭐'], ['CAKE', '🎂'], ['BALL', '⚽'], ['BEAR', '🐻'], ['SOCK', '🧦'], ['TREE', '🌳'], ['BOAT', '⛵'], ['MILK', '🥛'], ['LION', '🦁']];
+  const deck = makeDeck(WORDLIST);
+  const nameLetters = S.name.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 10);
+  let useName = nameLetters.length >= 2, step = 0;
+  const pic = h('div', { class: 'sp-pic emo', 'aria-hidden': 'true' }), slots = h('div', { class: 'sp-slots' });
+  const tiles = h('div', { class: 'opts' }), area = h('div', { class: 'q-area' }, tiles);
+  const trail = h('div', { class: 'trail', 'aria-hidden': 'true' }, Array.from({ length: 5 }, () => h('i')));
+  el.append(h('div', { class: 'quiz' }, h('div', { class: 'sp-top' }, pic, slots), area, trail));
+  const refit = fitGrid(ctx, tiles, { max: 150 });
+  let word = '', said = '', k = 0, lock = false, misses = 0;
+  const show = L => S.case === 'upper' ? L : L.toLowerCase();
+  function next() {
+    let e;
+    if (useName) { word = nameLetters; e = '🧒'; said = S.name; useName = false; }
+    else { const w = deck(); word = w[0]; e = w[1]; said = word.toLowerCase(); }
+    k = 0; lock = false; misses = 0;
+    pic.textContent = e;
+    slots.style.setProperty('--len', word.length);
+    slots.replaceChildren(...word.split('').map(L => h('span', { class: 'sp-slot abc', text: show(L) })));
+    slots.children[0].classList.add('now');
+    tiles.replaceChildren(...shuffle(word.split('')).map(L => {
+      const b = h('button', { class: 'opt abc', text: show(L), 'aria-label': show(L), onclick: () => tap(b, L) });
+      return b;
+    }));
+    refit();
+    UI.prompt(`Spell ${word === nameLetters && said === S.name ? S.name : show(word)}`, `Let's spell ${said}! Find ${sayL(word[0])}.`);
+  }
+  async function tap(b, L) {
+    if (lock || b.disabled) return;
+    if (L !== word[k]) {
+      wobble(b); Sound.soft(); misses++;
+      if (misses >= 2) [...tiles.children].find(t => !t.disabled && t.textContent === show(word[k]))?.classList.add('hint');
+      UI.say(`That's ${sayL(L)}. We need ${sayL(word[k])}.`);
+      return;
+    }
+    misses = 0; b.disabled = true; b.classList.remove('hint'); b.classList.add('used');
+    const slot = slots.children[k]; slot.classList.remove('now'); slot.classList.add('got'); fx(slot, POP, 360);
+    Sound.tone(523 + k * 60, .25, 'sine', .1);
+    k++;
+    if (k < word.length) { slots.children[k].classList.add('now'); UI.say(`${capFirst(sayL(L))}. Now ${sayL(word[k])}.`); return; }
+    lock = true; cheer(slots);
+    await UI.say(word.split('').map(x => capFirst(sayL(x))).join(', ') + `. ${capFirst(said)}! ${praise()}`);
+    if (!ctx.alive) return;
+    trail.children[step]?.classList.add('on'); step++;
+    await ctx.wait(500);
+    if (step >= 5) finale(ctx, { again: () => { step = 0; [...trail.children].forEach(i => i.classList.remove('on')); next(); } });
+    else next();
+  }
+  next();
+});
+
+/* =====================================================================
+   NUMBERS
+   ===================================================================== */
+game('numbers', 'Counting Book', '🐞', (el, ctx) => {
+  let n = 1, cg = null;
+  const things = makeDeck(THINGS);
+  const num = h('button', { class: 'cb-num abc', 'aria-label': 'Hear it again', onclick: () => UI.repeat() });
+  const box = h('div', { class: 'cb-box' });
+  const nextB = navBtn('next', () => move(1), 'Next number', 'go');
+  el.append(h('div', { class: 'cb' }, num, box), h('div', { class: 'navs' }, navBtn('prev', () => move(-1), 'Previous number'), nextB));
+  let thing;
+  function move(d) { n = ((n - 1 + d + S.upto) % S.upto) + 1; show(d); }
+  function show(d = 0) {
+    thing = things(); num.textContent = n; box.replaceChildren(); nextB.classList.remove('hint');
+    if (cg) cg.grid.remove();
+    cg = countGrid(ctx, box, thing, n, { max: 140, onCount: async c => {
+      if (c < n) { UI.say(String(c)); return; }
+      cheer(num);
+      await UI.say(`${n} ${plural(thing, n)}! ${praise()}`);
+      if (ctx.alive) nextB.classList.add('hint');
+    } });
+    if (d) fx(box, [{ opacity: 0, transform: `translateX(${d * 30}px)` }, { opacity: 1, transform: 'none' }], 300);
+    UI.prompt(`${n} ${plural(thing, n)}`, n === 1 ? `One. Tap the ${thing[1]}!` : `${n}. Let's count the ${thing[2]}. Tap each one.`);
+  }
+  swipe(ctx, box, () => move(1), () => move(-1));
+  show();
+});
+
+game('numbers', 'How Many?', '🍎', (el, ctx) => {
+  const top = Math.min(S.upto, 10), nums = makeDeck(Array.from({ length: top }, (_, i) => i + 1)), things = makeDeck(THINGS);
+  quiz(el, ctx, {
+    showClass: 'show-grow',
+    grid: { max: 170 },
+    round(show) {
+      const n = nums(), t = things();
+      const box = h('div', { class: 'hm-box' }); show.append(box);
+      requestAnimationFrame(() => { if (ctx.alive) countGrid(ctx, box, t, n, { max: 120 }); });
+      const pool = Array.from({ length: top }, (_, i) => i + 1).filter(x => x !== n).sort((a, b) => Math.abs(a - n) - Math.abs(b - n) || Math.random() - .5);
+      const opts = shuffle([n, ...shuffle(pool.slice(0, Math.max(S.choices + 1, 3))).slice(0, S.choices - 1)]);
+      return {
+        prompt: [`How many ${t[2]}?`, `How many ${t[2]}? Tap them to count.`],
+        options: opts.map(x => ({ value: x, node: String(x), cls: 'abc' + (x > 9 ? ' two' : ''), label: String(x) })),
+        answer: n,
+        right: () => `${praise()} ${n} ${plural(t, n)}.`,
+        wrong: o => `That's ${o.value}. Let's count them again.`
+      };
+    }
+  });
+});
+
+game('numbers', 'Find the Number', { abc: '7' }, (el, ctx) => {
+  const all = Array.from({ length: S.upto }, (_, i) => i + 1), deck = makeDeck(all);
+  quiz(el, ctx, {
+    round() {
+      const n = deck(), others = sample(all.filter(x => x !== n && !(n > 9 && x > 9 && String(x).split('').reverse().join('') === String(n))), S.choices - 1);
+      return {
+        prompt: [`Find ${n}`, `Can you find the number ${n}?`],
+        options: shuffle([n, ...others]).map(x => ({ value: x, node: String(x), cls: 'abc' + (x > 9 ? ' two' : ''), label: String(x) })),
+        answer: n,
+        right: () => `${praise()} That's ${n}.`,
+        wrong: o => `That's ${o.value}. Can you find ${n}?`
+      };
+    }
+  });
+});
+
+/* Dot to dot: tap or slide through the dots in order, and the picture appears. */
+const heartPts = () => Array.from({ length: 10 }, (_, k) => { const t = k * TAU / 10, x = 16 * Math.sin(t) ** 3, y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t); return [50 + x * 2.6, 44 - y * 2.6]; });
+const DOTS = [
+  { name: 'star', fill: '#efbd45', pts: starPts(5, 45, 19, 50, 53) },
+  { name: 'house', fill: '#ef8b7f', pts: [[20, 88], [20, 46], [50, 14], [80, 46], [80, 88]] },
+  { name: 'heart', fill: '#f06292', pts: heartPts() },
+  { name: 'fish', fill: '#6ea7da', pts: [[10, 50], [28, 31], [52, 27], [70, 40], [90, 24], [90, 76], [70, 60], [52, 73], [28, 69]] },
+  { name: 'rocket', fill: '#b49ddc', pts: [[50, 5], [63, 28], [63, 62], [80, 86], [60, 79], [40, 79], [20, 86], [37, 62], [37, 28]] },
+  { name: 'crown', fill: '#efbd45', pts: [[12, 80], [12, 30], [31, 54], [50, 20], [69, 54], [88, 30], [88, 80]] },
+  { name: 'tree', fill: '#86c08f', pts: [[50, 5], [76, 40], [63, 40], [86, 74], [14, 74], [37, 40], [24, 40]] },
+  { name: 'boat', fill: '#6ea7da', pts: [[8, 56], [92, 56], [76, 82], [24, 82]] }
+];
+game('numbers', 'Dot to Dot', () => { const e = s('svg', { viewBox: '0 0 100 100' }); const p = starPts(5, 44, 19, 50, 53); e.append(s('path', { d: 'M' + p.map(q => q.join(' ')).join('L') + 'z', fill: 'none', stroke: '#5b8fc2', 'stroke-width': 5, 'stroke-dasharray': '2 9', 'stroke-linecap': 'round' }), ...p.map(q => s('circle', { cx: q[0], cy: q[1], r: 5, fill: '#3b3550' }))); return e; }, (el, ctx) => {
+  const deck = makeDeck(DOTS);
+  const wrap = h('div', { class: 'dd' }), nextB = navBtn('next', () => start(), 'Next picture', 'go');
+  el.append(wrap, h('div', { class: 'navs' }, nextB));
+  let shape, k, svg, line, fillP, dots = [], busy = false;
+  function start() {
+    shape = deck(); k = 0; busy = false; nextB.classList.remove('hint'); nextB.hidden = true;
+    const pts = shape.pts, cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+    svg = s('svg', { viewBox: '-8 -8 116 116', class: 'dd-svg', role: 'img', 'aria-label': 'Dot to dot' });
+    fillP = s('path', { d: 'M' + pts.map(p => p.join(' ')).join('L') + 'z', fill: shape.fill, opacity: 0, class: 'dd-fill' });
+    line = s('polyline', { points: '', fill: 'none', stroke: '#3b3550', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+    svg.append(fillP, line);
+    dots = pts.map((p, i) => {
+      const dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1, lx = p[0] + dx / d * 8, ly = p[1] + dy / d * 8;
+      const g = s('g', { class: 'dd-dot' }, s('circle', { cx: p[0], cy: p[1], r: 10, fill: 'transparent', class: 'dd-hit' }), s('circle', { cx: p[0], cy: p[1], r: 3, class: 'dd-c' }),
+        s('text', { x: lx, y: ly + 2.4, 'text-anchor': 'middle', 'font-size': 7, 'font-family': ABC_FONT, 'font-weight': 700, fill: '#3b3550' }, String(i + 1)));
+      svg.append(g); return g;
+    });
+    wrap.replaceChildren(svg);
+    dots[0].classList.add('next');
+    UI.prompt('Join the dots', 'Join the dots! Start at number 1.');
+  }
+  const toSvg = e => { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const m = svg.getScreenCTM(); return m ? pt.matrixTransform(m.inverse()) : { x: -99, y: -99 }; };
+  function near(e, i, r) { const p = toSvg(e), q = shape.pts[i]; return Math.hypot(p.x - q[0], p.y - q[1]) < r; }
+  async function hit(i) {
+    if (busy || i !== k) return;
+    dots[k].classList.remove('next'); dots[k].classList.add('done');
+    line.setAttribute('points', shape.pts.slice(0, k + 1).map(p => p.join(',')).join(' '));
+    Sound.tone(392 * 2 ** (k / 12 * 2), .25, 'sine', .1);
+    k++;
+    if (k < shape.pts.length) { dots[k].classList.add('next'); UI.say(String(k)); return; }
+    busy = true;
+    line.setAttribute('points', [...shape.pts, shape.pts[0]].map(p => p.join(',')).join(' '));
+    fx(fillP, [{ opacity: 0 }, { opacity: .9 }], 700, { fill: 'forwards' }); fillP.setAttribute('opacity', .9);
+    cheer(wrap);
+    await UI.say(`${k}! It's ${art(shape.name)}! ${praise()}`);
+    if (ctx.alive) { nextB.hidden = false; nextB.classList.add('hint'); }
+  }
+  let down = false;
+  ctx.on(wrap, 'pointerdown', e => {
+    if (!svg) return; down = true; try { wrap.setPointerCapture(e.pointerId); } catch { /* gone */ }
+    if (busy) return;
+    if (near(e, k, 11)) hit(k);
+    else { const j = shape.pts.findIndex((q, i) => i !== k && near(e, i, 8)); if (j >= 0) { wobble(dots[k]); Sound.soft(); UI.say(`Find number ${k + 1}.`); } }
+  });
+  ctx.on(wrap, 'pointermove', e => { if (down && !busy && near(e, k, 9)) hit(k); });
+  ctx.on(wrap, 'pointerup', () => { down = false; });
+  ctx.on(wrap, 'pointercancel', () => { down = false; });
+  start();
+});
+
+game('numbers', 'Trace Numbers', { abc: '3' }, (el, ctx) => {
+  const items = Array.from({ length: S.upto === 5 ? 5 : 10 }, (_, i) => String(i + 1));
+  tracer(el, ctx, items, { speak: t => t });
+});
+
+game('numbers', 'Feed the Monster', '👾', (el, ctx) => {
+  const FOOD = [['🍎', 'apple', 'apples'], ['🍌', 'banana', 'bananas'], ['🍓', 'strawberry', 'strawberries'], ['🍪', 'biscuit', 'biscuits'], ['🥕', 'carrot', 'carrots'], ['🍩', 'doughnut', 'doughnuts'], ['🍐', 'pear', 'pears'], ['🧁', 'cupcake', 'cupcakes'], ['🍇', 'grape', 'grapes']];
+  const top = Math.min(S.upto, 10), foods = makeDeck(FOOD), nums = makeDeck(Array.from({ length: top }, (_, i) => i + 1));
+  const mouth = s('ellipse', { cx: 100, cy: 132, rx: 34, ry: 9, fill: '#5b3d6b', class: 'mon-mouth' });
+  const pupils = [s('circle', { cx: 74, cy: 82, r: 8, fill: '#3b3550' }), s('circle', { cx: 126, cy: 82, r: 8, fill: '#3b3550' })];
+  const mon = s('svg', { viewBox: '0 0 200 200', class: 'mon', 'aria-hidden': 'true' },
+    s('path', { d: 'M52 40 40 14 70 32M148 40l12-26-30 18', fill: '#9a82c8' }),
+    s('path', { d: 'M100 28c48 0 76 36 76 86c0 44-26 70-76 70S24 158 24 114c0-50 28-86 76-86z', fill: '#b49ddc' }),
+    s('ellipse', { cx: 100, cy: 150, rx: 44, ry: 26, fill: '#d6c9ee' }),
+    s('circle', { cx: 74, cy: 82, r: 19, fill: '#fff' }), s('circle', { cx: 126, cy: 82, r: 19, fill: '#fff' }), pupils, mouth,
+    s('ellipse', { cx: 56, cy: 110, rx: 9, ry: 5, fill: '#f4a3b8', opacity: .7 }), s('ellipse', { cx: 144, cy: 110, rx: 9, ry: 5, fill: '#f4a3b8', opacity: .7 }));
+  const sign = h('div', { class: 'mon-sign' }), monB = h('div', { class: 'mon-w' }, mon, sign);
+  const tray = h('div', { class: 'opts tray' }), area = h('div', { class: 'q-area' }, tray);
+  const trail = h('div', { class: 'trail', 'aria-hidden': 'true' }, Array.from({ length: 5 }, () => h('i')));
+  el.append(h('div', { class: 'quiz' }, monB, area, trail));
+  const refit = fitGrid(ctx, tray, { max: 120, min: 48 });
+  let want = 0, ate = 0, food, step = 0, lock = false;
+  function round() {
+    want = nums(); ate = 0; food = foods(); lock = false;
+    sign.replaceChildren(h('b', { class: 'abc', text: String(want) }), h('span', { class: 'mon-dots' }, Array.from({ length: want }, () => h('i'))));
+    tray.replaceChildren(...Array.from({ length: Math.min(want + 2, 12) }, () => h('button', { class: 'opt food', 'aria-label': food[1], onclick: e => feed(e.currentTarget) }, emo(food[0]))));
+    refit();
+    UI.prompt(`Feed me ${want} ${plural(food, want)}`, `I'm hungry! Can you give me ${want} ${plural(food, want)}, please?`);
+  }
+  async function feed(b) {
+    if (lock || b.disabled) return;
+    if (ate >= want) { UI.say('I’m full!'); return; }
+    b.disabled = true; ate++;
+    const n = ate, r = b.getBoundingClientRect(), m = mouth.getBoundingClientRect();
+    const fly = h('span', { class: 'floaty emo', text: food[0] }); fly.style.left = r.left + r.width / 2 + 'px'; fly.style.top = r.top + r.height / 2 + 'px'; fly.style.fontSize = r.height * .55 + 'px';
+    document.body.append(fly); b.classList.add('gone');
+    mouth.setAttribute('ry', 24);
+    sign.querySelectorAll('.mon-dots i')[n - 1]?.classList.add('on');
+    const dx = m.left + m.width / 2 - (r.left + r.width / 2), dy = m.top + m.height / 2 - (r.top + r.height / 2);
+    await fx(fly, [{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.4)`, opacity: .6 }], 480, { easing: 'ease-in' }).finished.catch(() => {});
+    fly.remove();
+    if (!ctx.alive) return;
+    Sound.munch(); mouth.setAttribute('ry', 9);
+    fx(mon, [{ transform: 'scale(1)' }, { transform: 'scale(1.05,.95)' }, { transform: 'scale(1)' }], 300);
+    if (n < want) { UI.say(String(n)); return; }
+    lock = true;
+    cheer(monB, true); Sound.chime();
+    await UI.say(`Yum yum! ${want} ${plural(food, want)}. Thank you!`);
+    if (!ctx.alive) return;
+    trail.children[step]?.classList.add('on'); step++;
+    await ctx.wait(400);
+    if (step >= 5) finale(ctx, { again: () => { step = 0; [...trail.children].forEach(i => i.classList.remove('on')); round(); } });
+    else round();
+  }
+  ctx.interval(() => { if (calmNow()) return; pupils.forEach(p => fx(p, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)' }, { transform: 'scaleY(1)' }], 220)); }, 3800);
+  round();
+});
+
+/* A row of five dots that fill as rounds are won, then a sticker. */
+function makeTrail(goal = 5) {
+  const el = h('div', { class: 'trail', 'aria-hidden': 'true' }, Array.from({ length: goal }, () => h('i')));
+  let n = 0;
+  return { el, add() { el.children[n]?.classList.add('on'); n++; return n >= goal; }, reset() { n = 0; [...el.children].forEach(i => i.classList.remove('on')); } };
+}
+async function roundWon(ctx, trail, next) {
+  const full = trail.add();
+  await ctx.wait(calmNow() ? 300 : 600);
+  if (!ctx.alive) return;
+  if (full) finale(ctx, { again: () => { trail.reset(); next(); } }); else next();
+}
+/* Drag a piece, or tap it and then tap where it goes. Shared by Shape Sorter and Jigsaw. */
+function dragPiece(p, { canStart, onLift, onDrop, onTap }) {
+  let sx = 0, sy = 0, moved = false, id = null;
+  p.addEventListener('pointerdown', e => {
+    if (id !== null || !canStart(p)) return;
+    id = e.pointerId; sx = e.clientX; sy = e.clientY; moved = false;
+    try { p.setPointerCapture(id); } catch { /* gone */ }
+    p.classList.add('lift');
+  });
+  p.addEventListener('pointermove', e => {
+    if (e.pointerId !== id) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.hypot(dx, dy) > 10) { moved = true; onLift(p); }
+    if (moved) p.style.transform = `translate(${dx}px,${dy}px) scale(1.06)`;
+  });
+  const end = (e, cancel) => {
+    if (e.pointerId !== id) return;
+    id = null; p.classList.remove('lift');
+    if (!moved && !cancel) { onTap(p); return; }
+    onDrop(p, cancel);
+  };
+  p.addEventListener('pointerup', e => end(e, false));
+  p.addEventListener('pointercancel', e => end(e, true));
+}
+function snapBack(p) { const t = p.style.transform; p.style.transform = ''; if (t) fx(p, [{ transform: t }, { transform: 'none' }], 300); }
+/* Move a node into a new parent and slide it there from where it was. */
+function flipInto(node, parent, fromRect) {
+  parent.replaceChildren(node);
+  const to = node.getBoundingClientRect();
+  node.style.transformOrigin = '0 0';
+  fx(node, [{ transform: `translate(${fromRect.left - to.left}px,${fromRect.top - to.top}px) scale(${fromRect.width / (to.width || 1)},${fromRect.height / (to.height || 1)})` }, { transform: 'none' }], 340);
+}
+const nearest = (rect, cands) => {
+  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+  let best = null, bd = Infinity;
+  for (const c of cands) { const q = c.getBoundingClientRect(), d = Math.hypot(q.left + q.width / 2 - cx, q.top + q.height / 2 - cy); if (d < bd) { bd = d; best = c; } }
+  return best && bd < best.getBoundingClientRect().width * .75 ? best : null;
+};
+
+/* =====================================================================
+   COLOURS & SHAPES
+   ===================================================================== */
+function balloon(c, i = 0) {
+  const e = s('svg', { viewBox: '0 0 100 150', class: 'bal', style: `--d:${(i * .37) % 1.4}s`, 'aria-hidden': 'true' },
+    s('path', { d: 'M50 103q-7 15 3 25q8 10-2 22', fill: 'none', stroke: '#a49cb5', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+    s('ellipse', { cx: 50, cy: 52, rx: 38, ry: 46, fill: c }), s('path', { d: 'M44 96h12l-6 8z', fill: c }),
+    s('ellipse', { cx: 36, cy: 33, rx: 7, ry: 13, fill: '#fff', opacity: .45, transform: 'rotate(-22 36 33)' }));
+  return e;
+}
+game('colours', 'Colour Hunt', '🎈', (el, ctx) => {
+  const pool = COLOURS.slice(0, S.choices >= 4 ? 8 : 7), deck = makeDeck(pool);
+  quiz(el, ctx, {
+    grid: { ratio: 1.45, max: 210 },
+    round() {
+      const c = deck(), others = sample(pool.filter(x => x !== c), S.choices - 1);
+      return {
+        prompt: [`Find ${c.n}`, `Can you find the ${c.n} balloon?`],
+        options: shuffle([c, ...others]).map((x, i) => ({ value: x.n, node: balloon(x.c, i), cls: 'balloon', label: x.n + ' balloon' })),
+        answer: c.n,
+        right: () => `${praise()} That's ${c.n}.`,
+        wrong: o => `That one is ${o.value}. Can you find ${c.n}?`
+      };
+    },
+    onRight(o) { fx(o.el.firstChild, [{ transform: 'none' }, { transform: 'translateY(-120vh) rotate(8deg)' }], 1700, { easing: 'cubic-bezier(.5,0,.8,.4)', fill: 'forwards' }); }
+  });
+});
+
+game('colours', 'Shape Sorter', () => { const e = s('svg', { viewBox: '0 0 120 100' }); e.append(s('g', { transform: 'translate(0 20) scale(.55)' }, s('path', { d: SHAPES.circle.d, fill: '#6ea7da' })), s('g', { transform: 'translate(34 6) scale(.55)' }, s('path', { d: SHAPES.triangle.d, fill: '#ef8b7f' })), s('g', { transform: 'translate(66 24) scale(.55)' }, s('path', { d: SHAPES.star.d, fill: '#efbd45' }))); return e; }, (el, ctx) => {
+  const COLS = ['#ef8b7f', '#6ea7da', '#efbd45', '#86c08f', '#b49ddc', '#f06292'];
+  const n = S.choices + 1, trail = makeTrail();
+  const board = h('div', { class: 'ss-board' }), tray = h('div', { class: 'ss-tray' }), wrap = h('div', { class: 'ss' }, board, tray);
+  el.append(wrap, trail.el);
+  let holes = [], left = 0, sel = null, busy = false;
+  const size = () => {
+    const W = wrap.clientWidth, H = wrap.clientHeight; if (!W || !H) return;
+    let best = { c: n, s: 0 };
+    for (let c = 1; c <= n; c++) { const r = Math.ceil(n / c), sz = Math.min((W - 36 - 14 * (c - 1)) / c, (H / 2 - 48 - 14 * (r - 1)) / r, 170); if (sz > best.s + .5) best = { c, s: sz }; }
+    wrap.style.setProperty('--ss', Math.floor(best.s) + 'px'); wrap.style.setProperty('--sc', best.c);
+  };
+  const ro = new ResizeObserver(size); ro.observe(wrap); ctx.onDestroy(() => ro.disconnect());
+  const nm = k => SHAPES[k].name;
+  function round() {
+    const keys = sample(n <= 3 ? SHAPE_KEYS.slice(0, 5) : SHAPE_KEYS, n), cols = shuffle(COLS.slice());
+    holes = keys.map(k => { const d = h('button', { class: 'ss-hole', 'aria-label': nm(k) + ' hole', onclick: () => holeTap(d) }, shapeSvg(k, '#7a6450', 'none')); d.dataset.k = k; return d; });
+    board.replaceChildren(...holes);
+    tray.replaceChildren(...shuffle(keys.slice()).map((k, i) => {
+      const p = h('button', { class: 'ss-piece', 'aria-label': nm(k) }, shapeSvg(k, cols[i % cols.length], 'rgba(59,53,80,.22)', 2.5)); p.dataset.k = k;
+      dragPiece(p, { canStart: () => !busy && !p.dataset.done, onLift: () => { unselect(); Sound.tap(); UI.say(capFirst(nm(k))); }, onTap: select, onDrop: (pc, cancel) => { const hl = !cancel && nearest(pc.getBoundingClientRect(), holes.filter(x => !x.dataset.done)); if (hl) place(pc, hl); else snapBack(pc); } });
+      return p;
+    }));
+    left = n; sel = null; busy = false; size();
+    UI.prompt('Put each shape in its hole', 'Can you put each shape in its hole? Drag it, or tap it and then tap the hole.');
+  }
+  function select(p) { if (busy || p.dataset.done) return; if (sel === p) { unselect(); return; } unselect(); sel = p; p.classList.add('sel'); Sound.tap(); UI.say(`${capFirst(nm(p.dataset.k))}. Where does it go?`); }
+  function unselect() { if (sel) sel.classList.remove('sel'); sel = null; }
+  function holeTap(hl) { if (sel && !hl.dataset.done && !busy) place(sel, hl); }
+  async function place(p, hl) {
+    const k = p.dataset.k;
+    if (hl.dataset.k !== k) { snapBack(p); wobble(hl); Sound.soft(); UI.say(`That's the ${nm(hl.dataset.k)} hole. Where does the ${nm(k)} go?`); return; }
+    const from = p.firstChild.getBoundingClientRect();
+    p.dataset.done = '1'; hl.dataset.done = '1'; p.classList.remove('sel'); p.classList.add('placed'); p.style.transform = ''; sel = null;
+    flipInto(p.firstChild, hl, from); hl.classList.add('filled'); cheer(hl);
+    if (--left > 0) { UI.say(`${capFirst(nm(k))}!`); return; }
+    busy = true;
+    await UI.say(`${praise()} All the shapes are in.`);
+    if (ctx.alive) roundWon(ctx, trail, round);
+  }
+  round();
+});
+
+game('colours', 'Mix Colours', '🎨', (el, ctx) => {
+  const POTS = [{ n: 'red', c: '#e53935' }, { n: 'yellow', c: '#fdd835' }, { n: 'blue', c: '#1e88e5' }, { n: 'white', c: '#ffffff' }];
+  const MIX = { 'red+yellow': ['orange', '#fb8c00', '🍊'], 'blue+yellow': ['green', '#43a047', '🐸'], 'blue+red': ['purple', '#8e24aa', '🍇'], 'red+white': ['pink', '#f48fb1', '🌸'], 'blue+white': ['light blue', '#90caf9', '💧'], 'white+yellow': ['light yellow', '#fff59d', '🐥'] };
+  const SAME = { red: '🍓', yellow: '🍌', blue: '🐳', white: '☁️' };
+  const paint = h('div', { class: 'mx-paint' }), res = h('div', { class: 'mx-res emo', 'aria-hidden': 'true' }), bowl = h('div', { class: 'mx-bowl' }, paint, res);
+  const pots = h('div', { class: 'mx-pots' }, POTS.map(p => {
+    const b = h('button', { class: 'mx-pot', 'aria-label': p.n + ' paint', onclick: () => tap(p, b) }, s('svg', { viewBox: '0 0 100 110', 'aria-hidden': 'true' },
+      s('rect', { x: 12, y: 32, width: 76, height: 70, rx: 14, fill: p.c, stroke: p.n === 'white' ? '#d8cfbf' : 'none', 'stroke-width': 3 }),
+      s('rect', { x: 6, y: 18, width: 88, height: 20, rx: 9, fill: '#e7dcc8' }), s('path', { d: 'M22 38q4 16 8 0q4 12 8 0', fill: p.c, stroke: p.n === 'white' ? '#d8cfbf' : 'none', 'stroke-width': 2 }),
+      s('rect', { x: 24, y: 54, width: 52, height: 26, rx: 8, fill: '#fff', opacity: .55 })));
+    return b;
+  }));
+  el.append(h('div', { class: 'mx' }, bowl, pots));
+  let first = null, busy = false, done = false;
+  async function tap(p, b) {
+    if (busy) return;
+    Sound.tap();
+    busy = true;
+    const r = b.getBoundingClientRect(), q = bowl.getBoundingClientRect();
+    const blob = h('i', { class: 'floaty mx-blob' }); blob.style.background = p.c; blob.style.left = r.left + r.width / 2 + 'px'; blob.style.top = r.top + r.height * .3 + 'px';
+    document.body.append(blob);
+    await fx(blob, [{ transform: 'translate(-50%,-50%) scale(.6)' }, { transform: `translate(calc(-50% + ${q.left + q.width / 2 - r.left - r.width / 2}px),calc(-50% + ${q.top + q.height / 2 - r.top - r.height * .3}px)) scale(1.2)` }], 450, { easing: 'ease-in' }).finished.catch(() => {});
+    blob.remove();
+    if (!ctx.alive) return;
+    Sound.blub();
+    if (!first || done) {
+      done = false; first = p; res.textContent = ''; paint.className = 'mx-paint one'; paint.style.background = p.c;
+      busy = false;
+      UI.prompt(capFirst(p.n), `${capFirst(p.n)}. Now pick another colour!`);
+      return;
+    }
+    const key = [first.n, p.n].sort().join('+'), mix = first.n === p.n ? [p.n, p.c, SAME[p.n]] : MIX[key];
+    paint.style.background = `conic-gradient(${first.c} 0 25%,${p.c} 0 50%,${first.c} 0 75%,${p.c} 0)`;
+    paint.className = 'mx-paint full';
+    if (!calmNow()) await fx(paint, [{ transform: 'scale(.85) rotate(0deg)' }, { transform: 'scale(1) rotate(720deg)' }], 1300, { easing: 'ease-in-out' }).finished.catch(() => {});
+    if (!ctx.alive) return;
+    paint.style.background = mix[1];
+    res.textContent = mix[2]; fx(res, POP, 500);
+    cheer(bowl);
+    done = true; busy = false;
+    UI.prompt(`${capFirst(first.n)} + ${p.n} = ${mix[0]}`, first.n === p.n ? `${capFirst(p.n)} and ${p.n} make ${p.n}!` : `${capFirst(first.n)} and ${p.n} make ${mix[0]}!`);
+  }
+  UI.prompt('Mix the paint', 'Let’s mix paint! Tap a colour, then another colour.');
+});
+
+game('colours', 'What Comes Next?', '❓', (el, ctx) => {
+  const dot = c => () => h('i', { class: 'pdot', style: `background:${c}` });
+  const SETS = [
+    [['🍎', 'apple'], ['🍌', 'banana'], ['🍇', 'grapes'], ['🍓', 'strawberry']],
+    [['🐶', 'dog'], ['🐱', 'cat'], ['🐰', 'bunny'], ['🐸', 'frog']],
+    [['🌞', 'sun'], ['🌙', 'moon'], ['⭐', 'star'], ['☁️', 'cloud']],
+    [['🚗', 'car'], ['🚌', 'bus'], ['🚂', 'train'], ['🚀', 'rocket']],
+    COLOURS.slice(0, 6).map(c => [dot(c.c), c.n])
+  ].map(set => set.map(([e, n]) => ({ mk: typeof e === 'function' ? e : () => emo(e), n })));
+  let r = 0;
+  quiz(el, ctx, {
+    showClass: 'pat',
+    grid: { max: 170 },
+    round(show) {
+      const set = pick(SETS), kinds = r++ < 2 ? ['AB'] : S.choices >= 3 ? ['AB', 'AB', 'AAB', 'ABB', 'ABC'] : ['AB', 'AB', 'AAB', 'ABB'];
+      const kind = pick(kinds), units = { AB: [0, 1], AAB: [0, 0, 1], ABB: [0, 1, 1], ABC: [0, 1, 2] }[kind];
+      const items = sample(set, 3), seq = Array.from({ length: 5 }, (_, i) => items[units[i % units.length]]), ans = items[units[5 % units.length]];
+      const used = [...new Set(units)].map(u => items[u]), extra = set.filter(x => !used.includes(x));
+      const opts = shuffle([...used, ...sample(extra, Math.max(0, S.choices - used.length))]).slice(0, Math.max(2, S.choices));
+      if (!opts.includes(ans)) opts[0] = ans;
+      const slot = h('span', { class: 'pslot', text: '?' });
+      show.append(...seq.map(x => h('span', { class: 'pitem' }, x.mk())), slot);
+      const names = seq.map(x => x.n).join(', ');
+      return {
+        prompt: ['What comes next?', `${names}. What comes next?`],
+        options: shuffle(opts).map(x => ({ value: x.n, node: x.mk(), label: x.n })),
+        answer: ans.n, slot, ans,
+        right: () => `${names}, ${ans.n}! ${praise()}`,
+        wrong: o => `Not ${o.value}. Listen: ${names}...`
+      };
+    },
+    onRight(o, round) { round.slot.replaceChildren(round.ans.mk()); round.slot.classList.add('got'); fx(round.slot, POP, 400); }
+  });
+});
+
+game('colours', 'Big or Small', '🐘', (el, ctx) => {
+  const POOL = [['🐘', 'elephant'], ['🐶', 'dog'], ['🍎', 'apple'], ['⭐', 'star'], ['🐟', 'fish'], ['🚗', 'car'], ['🎈', 'balloon'], ['🐢', 'turtle'], ['🌳', 'tree'], ['🦆', 'duck'], ['🍓', 'strawberry'], ['🐻', 'bear']];
+  const deck = makeDeck(POOL);
+  quiz(el, ctx, {
+    round() {
+      const [e, n] = deck(), want = Math.random() < .5 ? 'big' : 'small', other = want === 'big' ? 'small' : 'big';
+      return {
+        prompt: [`Tap the ${want} ${n}`, `Can you tap the ${want} ${n}?`],
+        options: shuffle(['big', 'small']).map(v => ({ value: v, node: emo(e, 'bs-' + v), label: `${v} ${n}` })),
+        answer: want,
+        right: () => `${praise()} That's the ${want} ${n}.`,
+        wrong: () => `That's the ${other} ${n}. Find the ${want} one!`
+      };
+    }
+  });
+});
+
+game('colours', 'Shadow Match', '🦒', (el, ctx) => {
+  const POOL = [['🐘', 'elephant'], ['🦒', 'giraffe'], ['🐢', 'turtle'], ['🦋', 'butterfly'], ['🐌', 'snail'], ['🦀', 'crab'], ['🐇', 'rabbit'], ['🐓', 'rooster'], ['🦆', 'duck'], ['🐄', 'cow'],
+    ['🐈', 'cat'], ['🐕', 'dog'], ['🐎', 'horse'], ['🐙', 'octopus'], ['🍌', 'banana'], ['🍐', 'pear'], ['🍄', 'mushroom'], ['🌳', 'tree'], ['⛵', 'boat'], ['🚗', 'car'],
+    ['✈️', 'aeroplane'], ['🎸', 'guitar'], ['🔑', 'key'], ['☂️', 'umbrella'], ['🌙', 'moon'], ['⭐', 'star'], ['❤️', 'heart'], ['🦕', 'dinosaur'], ['🐳', 'whale'], ['🚲', 'bike'], ['🏠', 'house'], ['🍎', 'apple']];
+  const deck = makeDeck(POOL);
+  quiz(el, ctx, {
+    showClass: 'show-sh',
+    round(show) {
+      const t = deck(), others = sample(POOL.filter(x => x !== t), S.choices - 1);
+      show.append(emo(t[0], 'sh-target'));
+      return {
+        prompt: [`Find the ${t[1]}’s shadow`, `Which shadow belongs to the ${t[1]}?`],
+        options: shuffle([t, ...others]).map(x => ({ value: x[1], node: emo(x[0], 'shadow'), label: x[1] + ' shadow' })),
+        answer: t[1],
+        right: () => `${praise()} That's the ${t[1]}'s shadow.`,
+        wrong: o => `That's the ${o.value}'s shadow. Try another one.`
+      };
+    },
+    onRight(o) { o.el.querySelector('.shadow')?.classList.add('lit'); }
+  });
+});
+
+game('colours', 'Jigsaw', '🧩', (el, ctx) => {
+  const PICS = [['🦁', 'lion', '#fcefc8'], ['🐳', 'whale', '#ddedfa'], ['🦋', 'butterfly', '#ece5f8'], ['🚂', 'train', '#fde3de'], ['🐢', 'turtle', '#e0f1e2'], ['🌻', 'sunflower', '#ddedfa'],
+    ['🚀', 'rocket', '#ece5f8'], ['🐘', 'elephant', '#fde3de'], ['🦄', 'unicorn', '#ece5f8'], ['🐙', 'octopus', '#fde3de'], ['🍉', 'watermelon', '#e0f1e2'], ['🐸', 'frog', '#fcefc8']];
+  const [cols, rows] = S.choices === 2 ? [2, 1] : S.choices === 3 ? [2, 2] : [3, 2];
+  const deck = makeDeck(PICS), trail = makeTrail();
+  const board = h('div', { class: 'jg-board' }), tray = h('div', { class: 'jg-tray' }), wrap = h('div', { class: 'jg' }, board, tray);
+  el.append(wrap, trail.el);
+  board.style.gridTemplateColumns = `repeat(${cols},1fr)`; board.style.gridTemplateRows = `repeat(${rows},1fr)`;
+  let slots = [], left = 0, sel = null, busy = false, pic;
+  function picture(e, bg) {
+    const c = document.createElement('canvas'); c.width = c.height = 480; const g = c.getContext('2d');
+    g.fillStyle = bg; g.fillRect(0, 0, 480, 480);
+    g.fillStyle = '#fff'; g.globalAlpha = .55; g.beginPath(); g.arc(240, 250, 200, 0, TAU); g.fill(); g.globalAlpha = 1;
+    g.font = `340px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, 240, 262);
+    return c.toDataURL('image/png');
+  }
+  const size = () => {
+    const W = wrap.clientWidth, H = wrap.clientHeight; if (!W || !H) return;
+    const land = W > H * 1.15;
+    wrap.classList.toggle('land', land);
+    const B = Math.floor(land ? Math.min(H * .94, W * .5) : Math.min(W * .92, H * .56));
+    board.style.width = board.style.height = B + 'px';
+    const pw = B / cols, ph = B / rows, TW = land ? W - B - 24 : W, TH = land ? H : H - B - 16, n = cols * rows;
+    let k = 1;
+    for (; k > .3; k -= .04) { const per = Math.max(1, Math.floor((TW + 10) / (pw * k + 10))), rws = Math.ceil(n / per); if (rws * (ph * k + 10) <= TH) break; }
+    wrap.style.setProperty('--pw', Math.floor(pw * k) + 'px'); wrap.style.setProperty('--ph', Math.floor(ph * k) + 'px');
+  };
+  const ro = new ResizeObserver(size); ro.observe(wrap); ctx.onDestroy(() => ro.disconnect());
+  function round() {
+    pic = deck(); const url = picture(pic[0], pic[2]);
+    board.style.setProperty('--img', `url("${url}")`); board.classList.remove('done');
+    slots = Array.from({ length: cols * rows }, (_, i) => { const d = h('div', { class: 'jg-slot', onclick: () => { if (sel && !d.firstChild && !busy) place(sel, d); } }); d.dataset.i = i; return d; });
+    board.replaceChildren(...slots);
+    tray.replaceChildren(...shuffle(slots.map((_, i) => {
+      const c = i % cols, r = Math.floor(i / cols);
+      const p = h('div', { class: 'jg-piece', role: 'button', 'aria-label': 'Jigsaw piece', style: `background-image:url("${url}");background-size:${cols * 100}% ${rows * 100}%;background-position:${cols > 1 ? c / (cols - 1) * 100 : 0}% ${rows > 1 ? r / (rows - 1) * 100 : 0}%` });
+      p.dataset.i = i;
+      dragPiece(p, { canStart: () => !busy && !p.dataset.done, onLift: () => { unselect(); Sound.tap(); }, onTap: q => { if (busy || q.dataset.done) return; if (sel === q) return unselect(); unselect(); sel = q; q.classList.add('sel'); Sound.tap(); },
+        onDrop: (q, cancel) => { const sl = !cancel && nearest(q.getBoundingClientRect(), slots.filter(x => !x.firstChild)); if (sl) place(q, sl); else snapBack(q); } });
+      return p;
+    })));
+    left = cols * rows; sel = null; busy = false; size();
+    UI.prompt('Make the picture', 'Let’s do a jigsaw! Put the pieces in the right places.');
+  }
+  function unselect() { if (sel) sel.classList.remove('sel'); sel = null; }
+  async function place(p, sl) {
+    if (p.dataset.i !== sl.dataset.i) { snapBack(p); wobble(p); Sound.soft(); UI.say('Not there. Try another place.'); return; }
+    const from = p.getBoundingClientRect();
+    p.dataset.done = '1'; p.classList.remove('sel'); p.style.transform = ''; sel = null;
+    const ghost = h('div', { class: 'jg-gap' }); ghost.style.width = from.width + 'px'; ghost.style.height = from.height + 'px'; p.replaceWith(ghost);
+    flipInto(p, sl, from); Sound.chime();
+    if (--left > 0) return;
+    busy = true; board.classList.add('done'); tray.replaceChildren(); cheer(board, true);
+    await UI.say(`You made ${art(pic[1])}! ${praise()}`);
+    if (ctx.alive) roundWon(ctx, trail, round);
+  }
+  round();
+});
+
+/* =====================================================================
+   PLAY
+   ===================================================================== */
+game('play', 'Bubble Pop', () => s('svg', { viewBox: '0 0 100 100' }, [[38, 58, 30, '#9fd3f2'], [70, 34, 20, '#c9b6ec'], [74, 76, 13, '#f7b7c6']].map(([x, y, r, c]) => s('g', null, s('circle', { cx: x, cy: y, r, fill: c, 'fill-opacity': .35, stroke: c, 'stroke-width': 3 }), s('ellipse', { cx: x - r * .35, cy: y - r * .4, rx: r * .22, ry: r * .13, fill: '#fff', transform: `rotate(-35 ${x - r * .35} ${y - r * .4})` })))), (el, ctx) => {
+  const box = h('div', { class: 'play-box sky' }); el.append(box);
+  let bubbles = [], drops = [], spawnT = 0, t = 0;
+  const C = fillCanvas(ctx, box, () => {}), g = C.g;
+  const unit = () => Math.min(C.W, C.H);
+  /* y: where it starts (default just below the screen). fade: seconds to fade in, for the opening influx. */
+  function spawn(y, fade = 0) {
+    const m = unit(), r = m * (.055 + Math.random() * .075);
+    bubbles.push({ x: r + Math.random() * Math.max(1, C.W - 2 * r), y: y ?? C.H + r, r, vy: (22 + Math.random() * 26) * (m / 520), ph: Math.random() * TAU, hue: rnd(360), a: fade ? 0 : 1, fade });
+  }
+  /* An opening influx: the screen starts full rather than empty. */
+  for (let k = 0; k < 14; k++) spawn(C.H * (.15 + Math.random() * .95), .4 + Math.random() * .8);
+  function popAt(x, y) {
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      if (Math.hypot(x - b.x, y - b.y) < b.r * 1.15) {
+        bubbles.splice(i, 1); Sound.pop(b.r / 40);
+        for (let k = 0; k < 9; k++) { const a = k / 9 * TAU; drops.push({ x: b.x + Math.cos(a) * b.r * .8, y: b.y + Math.sin(a) * b.r * .8, vx: Math.cos(a) * b.r * 2, vy: Math.sin(a) * b.r * 2, life: 1, hue: b.hue, r: Math.max(2, b.r * .08) }); }
+        return true;
+      }
+    }
+    return false;
+  }
+  onDrag(ctx, C.cv, { down: e => popAt(...localXY(C.cv, e)), move: e => popAt(...localXY(C.cv, e)) });
+  ctx.loop(dt => {
+    const sp = (calmNow() ? .55 : 1) * dt / 1000; t += dt / 1000;
+    spawnT -= dt;
+    if (spawnT <= 0 && bubbles.length < 24) { spawn(); spawnT = (calmNow() ? 520 : 300) + Math.random() * 280; }   // a new bubble every 0.44 s on average (0.66 s in calm mode), up to 24 at once
+    for (const b of bubbles) { if (b.a < 1) b.a = Math.min(1, b.a + dt / 1000 / b.fade); b.y -= b.vy * sp; b.x += Math.sin(t * 1.3 + b.ph) * .35; }
+    bubbles = bubbles.filter(b => b.y > -b.r * 1.2);
+    for (const d of drops) { d.x += d.vx * sp; d.y += d.vy * sp; d.vy += 200 * sp; d.life -= sp * 2; }
+    drops = drops.filter(d => d.life > 0);
+    g.clearRect(0, 0, C.W, C.H);
+    for (const b of bubbles) {
+      g.globalAlpha = b.a;
+      const gr = g.createRadialGradient(b.x - b.r * .3, b.y - b.r * .3, b.r * .1, b.x, b.y, b.r);
+      gr.addColorStop(0, 'rgba(255,255,255,.10)'); gr.addColorStop(.75, `hsla(${b.hue},80%,82%,.18)`); gr.addColorStop(1, `hsla(${(b.hue + 60) % 360},75%,70%,.45)`);
+      g.fillStyle = gr; g.beginPath(); g.arc(b.x, b.y, b.r, 0, TAU); g.fill();
+      g.strokeStyle = `hsla(${b.hue},60%,62%,.55)`; g.lineWidth = Math.max(1.5, b.r * .04); g.stroke();
+      g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.ellipse(b.x - b.r * .38, b.y - b.r * .42, b.r * .2, b.r * .11, -.7, 0, TAU); g.fill();
+    }
+    g.globalAlpha = 1;
+    for (const d of drops) { g.fillStyle = `hsla(${d.hue},70%,65%,${d.life * .7})`; g.beginPath(); g.arc(d.x, d.y, d.r, 0, TAU); g.fill(); }
+  });
+  UI.prompt('Pop the bubbles!', 'Pop the bubbles!');
+});
+
+game('play', 'Finger Paint', '🖍️', (el, ctx) => {
+  const PAINTS = [['red', '#e53935'], ['orange', '#fb8c00'], ['yellow', '#fdd835'], ['green', '#43a047'], ['blue', '#1e88e5'], ['purple', '#8e24aa'], ['pink', '#f06292']];
+  const STAMPS = [['⭐', 'stars'], ['🌸', 'flowers'], ['🐞', 'ladybirds']];
+  const box = h('div', { class: 'play-box paper' }), tools = h('div', { class: 'pt' });
+  el.append(box, tools);
+  let tool = { k: 'paint', c: '#e53935' }, hue = 0;
+  const dpr = Math.min(2, window.devicePixelRatio || 1), side = Math.min(2600, Math.ceil(Math.max(screen.width, screen.height, innerWidth, innerHeight) * dpr));
+  const back = document.createElement('canvas'); back.width = back.height = side; const bg = back.getContext('2d'); bg.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const C = fillCanvas(ctx, box, (W, H) => { C.g.drawImage(back, 0, 0, W * dpr, H * dpr, 0, 0, W, H); });
+  C.g.drawImage(back, 0, 0, C.W * dpr, C.H * dpr, 0, 0, C.W, C.H);
+  const both = fn => { fn(C.g); fn(bg); };
+  const last = new Map();
+  const brush = () => Math.max(10, Math.min(C.W, C.H) * .035);
+  function stamp(x, y) { const sz = Math.min(C.W, C.H) * .11, rot = (Math.random() - .5) * .8; both(g => { g.save(); g.translate(x, y); g.rotate(rot); g.font = `${sz}px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(tool.e, 0, 0); g.restore(); }); Sound.blub(); }
+  function line(a, b) {
+    const col = tool.k === 'rainbow' ? `hsl(${(hue += Math.hypot(b[0] - a[0], b[1] - a[1]) * .6) % 360},85%,58%)` : tool.c;
+    both(g => { g.strokeStyle = col; g.lineWidth = brush(); g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0] + .01, b[1]); g.stroke(); });
+  }
+  ctx.on(C.cv, 'pointerdown', e => {
+    e.preventDefault(); const p = localXY(C.cv, e);
+    try { C.cv.setPointerCapture(e.pointerId); } catch { /* gone */ }
+    if (tool.k === 'stamp') { stamp(...p); last.set(e.pointerId, p); return; }
+    last.set(e.pointerId, p); line(p, p);
+  });
+  ctx.on(C.cv, 'pointermove', e => {
+    const a = last.get(e.pointerId); if (!a) return;
+    const p = localXY(C.cv, e);
+    if (tool.k === 'stamp') { if (Math.hypot(p[0] - a[0], p[1] - a[1]) > Math.min(C.W, C.H) * .1) { stamp(...p); last.set(e.pointerId, p); } return; }
+    line(a, p); last.set(e.pointerId, p);
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => ctx.on(C.cv, ev, e => last.delete(e.pointerId)));
+  const btns = [];
+  const mk = (cls, label, inner, t, sayIt) => { const b = h('button', { class: 'pt-b ' + cls, 'aria-label': label, onclick: () => { tool = t; btns.forEach(x => x.classList.toggle('on', x === b)); Sound.tap(); UI.say(sayIt); } }, inner); btns.push(b); return b; };
+  tools.append(
+    ...PAINTS.map(([n, c]) => mk('sw', n, h('i', { style: `background:${c}` }), { k: 'paint', c }, capFirst(n))),
+    mk('sw', 'rainbow', h('i', { class: 'rb' }), { k: 'rainbow' }, 'Rainbow!'),
+    ...STAMPS.map(([e, n]) => mk('st', n, emo(e), { k: 'stamp', e }, capFirst(n) + '!')),
+    h('button', { class: 'pt-b clr', 'aria-label': 'Clear the picture', onclick: () => { Sound.whoosh(); bg.clearRect(0, 0, side, side); fx(C.cv, [{ opacity: 1 }, { opacity: 0 }], 250).finished.then(() => { C.g.clearRect(0, 0, C.W, C.H); }, () => {}); UI.say('All clean! Paint again.'); } }, icon('clear')));
+  btns[0].classList.add('on');
+  UI.prompt('Paint a picture!', 'Let’s paint! Pick a colour and draw with your finger.');
+});
+
+game('play', 'Xylophone', '🎵', (el, ctx) => {
+  const NOTES = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
+  const COLS = ['#e8594f', '#f39233', '#f3c13a', '#8bc34a', '#3fb3a7', '#4f8fd6', '#8e6bc9', '#e86fa8'];
+  const SONGS = [
+    { e: '⭐', name: 'Twinkle Twinkle', n: [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0, 4, 4, 3, 3, 2, 2, 1, 4, 4, 3, 3, 2, 2, 1, 0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0] },
+    { e: '🐑', name: 'Mary Had a Little Lamb', n: [2, 1, 0, 1, 2, 2, 2, 1, 1, 1, 2, 4, 4, 2, 1, 0, 1, 2, 2, 2, 2, 1, 1, 2, 1, 0] },
+    { e: '🚣', name: 'Row, Row, Row Your Boat', n: [0, 0, 0, 1, 2, 2, 1, 2, 3, 4, 7, 7, 7, 4, 4, 4, 2, 2, 2, 0, 0, 0, 4, 3, 2, 1, 0] }
+  ];
+  const bars = NOTES.map((f, i) => h('button', { class: 'xy-bar', style: `--bc:${COLS[i]};--i:${i}`, 'aria-label': 'Note ' + (i + 1) }));
+  const xy = h('div', { class: 'xy' }, bars);
+  let song = null, at = 0;
+  const songBtns = SONGS.map(sg => h('button', { class: 'xy-song', 'aria-label': sg.name, onclick: () => startSong(sg) }, emo(sg.e)));
+  el.append(h('div', { class: 'xy-songs' }, songBtns), xy);
+  function light(i) { const b = bars[i]; b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); }
+  function hint() { bars.forEach(b => b.classList.remove('nexty')); if (song) bars[song.n[at]].classList.add('nexty'); }
+  async function play(i) {
+    if (song) {
+      const k = song.n[at]; Sound.init(); Sound.mallet(NOTES[k]); light(k); at++;
+      if (at >= song.n.length) {
+        const done = song; song = null; hint(); songBtns.forEach(b => b.classList.remove('on'));
+        await ctx.wait(500); if (!ctx.alive) return;
+        Sound.yay(); cheer(xy, true);
+        UI.prompt('Play the xylophone!', `${praise()} You played ${done.name}!`);
+        return;
+      }
+      hint(); return;
+    }
+    Sound.init(); Sound.mallet(NOTES[i]); light(i);
+  }
+  function startSong(sg) {
+    Sound.tap(); song = sg; at = 0; hint();
+    songBtns.forEach((b, k) => b.classList.toggle('on', SONGS[k] === sg));
+    UI.prompt(sg.name, `Let's play ${sg.name}! Tap the bars, any bar, and the song will play.`);
+  }
+  /* Sliding a finger along the bars plays each one it crosses. */
+  const lastBar = new Map();
+  ctx.on(xy, 'pointerdown', e => {
+    const b = e.target.closest('.xy-bar'); if (!b) return;
+    try { e.target.releasePointerCapture?.(e.pointerId); } catch { /* fine */ }
+    lastBar.set(e.pointerId, b); play(bars.indexOf(b));
+  });
+  ctx.on(xy, 'pointermove', e => {
+    if (!lastBar.has(e.pointerId)) return;
+    const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.xy-bar');
+    if (b && b !== lastBar.get(e.pointerId)) { lastBar.set(e.pointerId, b); play(bars.indexOf(b)); }
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => ctx.on(xy, ev, e => lastBar.delete(e.pointerId)));
+  ctx.on(window, 'keydown', e => { const i = '12345678'.indexOf(e.key); if (i >= 0 && !e.repeat) play(i); });
+  UI.prompt('Play the xylophone!', 'Tap the bars to make music. Or pick a song!');
+});
+
+game('play', 'Bath Time', '🛁', (el, ctx) => {
+  const ANI = [['🐶', 'puppy'], ['🐷', 'piggy'], ['🐘', 'elephant'], ['🦁', 'lion'], ['🐻', 'bear'], ['🐴', 'horse'], ['🐮', 'cow'], ['🐼', 'panda'], ['🐰', 'bunny'], ['🐯', 'tiger'], ['🐨', 'koala'], ['🐵', 'monkey']];
+  const deck = makeDeck(ANI), trail = makeTrail();
+  const box = h('div', { class: 'play-box bath' }), nextB = navBtn('next', () => start(), 'Next animal', 'go');
+  el.append(box, h('div', { class: 'navs bath-nav' }, nextB), trail.el);
+  let ani = null, mud0 = 0, dirty = false, done = false, foam = [], lastSq = 0, lay = null;
+  /* Three layers: the animal and tub, the mud, and the foam. A resize repaints after all three have resized. */
+  let rp = 0; const repaint = () => { cancelAnimationFrame(rp); rp = requestAnimationFrame(() => { if (ctx.alive) paintAll(); }); };
+  const A = fillCanvas(ctx, box, repaint, 'bath-a'), M = fillCanvas(ctx, box, repaint, 'bath-m', { willReadFrequently: true }), F = fillCanvas(ctx, box, () => {}, 'bath-f');
+  ctx.onDestroy(() => cancelAnimationFrame(rp));
+  function layout() { const W = A.W, H = A.H, sz = Math.min(W * .62, H * .62); return { W, H, sz, cx: W / 2, cy: H * .46, tubTop: H * .46 + sz * .28, tubL: W / 2 - Math.min(W * .44, sz * .95), tubR: W / 2 + Math.min(W * .44, sz * .95) }; }
+  function tub(g, L) {
+    g.fillStyle = '#bfe3f7'; g.beginPath(); g.ellipse(L.cx, L.tubTop, (L.tubR - L.tubL) / 2, L.sz * .06, 0, 0, TAU); g.fill();
+    g.fillStyle = '#ffffff'; g.strokeStyle = '#e3d9c6'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(L.tubL, L.tubTop); g.lineTo(L.tubR, L.tubTop); g.quadraticCurveTo(L.tubR, L.tubTop + L.sz * .42, L.cx + (L.tubR - L.cx) * .6, L.tubTop + L.sz * .44);
+    g.lineTo(L.cx - (L.cx - L.tubL) * .6, L.tubTop + L.sz * .44); g.quadraticCurveTo(L.tubL, L.tubTop + L.sz * .42, L.tubL, L.tubTop); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = '#fff'; for (let i = 0; i < 9; i++) { const x = L.tubL + (L.tubR - L.tubL) * (i + .5) / 9; g.beginPath(); g.arc(x, L.tubTop - 2, L.sz * (.035 + (i % 3) * .012), 0, TAU); g.fill(); }
+  }
+  function paintAll() {
+    if (!ani || !A.W) return;
+    lay = layout();
+    const L = lay, g = A.g;
+    g.clearRect(0, 0, L.W, L.H);
+    g.font = `${L.sz}px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(ani[0], L.cx, L.cy);
+    tub(g, L);
+    const m = M.g; m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, L.W, L.H);
+    if (done) return;
+    m.font = g.font; m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillText(ani[0], L.cx, L.cy);
+    m.globalCompositeOperation = 'source-atop';
+    m.fillStyle = 'rgba(122,88,58,.6)'; m.fillRect(0, 0, L.W, L.H);
+    m.fillStyle = 'rgba(95,66,42,.92)';
+    for (let i = 0; i < 22; i++) { const a = Math.random() * TAU, d = Math.random() * L.sz * .4; m.beginPath(); m.arc(L.cx + Math.cos(a) * d, L.cy + Math.sin(a) * d, L.sz * (.04 + Math.random() * .07), 0, TAU); m.fill(); }
+    m.globalCompositeOperation = 'destination-out'; tub(m, L);
+    m.globalCompositeOperation = 'source-over';
+    M.cv.getAnimations().forEach(a => a.cancel()); M.cv.style.opacity = 1;
+    mud0 = mudLeft(); dirty = false;
+  }
+  function mudLeft() { const w = M.cv.width, hh = M.cv.height; if (!w || !hh) return 0; const d = M.g.getImageData(0, 0, w, hh).data; let n = 0; for (let i = 3; i < d.length; i += 4 * 7) if (d[i] > 60) n++; return n; }
+  function start() {
+    ani = deck(); done = false; nextB.classList.add('away'); nextB.classList.remove('hint'); foam = [];
+    paintAll();
+    UI.prompt(`Wash the ${ani[1]}`, `Oh no! The ${ani[1]} is all muddy. Rub with your finger to wash it!`);
+  }
+  const lastP = new Map();
+  function scrub(x, y, id) {
+    if (done || !lay) return;
+    const r = lay.sz * .075, m = M.g, [lx, ly] = lastP.get(id) || [x, y];
+    lastP.set(id, [x, y]);
+    m.globalCompositeOperation = 'destination-out'; m.lineCap = 'round'; m.lineWidth = r * 2;
+    m.beginPath(); m.moveTo(lx, ly); m.lineTo(x + .01, y); m.stroke(); m.globalCompositeOperation = 'source-over';
+    if (foam.length < 140) foam.push({ x: x + (Math.random() - .5) * r, y: y + (Math.random() - .5) * r, r: r * (.18 + Math.random() * .25), life: 1 });
+    dirty = true;
+    const t = performance.now(); if (t - lastSq > 140) { lastSq = t; Sound.squeak(); }
+  }
+  onDrag(ctx, F.cv, { down: e => { lastP.delete(e.pointerId); scrub(...localXY(F.cv, e), e.pointerId); }, move: e => scrub(...localXY(F.cv, e), e.pointerId), up: e => lastP.delete(e.pointerId) });
+  ctx.interval(async () => {
+    if (done || !dirty || !mud0) return;
+    dirty = false;
+    if (mudLeft() / mud0 > .1) return;
+    done = true;
+    fx(M.cv, [{ opacity: 1 }, { opacity: 0 }], 600, { fill: 'forwards' }); M.cv.style.opacity = 0;
+    Sound.giggle(); cheer(box, true); Sound.chime();
+    await UI.say(`${praise()} The ${ani[1]} is all clean. Thank you!`);
+    if (!ctx.alive) return;
+    if (trail.add()) { await ctx.wait(400); finale(ctx, { again: () => { trail.reset(); start(); } }); }
+    else { nextB.classList.remove('away'); nextB.classList.add('hint'); }
+  }, 350);
+  ctx.loop(dt => {
+    const g = F.g; g.clearRect(0, 0, F.W, F.H);
+    for (const f of foam) { f.life -= dt / (calmNow() ? 900 : 1600); f.y -= dt * .01; }
+    foam = foam.filter(f => f.life > 0);
+    for (const f of foam) { g.globalAlpha = Math.min(1, f.life * 1.3) * .85; g.fillStyle = '#fff'; g.strokeStyle = '#bfe3f7'; g.lineWidth = 1.5; g.beginPath(); g.arc(f.x, f.y, f.r, 0, TAU); g.fill(); g.stroke(); }
+    g.globalAlpha = 1;
+  });
+  start();
+});
+
+game('play', 'Peekaboo', '🙈', (el, ctx) => {
+  const n = S.choices >= 4 ? 4 : 3, deck = makeDeck(ANIMALS), trail = makeTrail();
+  const scene = h('div', { class: 'pk' });
+  const bushSvg = () => s('svg', { viewBox: '0 0 120 90', 'aria-hidden': 'true' },
+    s('ellipse', { cx: 60, cy: 84, rx: 56, ry: 6, fill: 'rgba(59,53,80,.08)' }),
+    s('circle', { cx: 30, cy: 56, r: 28, fill: '#6fae78' }), s('circle', { cx: 90, cy: 56, r: 28, fill: '#6fae78' }), s('circle', { cx: 60, cy: 40, r: 34, fill: '#86c08f' }),
+    s('rect', { x: 8, y: 54, width: 104, height: 30, rx: 15, fill: '#86c08f' }),
+    s('circle', { cx: 46, cy: 30, r: 6, fill: '#a5d4ac' }), s('circle', { cx: 80, cy: 48, r: 4, fill: '#a5d4ac' }), s('circle', { cx: 28, cy: 58, r: 4, fill: '#a5d4ac' }));
+  const bushes = Array.from({ length: n }, (_, i) => h('button', { class: 'pk-bush', 'aria-label': 'Bush ' + (i + 1), onclick: () => look(i) }, bushSvg()));
+  const pet = h('div', { class: 'pk-pet emo', 'aria-hidden': 'true' });
+  scene.append(pet, ...bushes);
+  el.append(scene, trail.el);
+  let ani, at = 0, misses = 0, state = 'idle', L = null;
+  function layout() {
+    const W = scene.clientWidth, H = scene.clientHeight; if (!W || !H) return null;
+    const bw = Math.min(W / n * .94, H * .5), bh = bw * .75, base = H * .96, as = bw * .62;
+    bushes.forEach((b, i) => { b.style.width = bw + 'px'; b.style.height = bh + 'px'; b.style.left = (W * (i + .5) / n - bw / 2) + 'px'; b.style.top = (base - bh) + 'px'; });
+    pet.style.fontSize = as + 'px';
+    return { W, H, bw, bh, base, as, x: i => W * (i + .5) / n };
+  }
+  const put = (x, y, ms = 700) => { pet.style.transitionDuration = (calmNow() ? Math.min(ms, 150) : ms) + 'ms'; pet.style.transform = `translate(${x - L.as / 2}px,${y}px)`; };
+  const hidden = i => put(L.x(i), L.base - L.bh * .9);
+  const peek = (i, ms) => put(L.x(i), L.base - L.bh - L.as * .78, ms);
+  const ro = new ResizeObserver(() => { L = layout(); if (!L) return; if (state === 'hide') hidden(at); else if (state === 'found') peek(at, 0); else put(L.W / 2, L.H * .06, 0); });
+  ro.observe(scene); ctx.onDestroy(() => ro.disconnect());
+  async function round() {
+    L = layout(); if (!L) { ctx.timeout(round, 100); return; }
+    ani = deck(); at = rnd(n); misses = 0; state = 'show';
+    bushes.forEach(b => b.classList.remove('hint'));
+    pet.textContent = ani[0]; pet.classList.remove('behind');
+    put(L.W / 2, L.H * .06, 0); fx(pet, POP, 500);
+    await UI.prompt(`Hello, ${ani[1]}!`, `Hello! I'm ${art(ani[1])}. Watch me hide!`);
+    if (!ctx.alive) return;
+    peek(at, 900); await ctx.wait(calmNow() ? 300 : 950);
+    pet.classList.add('behind'); hidden(at); Sound.rustle(); wobble(bushes[at]);
+    await ctx.wait(calmNow() ? 200 : 700);
+    if (!ctx.alive) return;
+    state = 'hide';
+    UI.prompt(`Where's the ${ani[1]}?`, `Where's the ${ani[1]}?`);
+  }
+  async function look(i) {
+    if (state !== 'hide') return;
+    Sound.rustle(); wobble(bushes[i]);
+    if (i !== at) {
+      misses++;
+      if (misses >= 2) bushes[at].classList.add('hint');
+      if (Math.random() < .35) { const bf = h('span', { class: 'floaty emo', text: pick(['🦋', '🐞', '🐝']) }); const r = bushes[i].getBoundingClientRect(); bf.style.left = r.left + r.width / 2 + 'px'; bf.style.top = r.top + 'px'; document.body.append(bf); fx(bf, [{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: `translate(${(Math.random() - .5) * 160}px,-160px)`, opacity: 0 }], 1400).finished.then(() => bf.remove(), () => bf.remove()); }
+      UI.say(pick(['Not there!', 'Not in that one!', 'Nobody there!']) + ' Try another bush.');
+      return;
+    }
+    state = 'found'; bushes[at].classList.remove('hint');
+    peek(at, 380); Sound.giggle(); cheer(pet, true);
+    await UI.say(`Peekaboo! You found the ${ani[1]}!`);
+    if (ctx.alive) roundWon(ctx, trail, round);
+  }
+  round();
+});
+
+game('play', 'Who Says Moo?', '🐮', (el, ctx) => {
+  const POOL = [['🐮', 'cow', 'moo'], ['🐶', 'dog', 'woof woof'], ['🐱', 'cat', 'meow'], ['🦆', 'duck', 'quack quack'], ['🐑', 'sheep', 'baa'], ['🐷', 'pig', 'oink oink'], ['🐴', 'horse', 'neigh'],
+    ['🦁', 'lion', 'roar'], ['🦉', 'owl', 'twit twoo'], ['🐸', 'frog', 'ribbit'], ['🐔', 'hen', 'cluck cluck'], ['🐝', 'bee', 'buzz'], ['🐭', 'mouse', 'squeak squeak'], ['🐍', 'snake', 'hiss']];
+  const deck = makeDeck(POOL);
+  quiz(el, ctx, {
+    showClass: 'show-moo',
+    round(show) {
+      const t = deck(), others = sample(POOL.filter(x => x !== t), S.choices - 1);
+      show.append(h('div', { class: 'moo', text: capFirst(t[2]) + '!' }));
+      return {
+        prompt: [`Who says ${t[2]}?`, `Who says ${t[2]}?`],
+        options: shuffle([t, ...others]).map(x => ({ value: x[1], node: emo(x[0]), label: x[1], x })),
+        answer: t[1],
+        right: () => `${praise()} The ${t[1]} says ${t[2]}!`,
+        wrong: o => `The ${o.x[1]} says ${o.x[2]}. Who says ${t[2]}?`
+      };
+    }
+  });
+});
+
+game('play', 'Memory Match', '🃏', (el, ctx) => {
+  const pairs = S.choices, trail = makeTrail(3);
+  const grid = h('div', { class: 'opts mm' }), area = h('div', { class: 'q-area' }, grid);
+  el.append(h('div', { class: 'quiz' }, area, trail.el));
+  const refit = fitGrid(ctx, grid, { ratio: 1.25, max: 200 });
+  let open = [], left = 0, lock = false;
+  function round() {
+    const pick2 = sample(ANIMALS, pairs);
+    grid.replaceChildren(...shuffle([...pick2, ...pick2]).map(a => {
+      const c = h('button', { class: 'mm-card', 'aria-label': 'Card' }, h('span', { class: 'mm-in' }, h('span', { class: 'mm-back', 'aria-hidden': 'true' }), h('span', { class: 'mm-front' }, emo(a[0]))));
+      c.dataset.k = a[1]; c.addEventListener('click', () => flip(c)); return c;
+    }));
+    open = []; left = pairs; lock = false; refit();
+    UI.prompt('Find the pairs', 'Find two the same! Tap a card to turn it over.');
+  }
+  async function flip(c) {
+    if (lock || c.classList.contains('up')) return;
+    c.classList.add('up'); c.setAttribute('aria-label', c.dataset.k); Sound.tap(); open.push(c);
+    if (open.length < 2) { UI.say(capFirst(c.dataset.k)); return; }
+    lock = true;
+    const [a, b] = open; open = [];
+    if (a.dataset.k === b.dataset.k) {
+      a.classList.add('got'); b.classList.add('got'); cheer(b);
+      await UI.say(`Two ${plural2(a.dataset.k)}!`);
+      if (!ctx.alive) return;
+      lock = false;
+      if (--left === 0) { lock = true; await UI.say(praise() + ' You found them all.'); if (ctx.alive) roundWon(ctx, trail, round); }
+      return;
+    }
+    UI.say(capFirst(b.dataset.k) + '.');
+    await ctx.wait(1200);
+    if (!ctx.alive) return;
+    a.classList.remove('up'); b.classList.remove('up'); a.setAttribute('aria-label', 'Card'); b.setAttribute('aria-label', 'Card');
+    lock = false;
+  }
+  round();
+});
+
+game('play', 'Fish Tank', '🐠', (el, ctx) => {
+  const box = h('div', { class: 'play-box tank' }); el.append(box);
+  const C = fillCanvas(ctx, box, () => {}), g = C.g;
+  let fish = [], food = [], bubbles = [], t = 0, crab = null;
+  const FISH = ['🐟', '🐠', '🐡', '🐠', '🐟', '🐢'];
+  function init() {
+    const m = Math.min(C.W, C.H);
+    fish = FISH.map(e => ({ e, x: Math.random() * C.W, y: C.H * (.15 + Math.random() * .55), vx: (Math.random() < .5 ? -1 : 1) * (15 + Math.random() * 20), vy: 0, sz: m * (e === '🐢' ? .14 : .09 + Math.random() * .04), wob: Math.random() * TAU, dart: 0 }));
+    crab = { x: C.W * .3, dir: 1, sz: m * .08 };
+  }
+  init();
+  const sand = () => C.H * .86;
+  ctx.on(C.cv, 'pointerdown', e => {
+    e.preventDefault(); const [x, y] = localXY(C.cv, e);
+    const f = fish.find(f => Math.hypot(f.x - x, f.y - y) < f.sz * .7);
+    if (f) { f.dart = 1; f.vx = (x < f.x ? 1 : -1) * 140; f.vy = (Math.random() - .5) * 80; Sound.blub(); return; }
+    for (let i = 0; i < 4; i++) food.push({ x: x + (Math.random() - .5) * 30, y: Math.min(y, sand() - 10) + (Math.random() - .5) * 16, vy: 14 + Math.random() * 10 });
+    Sound.tone(900, .06, 'sine', .05); Sound.tone(1200, .06, 'sine', .04, { delay: .06 });
+  });
+  ctx.loop(dt => {
+    const s = (calmNow() ? .6 : 1) * dt / 1000; t += s;
+    const W = C.W, H = C.H, floor = sand();
+    if (!fish.length || !fish[0].sz) init();
+    if (Math.random() < s * 1.6) bubbles.push({ x: W * (Math.random() < .5 ? .12 : .82) + (Math.random() - .5) * 10, y: floor, r: 2 + Math.random() * 5 });
+    for (const b of bubbles) { b.y -= 40 * s; b.x += Math.sin(t * 3 + b.r) * .3; }
+    bubbles = bubbles.filter(b => b.y > -10);
+    for (const p of food) { p.y = Math.min(floor - 4, p.y + p.vy * s); }
+    for (const f of fish) {
+      let tx = null, ty = null, best = Infinity;
+      for (const p of food) { const d = Math.hypot(p.x - f.x, p.y - f.y); if (d < best) { best = d; tx = p.x; ty = p.y; } }
+      if (tx !== null && !f.dart) {
+        const a = Math.atan2(ty - f.y, tx - f.x), sp = 70;
+        f.vx += (Math.cos(a) * sp - f.vx) * Math.min(1, s * 2); f.vy += (Math.sin(a) * sp - f.vy) * Math.min(1, s * 2);
+        if (best < f.sz * .45) { food.splice(food.findIndex(p => p.x === tx && p.y === ty), 1); Sound.blub(); }
+      } else {
+        f.vy += (Math.sin(t * .8 + f.wob) * 10 - f.vy) * Math.min(1, s);
+        const cruise = Math.sign(f.vx || 1) * (f.e === '🐢' ? 14 : 24);
+        f.vx += (cruise - f.vx) * Math.min(1, s * (f.dart ? .8 : .5));
+      }
+      f.dart = Math.max(0, f.dart - s);
+      f.x += f.vx * s; f.y += f.vy * s;
+      if (f.x < f.sz * .5) { f.x = f.sz * .5; f.vx = Math.abs(f.vx); } if (f.x > W - f.sz * .5) { f.x = W - f.sz * .5; f.vx = -Math.abs(f.vx); }
+      f.y = clamp(f.y, f.sz * .6, floor - f.sz * .6);
+    }
+    crab.x += crab.dir * 18 * s; if (crab.x < crab.sz || crab.x > W - crab.sz) crab.dir *= -1;
+    /* draw */
+    const wg = g.createLinearGradient(0, 0, 0, H); wg.addColorStop(0, '#d7eefa'); wg.addColorStop(1, '#a9d8f0');
+    g.fillStyle = wg; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(W * (.1 + i * .25) + Math.sin(t + i) * 20, 0); g.lineTo(W * (.2 + i * .25) + Math.sin(t + i) * 20, 0); g.lineTo(W * (.05 + i * .25), floor); g.lineTo(W * (-.05 + i * .25), floor); g.fill(); }
+    for (let i = 0; i < 6; i++) {
+      const x = W * (.06 + i * .18), hh = H * (.22 + (i % 3) * .08);
+      g.strokeStyle = i % 2 ? '#6fae78' : '#86c08f'; g.lineWidth = Math.max(5, W * .012); g.lineCap = 'round';
+      g.beginPath(); g.moveTo(x, floor + 4); g.bezierCurveTo(x + Math.sin(t * 1.1 + i) * 18, floor - hh * .4, x - Math.sin(t * .9 + i) * 18, floor - hh * .7, x + Math.sin(t + i) * 12, floor - hh); g.stroke();
+    }
+    g.fillStyle = '#f3e3bf'; g.beginPath(); g.moveTo(0, floor); for (let x = 0; x <= W; x += 20) g.lineTo(x, floor + Math.sin(x * .03) * 4); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+    g.fillStyle = '#c69a5d'; for (const p of food) { g.beginPath(); g.arc(p.x, p.y, 3.2, 0, TAU); g.fill(); }
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `${crab.sz}px ${EMOJI_FONT}`; g.fillText('🦀', crab.x, floor + crab.sz * .1);
+    for (const f of fish) {
+      g.save(); g.translate(f.x, f.y); if (f.vx > 0) g.scale(-1, 1); g.rotate(clamp(f.vy / 200, -.35, .35) * (f.vx > 0 ? -1 : 1));
+      g.font = `${f.sz}px ${EMOJI_FONT}`; g.fillText(f.e, 0, 0); g.restore();
+    }
+    g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.5; for (const b of bubbles) { g.beginPath(); g.arc(b.x, b.y, b.r, 0, TAU); g.stroke(); }
+  });
+  UI.prompt('Feed the fish!', 'Tap the water to feed the fish.');
+});
+
+/* =====================================================================
+   Shell: splash, home (four doors), section tiles, game screen,
+   grown-up settings behind a press-and-hold, and the router.
+   ===================================================================== */
+const app = $('#app');
+let cur = null, shown = null, started = false;
+
+/* Press and hold: the ring fills, and only a full hold counts. When the gate is off, a plain tap works. */
+function holdable(btn, ms, onDone, gated = () => true) {
+  let t0 = 0, raf = 0;
+  const reset = () => { cancelAnimationFrame(raf); raf = 0; btn.style.setProperty('--p', 0); };
+  const tick = () => { const p = Math.min(1, (performance.now() - t0) / ms); btn.style.setProperty('--p', p); if (p >= 1) { reset(); onDone(); } else raf = requestAnimationFrame(tick); };
+  const start = () => { reset(); t0 = performance.now(); raf = requestAnimationFrame(tick); };
+  btn.addEventListener('pointerdown', e => { if (!gated() || e.button > 0) return; try { btn.setPointerCapture(e.pointerId); } catch { /* gone */ } start(); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => btn.addEventListener(ev, reset));
+  btn.addEventListener('click', () => { if (!gated()) onDone(); });
+  btn.addEventListener('keydown', e => { if (!gated() || (e.key !== 'Enter' && e.key !== ' ')) return; e.preventDefault(); if (!e.repeat) start(); });
+  btn.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') reset(); });
+}
+
+function setTheme(sec) {
+  app.style.setProperty('--c', sec ? sec.c : 'var(--coral)');
+  app.style.setProperty('--c2', sec ? sec.c2 : 'var(--coral2)');
+}
+function teardown() { if (cur) { cur.destroy(); cur = null; } Voice.stop(); document.querySelectorAll('.floaty').forEach(f => f.remove()); }
+function logo(cls = '') {
+  const cols = ['#d86b5e', '#5b8fc2', '#d9a52f', '#5ea56b'];
+  let k = 0;
+  return h('h1', { class: 'logo ' + cls, 'aria-label': 'Toddler Arcade' }, 'Toddler Arcade'.split(' ').map(w => h('span', { 'aria-hidden': 'true' }, w.split('').map(ch => { const i = h('i', { text: ch }); i.style.color = cols[k % 4]; i.style.setProperty('--k', k++); return i; }))));
+}
+
+/* ---------- door art ---------- */
+const DOOR_ART = {
+  letters: () => s('svg', { viewBox: '0 0 150 100', 'aria-hidden': 'true' }, s('text', { x: 75, y: 76, 'font-size': 70, 'text-anchor': 'middle', 'font-family': ABC_FONT, 'font-weight': 700 },
+    s('tspan', { fill: '#d86b5e' }, 'A'), s('tspan', { fill: '#5b8fc2' }, 'b'), s('tspan', { fill: '#d9a52f' }, 'c'))),
+  numbers: () => s('svg', { viewBox: '0 0 150 100', 'aria-hidden': 'true' }, s('text', { x: 75, y: 76, 'font-size': 70, 'text-anchor': 'middle', 'font-family': ABC_FONT, 'font-weight': 700 },
+    s('tspan', { fill: '#d86b5e' }, '1'), s('tspan', { fill: '#5ea56b' }, '2'), s('tspan', { fill: '#5b8fc2' }, '3'))),
+  colours: () => s('svg', { viewBox: '0 0 150 100', 'aria-hidden': 'true' },
+    s('circle', { cx: 34, cy: 62, r: 25, fill: '#6ea7da' }), s('path', { d: 'M76 18 104 80H48z', fill: '#ef8b7f', 'stroke-linejoin': 'round', stroke: '#ef8b7f', 'stroke-width': 6 }),
+    s('rect', { x: 102, y: 38, width: 42, height: 42, rx: 6, fill: '#86c08f', transform: 'rotate(8 123 59)' })),
+  play: () => s('svg', { viewBox: '0 0 150 126', 'aria-hidden': 'true' }, [[44, 40, '#ef8b7f'], [78, 30, '#6ea7da'], [110, 44, '#b49ddc']].map(([x, y, c]) => s('g', null,
+    s('path', { d: `M${x} ${y + 26} q -6 18 4 30 q 8 12 -2 22`, fill: 'none', stroke: '#9b93ad', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+    s('ellipse', { cx: x, cy: y, rx: 19, ry: 24, fill: c }), s('path', { d: `M${x - 4} ${y + 23} h8 l-4 6z`, fill: c }),
+    s('ellipse', { cx: x - 7, cy: y - 9, rx: 4, ry: 7, fill: '#fff', opacity: .55, transform: `rotate(-20 ${x - 7} ${y - 9})` }))))
+};
+function tileIcon(ic) {
+  if (typeof ic === 'function') return h('span', { class: 'ic' }, ic());
+  if (ic && ic.abc) return h('span', { class: 'ic abc', text: ic.abc });
+  return h('span', { class: 'ic emo', text: ic, 'aria-hidden': 'true' });
+}
+
+/* ---------- screens ---------- */
+function showSplash() {
+  teardown(); setTheme(null); shown = 'splash';
+  const play = h('button', { class: 'play-b', 'aria-label': 'Play' }, icon('play'));
+  play.addEventListener('click', () => { started = true; Sound.init(); Voice.load(); Voice.unlock(); Sound.tap(); route(true); });
+  app.replaceChildren(h('section', { class: 'screen enter' }, h('div', { class: 'splash' }, logo(), play,
+    h('p', { class: 'tip', text: 'Turn the sound up. Grown-ups: press and hold the cog on the next screen for settings.' }))));
+}
+function showHome() {
+  teardown(); setTheme(null); shown = 'home';
+  const gear = h('button', { class: 'round gear hold', 'aria-label': 'Settings for grown-ups (press and hold)' }, icon('gear'));
+  holdable(gear, 2000, openSettings);
+  const doors = SECTIONS.map(sec => {
+    const d = h('button', { class: 'door', 'aria-label': sec.name, onclick: () => { Sound.tap(); go(sec.id); } }, h('span', { class: 'art' }, DOOR_ART[sec.id]()), h('b', { text: sec.name }));
+    d.style.setProperty('--c', sec.c); d.style.setProperty('--c2', sec.c2);
+    return d;
+  });
+  app.replaceChildren(h('section', { class: 'screen enter' },
+    h('header', { class: 'home-top' }, logo(), h('div', { class: 'gear-w' }, gear, h('small', { text: 'hold' }))),
+    h('nav', { class: 'doors', 'aria-label': 'Sections' }, doors)));
+  UI.cap = null; UI.last = '';
+  if (started) Voice.say('What shall we play?');
+}
+function showSection(sec) {
+  teardown(); setTheme(sec); shown = sec.id;
+  cur = makeCtx();
+  const back = h('button', { class: 'round', 'aria-label': 'Home', onclick: () => { Sound.tap(); up(''); } }, icon('home'));
+  const cap = h('div', { class: 'cap', 'aria-live': 'polite' });
+  const rep = h('button', { class: 'round', 'aria-label': 'Say it again', onclick: () => { Sound.tap(); UI.repeat(); } }, icon('speaker'));
+  const tiles = h('div', { class: 'tiles' }, GAMES.filter(g => g.sec === sec.id).map(g =>
+    h('button', { class: 'tile', 'aria-label': g.title, onclick: () => { Sound.tap(); go(g.slug); } }, tileIcon(g.ic), h('b', { text: g.title }))));
+  app.replaceChildren(h('section', { class: 'screen enter' }, h('header', { class: 'bar' }, back, cap, rep), h('div', { class: 'tiles-w' }, tiles)));
+  UI.cap = cap;
+  fitGrid(cur, tiles, { max: 240, min: 92 });
+  UI.prompt(sec.name, sec.say + ' Pick a game.');
+}
+function showGame(g) {
+  teardown();
+  const sec = SECTIONS.find(x => x.id === g.sec); setTheme(sec); shown = g.slug;
+  const homeB = h('button', { class: 'round hold', 'aria-label': S.lock ? 'Back (press and hold)' : 'Back' }, icon('home'));
+  holdable(homeB, 1000, () => { Sound.tap(); up(g.sec); }, () => S.lock);
+  const cap = h('div', { class: 'cap', 'aria-live': 'polite' });
+  const rep = h('button', { class: 'round', 'aria-label': 'Say it again', onclick: () => { Sound.tap(); UI.repeat(); } }, icon('speaker'));
+  const stage = h('div', { class: 'stage' });
+  app.replaceChildren(h('section', { class: 'screen enter' }, h('header', { class: 'bar' }, homeB, cap, rep), stage));
+  UI.cap = cap; UI.stage = stage; UI.last = '';
+  cur = makeCtx();
+  try { g.mount(stage, cur); } catch (e) { console.error(e); stage.append(h('p', { text: 'Oops, this one is broken. Hold the house button to go back.' })); }
+}
+
+/* ---------- router ----------
+   In-app moves push a history entry, so a phone's back gesture steps back through the app instead of leaving it.
+   Going "up" (game to section, section to home) steps back when that is where we came from. */
+const keyOf = () => { let v = ''; try { v = decodeURIComponent(location.hash.slice(1)); } catch { /* malformed */ } return v; };
+function route(force) {
+  const k = keyOf();
+  if (!started) { if (shown !== 'splash') showSplash(); return; }
+  if (!force && k === shown) return;
+  const sec = SECTIONS.find(x => x.id === k), g = GAMES.find(x => x.slug === k);
+  if (sec) showSection(sec); else if (g) showGame(g); else showHome();
+}
+function go(k) {
+  try { history.pushState({ from: keyOf() }, '', '#' + k); } catch { location.hash = k; return; }
+  route();
+}
+function up(k) {
+  const st = history.state;
+  if (st && st.from === k) { history.back(); return; }
+  try { history.replaceState(null, '', k ? '#' + k : location.pathname + location.search); } catch { /* sandboxed */ }
+  route();
+}
+addEventListener('popstate', () => route());
+addEventListener('hashchange', () => route());
+
+/* ---------- grown-up settings ---------- */
+function openSettings() {
+  Voice.stop(); Sound.tap();
+  const old = $('#settings'); if (old) old.remove();
+  const now = key => key === 'calm' ? document.documentElement.classList.contains('calm') : S[key];
+  const seg = (legend, key, opts, help) => h('fieldset', null, h('legend', { text: legend }),
+    h('div', { class: 'seg' }, opts.map(([v, label]) => h('label', null,
+      h('input', { type: 'radio', name: key, value: String(v), checked: now(key) === v, onchange: () => { S[key] = v; changed(key); } }), h('span', { text: label })))),
+    help && h('p', { class: 'help', text: help }));
+  const name = h('input', { type: 'text', id: 'set-name', maxlength: '20', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', value: S.name, placeholder: 'Optional' });
+  name.addEventListener('input', () => { S.name = cleanName(name.value); changed('name'); });
+  name.addEventListener('blur', () => { name.value = S.name; });
+  const vSel = h('select', { id: 'set-voice' }, h('option', { value: '', text: 'Automatic (an on-device Irish or British voice if there is one)' }),
+    Voice.list.map(v => h('option', { value: v.voiceURI, selected: v.voiceURI === S.voiceURI, text: `${v.name} (${v.lang})${v.localService ? '' : ' - online'}` })));
+  vSel.addEventListener('change', () => { S.voiceURI = vSel.value; changed('voiceURI'); });
+  const vol = h('input', { type: 'range', id: 'set-vol', min: '0', max: '1', step: '0.05', value: String(S.volume) });
+  vol.addEventListener('input', () => { S.volume = Number(vol.value); changed('volume'); });
+  const test = h('button', { class: 'btn', type: 'button', text: 'Test the voice', onclick: () => { Sound.init(); Sound.chime(); Voice.say(`Hello${S.name ? ' ' + S.name : ''}! Can you find the letter ${sayL('B')}?`); } });
+  const canFull = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+  const full = canFull && h('button', { class: 'btn', type: 'button', text: document.fullscreenElement ? 'Leave full screen' : 'Full screen', onclick: () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); else document.documentElement.requestFullscreen().catch(() => {});
+    d.close();
+  } });
+  const d = h('dialog', { id: 'settings', 'aria-labelledby': 'set-h' }, h('form', { class: 'set', method: 'dialog' },
+    h('h2', { id: 'set-h', text: 'Grown-up settings' }),
+    h('p', { class: 'note', text: 'Saved on this device only.' }),
+    h('fieldset', null, h('legend', null, h('label', { for: 'set-name', text: 'Child’s name' })), name,
+      h('p', { class: 'help', text: 'Used in "Well done!" and as the first word in Spell It. Letters only.' })),
+    seg('Letters', 'case', [['upper', 'Capitals  A B C'], ['lower', 'Small  a b c'], ['both', 'Both']]),
+    seg('Count up to', 'upto', [[5, '5'], [10, '10'], [20, '20']]),
+    seg('Sound groups in Find the Sound', 'phon', [1, 2, 3, 4, 5, 6, 7].map(k => [k, 'Up to ' + k]), 'Group 1 is where school starts. ' + PHONIC_GROUPS.map((g, k) => `${k + 1}: ${g}`).join('  ·  ')),
+    seg('Answers to pick from', 'choices', [[2, '2'], [3, '3'], [4, '4']], 'Fewer is easier. Also sets the size of the jigsaw, memory and sorting games.'),
+    seg('Voice', 'voice', [[true, 'On'], [false, 'Off']], Voice.ok ? null : 'This browser has no text-to-speech, so the words show as captions only.'),
+    Voice.ok && h('fieldset', null, h('legend', null, h('label', { for: 'set-voice', text: 'Which voice' })), vSel,
+      h('p', { class: 'help', text: 'Voices marked online send the words being read out (including the name above) to the browser maker. On-device voices do not.' })),
+    seg('Talking speed', 'rate', [['slow', 'Slow'], ['normal', 'Normal']]),
+    seg('Sound effects', 'sound', [[true, 'On'], [false, 'Off']]),
+    h('fieldset', null, h('legend', null, h('label', { for: 'set-vol', text: 'Sound effects volume' })), vol),
+    seg('Calm mode (less movement)', 'calm', [[false, 'Off'], [true, 'On']]),
+    seg('Hold the house button to leave a game', 'lock', [[true, 'On'], [false, 'Off']], 'Stops little hands leaving a game by accident. On a phone or tablet, use the system’s own app lock (Guided Access on iPhone and iPad, Screen pinning on Android) to stop them leaving the app.'),
+    h('div', { class: 'row' }, test, full),
+    h('div', { class: 'foot' }, h('button', { class: 'btn', type: 'button', text: 'Reset settings', onclick: () => { S = { ...DEFAULTS }; saveSettings(); applySettings(); d.close(); openSettings(); } }),
+      h('button', { class: 'btn main', value: 'done', text: 'Done' })),
+    h('small', { text: `Toddler Arcade · ${GAMES.length} games · everything runs in this browser` })));
+  document.body.append(d);
+  d.addEventListener('close', () => { d.remove(); });
+  d.addEventListener('keydown', e => e.stopPropagation());
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+}
+function changed(key) {
+  saveSettings();
+  applySettings(key);
+}
+function applySettings(key) {
+  Sound.setVol(S.volume);
+  const calm = S.calm === null ? matchMedia('(prefers-reduced-motion: reduce)').matches : S.calm;
+  document.documentElement.classList.toggle('calm', calm);
+  if (Voice.ok) Voice.v = Voice.choose();
+  if (key === 'volume' || key === 'sound') { Sound.init(); Sound.tap(); }
+}
+
+/* ---------- little-hands guards ---------- */
+app.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('visibilitychange', () => { if (document.hidden) Voice.stop(); });
+['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => { if (started) Sound.init(); }, { capture: true, passive: true }));
+addEventListener('click', () => { if (started) Voice.unlock(); }, { capture: true, passive: true });
+
+/* ---------- optional install and offline copy ---------- */
+if ('serviceWorker' in navigator && isSecureContext && location.protocol === 'https:') addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => { /* the offline copy is optional */ }); });
+
+applySettings();
+route(true);
+})();
+</script>
+</body>
+</html>

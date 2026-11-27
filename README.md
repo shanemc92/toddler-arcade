@@ -1,0 +1,106 @@
+# Toddler Arcade
+
+Calm little games for small people, in a single HTML file. Twenty-nine games for letters, phonics, numbers, colours, shapes and gentle play, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong". No frameworks, no build step, no tracking.
+
+The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
+
+![Toddler Arcade: the home screen, ABC Book, Feed the Monster and Shape Sorter](assets/preview.jpg)
+
+**Play it:** https://shanemc92.github.io/toddler-arcade/
+
+## Made for a toddler
+
+- **Spoken, not written.** A three-year-old can't read, so every prompt is read aloud by the device's own text-to-speech ("Can you find bee?"). The words also show as a caption for grown-ups, and the speaker button says the last thing again.
+- **Pictures and big buttons.** Four big doors (Letters, Numbers, Colours & shapes, Play) lead to 6 to 8 games each. Every button is sized for small fingers.
+- **No losing.** A wrong tap gets a soft wobble and the answer said out loud ("That's dee. Can you find bee?"). After two misses the right answer gently glows. No timers, scores or lives.
+- **Calm by design.** Soft colours, soft sounds and slow movement. No flashing, tickets, streaks or prizes. Five right answers fill a row of dots and earn a sticker, then the game stops and waits for **Again**, which gives you a natural point to stop.
+- **Calm mode.** Cuts the movement right down. It starts on if the device asks for reduced motion.
+- **Guards for little hands.** Leaving a game needs a one-second hold on the house button (you can switch that off), and settings need a two-second hold on the cog. Long-press menus and pinch zoom are blocked. To lock the device to the app, use Guided Access on iPhone and iPad or Screen pinning on Android.
+- **Letter names and letter sounds.** Most letter games use names ("B. B is for ball."). Letter Sounds and Find the Sound teach all 42 phonics sounds in the order most Irish schools use (s a t i p n first). The device voice can't make pure sounds, so the sounds are recordings in the `sounds/` folder, played before each word ("s... s... sun"). If the folder is missing, Letter Sounds says just the words and Find the Sound asks for a grown-up. To change how a letter name is spoken, edit `LETTER_SAY`.
+- **One file plus the sounds, nothing from anywhere else.** `index.html` (about 150 KB) holds all the CSS, JavaScript and drawings. The pictures are emoji, so they look like the ones on your own device.
+- **Installable and offline, if you want.** The same manifest and tiny network-first service worker as Gltch Arcade. Chrome, Edge and Android can install it as an app; on iPhone and iPad use Share, then Add to Home Screen.
+- **Private.** Settings stay in `localStorage` on the device. On-device voices are picked first, because online voices send the words being read (including the child's name, if you set one) to the browser maker. The settings mark which voices are online.
+
+## Grown-up settings
+
+Press and hold the cog on the home screen for two seconds.
+
+| Setting | What it does |
+|---|---|
+| Child's name | Used in "Well done!" and as the first word in Spell It. Letters only. |
+| Letters | Capitals, small letters or both. |
+| Count up to | 5, 10 or 20. |
+| Sound groups in Find the Sound | Up to group 1 (s a t i p n) through 7 (all 42 sounds). Starts at 1. |
+| Answers to pick from | 2, 3 or 4. Also sets the jigsaw (2, 4 or 6 pieces), memory pairs (2, 3 or 4), shape sorter (3, 4 or 5 shapes) and peekaboo bushes. |
+| Voice | On or off, which voice, slow or normal speed. |
+| Sound effects | On or off, and the volume. |
+| Calm mode | Less movement. |
+| Hold the house button to leave a game | On or off. |
+| Full screen | Where the browser supports it. |
+
+## The games
+
+Every game has its own link, such as `#find-the-letter`, so you can save one to the home screen.
+
+### Letters (8)
+
+| Game | What it is |
+|---|---|
+| [ABC Book](https://shanemc92.github.io/toddler-arcade/#abc-book) | A to Z with a picture for each: "A. A is for apple." Swipe, use the arrows or jump with the letter strip. |
+| [Letter Sounds](https://shanemc92.github.io/toddler-arcade/#letter-sounds) | All 42 phonics sounds in school order, in seven groups: "sss. sss. Sun." Swipe, use the arrows or jump with the sound strip. |
+| [Find the Letter](https://shanemc92.github.io/toddler-arcade/#find-the-letter) | "Can you find bee?" Small letters that look alike (b, d, p, q) never appear together. |
+| [Find the Sound](https://shanemc92.github.io/toddler-arcade/#find-the-sound) | "Which one says sss? Sss, as in sun." Pick the letters that make the sound, from the groups set in settings. |
+| [Big and Little](https://shanemc92.github.io/toddler-arcade/#big-and-little) | Match a capital to its small letter, and back again. |
+| [Starts With](https://shanemc92.github.io/toddler-arcade/#starts-with) | Pick the picture that starts with the letter. |
+| [Trace Letters](https://shanemc92.github.io/toddler-arcade/#trace-letters) | Follow the dotted letter with a finger. It fills with colour once most of it is covered. |
+| [Spell It](https://shanemc92.github.io/toddler-arcade/#spell-it) | Tap the letters in order to spell a short word. If you set a name, it spells that first. |
+
+### Numbers (6)
+
+| Game | What it is |
+|---|---|
+| [Counting Book](https://shanemc92.github.io/toddler-arcade/#counting-book) | Tap each thing to count it out loud. |
+| [How Many?](https://shanemc92.github.io/toddler-arcade/#how-many) | Count the things, then pick the number. Tapping them counts along. |
+| [Find the Number](https://shanemc92.github.io/toddler-arcade/#find-the-number) | "Can you find the number 7?" |
+| [Dot to Dot](https://shanemc92.github.io/toddler-arcade/#dot-to-dot) | Join the dots in order to make a star, house, heart, fish, rocket, crown, tree or boat. |
+| [Trace Numbers](https://shanemc92.github.io/toddler-arcade/#trace-numbers) | Trace 1 to 10 (or 1 to 5). |
+| [Feed the Monster](https://shanemc92.github.io/toddler-arcade/#feed-the-monster) | "Can you give me 4 bananas, please?" Count food into a friendly monster. |
+
+### Colours & shapes (7)
+
+| Game | What it is |
+|---|---|
+| [Colour Hunt](https://shanemc92.github.io/toddler-arcade/#colour-hunt) | Find the balloon in each colour. |
+| [Shape Sorter](https://shanemc92.github.io/toddler-arcade/#shape-sorter) | Drag each shape into its hole, or tap it and then tap the hole. |
+| [Mix Colours](https://shanemc92.github.io/toddler-arcade/#mix-colours) | Pour two paints into the bowl and see what they make. |
+| [What Comes Next?](https://shanemc92.github.io/toddler-arcade/#what-comes-next) | Finish the pattern. Starts with AB, then mixes in AAB, ABB and ABC. |
+| [Big or Small](https://shanemc92.github.io/toddler-arcade/#big-or-small) | Tap the big one, or the small one. |
+| [Shadow Match](https://shanemc92.github.io/toddler-arcade/#shadow-match) | Match a picture to its shadow. |
+| [Jigsaw](https://shanemc92.github.io/toddler-arcade/#jigsaw) | Picture puzzles in 2, 4 or 6 pieces. |
+
+### Play (8)
+
+| Game | What it is |
+|---|---|
+| [Bubble Pop](https://shanemc92.github.io/toddler-arcade/#bubble-pop) | Slow, floating bubbles to pop. |
+| [Finger Paint](https://shanemc92.github.io/toddler-arcade/#finger-paint) | Seven colours, a rainbow brush and stamps. Picking a colour says its name. |
+| [Xylophone](https://shanemc92.github.io/toddler-arcade/#xylophone) | Eight bars to play. Or pick Twinkle Twinkle, Mary Had a Little Lamb or Row, Row, Row Your Boat, and every tap plays the next note of the song. |
+| [Bath Time](https://shanemc92.github.io/toddler-arcade/#bath-time) | Rub the mud off a muddy animal. |
+| [Peekaboo](https://shanemc92.github.io/toddler-arcade/#peekaboo) | Watch an animal hide behind a bush, then find it. |
+| [Who Says Moo?](https://shanemc92.github.io/toddler-arcade/#who-says-moo) | Which animal makes that sound? |
+| [Memory Match](https://shanemc92.github.io/toddler-arcade/#memory-match) | Turn over the cards and find the pairs. |
+| [Fish Tank](https://shanemc92.github.io/toddler-arcade/#fish-tank) | Tap the water to feed the fish. |
+
+## Run it locally
+
+Open `index.html` in any modern browser and press play. The first tap switches on the sound and voice, which browsers insist on.
+
+If the voice sounds wrong, hold the cog and pick another one. Most phones and tablets have good built-in voices. On a computer, the "online" voices are often the clearest, but they send the words to the browser maker.
+
+## The phonics sounds
+
+`sounds/` holds one MP3 per sound, named `01-s.mp3` to `42-ar.mp3` in the order of `PHONICS` in the script (`SOUND_NAMES` lists the names). x, qu and ue are two recordings joined (k+s, k+w, y+oo). To swap a sound, replace its file with another short MP3 of the same name.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
