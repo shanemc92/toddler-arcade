@@ -52,7 +52,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Find the Sound](https://shanemc92.github.io/toddler-arcade/#find-the-sound) | "Which one says sss? Sss, as in sun." Pick the letters that make the sound, from the groups set in settings. |
 | [Big and Little](https://shanemc92.github.io/toddler-arcade/#big-and-little) | Match a capital to its small letter, and back again. |
 | [Starts With](https://shanemc92.github.io/toddler-arcade/#starts-with) | Pick the picture that starts with the letter. |
-| [Trace Letters](https://shanemc92.github.io/toddler-arcade/#trace-letters) | Follow the dotted letter with a finger. It fills with colour once most of it is covered. |
+| [Trace Letters](https://shanemc92.github.io/toddler-arcade/#trace-letters) | Follow the dotted letter with a finger. It fills with colour once nearly all of it is covered and no whole stroke has been missed. |
 | [Spell It](https://shanemc92.github.io/toddler-arcade/#spell-it) | Tap the letters in order to spell a short word. If you set a name, it spells that first. |
 
 ### Numbers (6)
@@ -63,7 +63,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [How Many?](https://shanemc92.github.io/toddler-arcade/#how-many) | Count the things, then pick the number. Tapping them counts along. |
 | [Find the Number](https://shanemc92.github.io/toddler-arcade/#find-the-number) | "Can you find the number 7?" |
 | [Dot to Dot](https://shanemc92.github.io/toddler-arcade/#dot-to-dot) | Join the dots in order to make a star, house, heart, fish, rocket, crown, tree or boat. |
-| [Trace Numbers](https://shanemc92.github.io/toddler-arcade/#trace-numbers) | Trace 1 to 10 (or 1 to 5). |
+| [Trace Numbers](https://shanemc92.github.io/toddler-arcade/#trace-numbers) | Trace 1 to 10 (or 1 to 5), finished the same way as the letters. |
 | [Feed the Monster](https://shanemc92.github.io/toddler-arcade/#feed-the-monster) | "Can you give me 4 bananas, please?" Count food into a friendly monster. |
 
 ### Colours & shapes (8)

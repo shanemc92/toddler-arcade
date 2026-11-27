@@ -465,13 +465,19 @@ const LETTER_SAY = { A: 'A', B: 'bee', C: 'see', D: 'dee', E: 'E', F: 'eff', G: 
 const sayL = L => LETTER_SAY[L.toUpperCase()] || L;
 const Voice = {
   ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
-  list: [], v: null, seq: 0, chain: 0, unlocked: false, cur: null, _done: null,
+  list: [], v: null, seq: 0, chain: 0, unlocked: false, cur: null, _done: null, n: -1,
   load() {
     if (!this.ok) return;
     let all = [];
     try { all = speechSynthesis.getVoices(); } catch { /* not ready */ }
+    this.n = all.length;
     this.list = all.filter(v => /^en([-_]|$)/i.test(v.lang));
     this.v = this.choose();
+  },
+  /* iOS often never fires voiceschanged, and can hand over a short list first, so look again whenever the count has changed. */
+  refresh() {
+    if (!this.ok) return;
+    try { if (speechSynthesis.getVoices().length !== this.n) this.load(); } catch { /* not ready */ }
   },
   rank(v) {
     let r = /en[-_]IE/i.test(v.lang) ? 0 : /en[-_]GB/i.test(v.lang) ? 1 : /en[-_](AU|NZ|ZA)/i.test(v.lang) ? 2 : /en[-_]US/i.test(v.lang) ? 3 : 4;
@@ -501,7 +507,7 @@ const Voice = {
     const id = ++this.seq, t = String(text || '');
     const est = 450 + t.length * (S.rate === 'slow' ? 85 : 68);
     if (!t) return Promise.resolve();
-    if (this.ok && !this.list.length) this.load();   // iOS often never fires voiceschanged
+    this.refresh();
     if (!this.ok || !S.voice) return new Promise(r => setTimeout(r, Math.min(est * .5, 900)));
     return new Promise(resolve => {
       let fin = false, timer = 0;
@@ -523,7 +529,10 @@ const Voice = {
     });
   }
 };
-if (Voice.ok) { Voice.load(); try { speechSynthesis.addEventListener('voiceschanged', () => Voice.load()); } catch { speechSynthesis.onvoiceschanged = () => Voice.load(); } }
+if (Voice.ok) {
+  Voice.load(); try { speechSynthesis.addEventListener('voiceschanged', () => Voice.load()); } catch { speechSynthesis.onvoiceschanged = () => Voice.load(); }
+  let looks = 0; const look = setInterval(() => { Voice.refresh(); if (++looks >= 12) clearInterval(look); }, 500);   // and ask for ourselves for the first few seconds
+}
 
 /* =====================================================================
    Sound: soft synthesised tones, no audio files. Gentle on purpose:
@@ -602,7 +611,7 @@ const Phon = {
     const b = await this.buffer(i);
     if (!b || token !== Voice.chain) return;
     const a = Sound.ac;
-    if (a.state !== 'running') await a.resume().catch(() => {});
+    if (a.state !== 'running') await Promise.race([a.resume().catch(() => {}), new Promise(r => setTimeout(r, 400))]);   // on iOS resume() can stay pending outside a tap, so never wait on it for long
     return new Promise(res => {
       const src = a.createBufferSource();
       src.buffer = b; src.connect(a.destination);
@@ -1071,7 +1080,11 @@ game('letters', 'Starts With', '🐝', (el, ctx) => {
   });
 });
 
-/* Tracing: the letter or number is drawn faintly, and a finger paints over it. When most of it is covered, it fills in. */
+/* Tracing: the letter or number is drawn faintly, and a finger paints over it. When nearly all of it is covered, and no whole stroke has
+   been missed, it fills in. A finger counts as touching a little wider than the paint it leaves (CREDIT), because the paint is thinner than the
+   letter's stroke and a toddler's line wanders. Measured on every letter and number with a simulated finger: a careful trace finishes
+   at about 85% of the way round (it used to finish at about 65%), and stopping a fifth short rarely finishes. */
+const TRACE_NEED = .82, TRACE_CREDIT = 1.4, TRACE_GAP = .03;
 function tracer(el, ctx, items, { name, speak }) {
   let i = 0, done = false, cover = null, last = null, colour = '#ef8b7f';
   const COLS = ['#ef8b7f', '#6ea7da', '#86c08f', '#b49ddc', '#efbd45', '#f06292'];
@@ -1107,7 +1120,7 @@ function tracer(el, ctx, items, { name, speak }) {
   }
   function mark(x, y) {
     const c = cover; if (!c) return;
-    const r = c.brush / 2, x0 = Math.max(0, Math.floor((x - r) / c.cell)), x1 = Math.min(c.cols - 1, Math.floor((x + r) / c.cell)), y0 = Math.max(0, Math.floor((y - r) / c.cell)), y1 = Math.min(c.rows - 1, Math.floor((y + r) / c.cell));
+    const r = c.brush / 2 * TRACE_CREDIT, x0 = Math.max(0, Math.floor((x - r) / c.cell)), x1 = Math.min(c.cols - 1, Math.floor((x + r) / c.cell)), y0 = Math.max(0, Math.floor((y - r) / c.cell)), y1 = Math.min(c.rows - 1, Math.floor((y + r) / c.cell));
     for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
       const k = yy * c.cols + xx, cx = (xx + .5) * c.cell - x, cy = (yy + .5) * c.cell - y;
       if (c.mask[k] === 1 && cx * cx + cy * cy <= r * r) { c.mask[k] = 2; c.got++; }
@@ -1121,7 +1134,18 @@ function tracer(el, ctx, items, { name, speak }) {
     const d = Math.hypot(x - lx, y - ly), n = Math.max(1, Math.ceil(d / (cover.cell * .5)));
     for (let k = 1; k <= n; k++) mark(lx + (x - lx) * k / n, ly + (y - ly) * k / n);
     last = [x, y];
-    if (!done && cover.total && cover.got / cover.total > .62) finish();
+    if (!done && cover.total && cover.got / cover.total > TRACE_NEED && noGap()) finish();
+  }
+  /* Is a whole stretch of the letter still untraced? Counts uncovered cells whose eight neighbours are all uncovered too, so the thin
+     slivers left beside a good trace do not count but a missed bar or leg does. */
+  function noGap() {
+    const { cols, rows, mask, total } = cover; let gap = 0;
+    for (let y = 1; y < rows - 1; y++) for (let x = 1; x < cols - 1; x++) {
+      const k = y * cols + x;
+      if (mask[k] === 1 && mask[k - 1] === 1 && mask[k + 1] === 1 && mask[k - cols] === 1 && mask[k + cols] === 1 &&
+          mask[k - cols - 1] === 1 && mask[k - cols + 1] === 1 && mask[k + cols - 1] === 1 && mask[k + cols + 1] === 1) gap++;
+    }
+    return gap <= total * TRACE_GAP;
   }
   async function finish() {
     done = true;
@@ -2235,7 +2259,7 @@ addEventListener('hashchange', () => route());
 
 /* ---------- grown-up settings ---------- */
 function openSettings() {
-  Voice.stop(); Sound.tap();
+  Voice.stop(); Voice.refresh(); Sound.tap();
   const old = $('#settings'); if (old) old.remove();
   const now = key => key === 'calm' ? document.documentElement.classList.contains('calm') : S[key];
   const seg = (legend, key, opts, help) => h('fieldset', null, h('legend', { text: legend }),
@@ -2297,7 +2321,7 @@ function applySettings(key) {
 /* ---------- little-hands guards ---------- */
 app.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('visibilitychange', () => { if (document.hidden) Voice.stop(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) Voice.stop(); else if (started) { Sound.init(); Voice.refresh(); } });   // after a lock or app switch, try to wake the sound straight away
 ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => { if (started) Sound.init(); }, { capture: true, passive: true }));
 addEventListener('click', () => { if (started) Voice.unlock(); }, { capture: true, passive: true });
 
