@@ -527,7 +527,7 @@ function saveSettings() { try { localStorage.setItem(PFX + 'settings', JSON.stri
    On-device voices are preferred, because online ones send the words
    to the browser maker to be read out.
    ===================================================================== */
-const LETTER_SAY = { A: 'A', B: 'bee', C: 'see', D: 'dee', E: 'E', F: 'eff', G: 'jee', H: 'aitch', I: 'eye', J: 'jay', K: 'kay', L: 'ell', M: 'em', N: 'en', O: 'oh', P: 'pee', Q: 'cue', R: 'are', S: 'ess', T: 'tee', U: 'you', V: 'vee', W: 'double you', X: 'ex', Y: 'why', Z: 'zed' };
+const LETTER_SAY = { A: 'A', B: 'bee', C: 'see', D: 'dee', E: 'E', F: 'eff', G: 'jee', H: 'aitch', I: 'eye', J: 'jay', K: 'kay', L: 'ell', M: 'em', N: 'enn', O: 'oh', P: 'pee', Q: 'cue', R: 'are', S: 'ess', T: 'tee', U: 'you', V: 'vee', W: 'double you', X: 'ex', Y: 'why', Z: 'zed' };
 const sayL = L => LETTER_SAY[L.toUpperCase()] || L;
 const Voice = {
   ok: 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window,
