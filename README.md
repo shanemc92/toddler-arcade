@@ -1,6 +1,6 @@
 # Toddler Arcade
 
-Calm little games for small people, in a single HTML file. Forty-seven games for letters, phonics, numbers, colours, shapes, music, gentle play, first science and building, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong". No frameworks, no build step, no tracking.
+Calm little games for small people, in a single HTML file. Forty-eight games for letters, phonics, numbers, colours, shapes, music, gentle play, first science and building, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong", with one exception: Shoo, Burglars!, a more advanced Action game for older children, which has no voiceover. No frameworks, no build step, no tracking.
 
 The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
 
@@ -10,14 +10,14 @@ The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
 
 ## Made for a toddler
 
-- **Spoken, not written.** A three-year-old can't read, so every prompt is read aloud by the device's own text-to-speech ("Can you find bee?"). The words also show as a caption for grown-ups, and the speaker button says the last thing again.
+- **Spoken, not written.** A three-year-old can't read, so every prompt is read aloud by the device's own text-to-speech ("Can you find bee?"). The words also show as a caption for grown-ups, and the speaker button says the last thing again. (Shoo, Burglars! is the one game that doesn't speak: it is for older children, who can read.)
 - **Pictures and big buttons.** Eight big doors (Letters, Numbers, Colours & shapes, Play, Music & sounds, Action, Science, Build & code) lead to 3 to 8 games each. Every button is sized for small fingers.
-- **No losing.** A wrong tap gets a soft wobble and the answer said out loud ("That's dee. Can you find bee?"). After two misses the right answer gently glows. No timers, scores or lives. Even the Action games can't be lost: a fire never grows, a ghost only sinks back into its hole, fruit that is missed just falls, a bump in Race Car only slows the car, and the aliens in Space Blasters never reach the rocket. The Science and Build games can't be lost either: a tower can always be knocked down and built again, a marble that misses just rolls back, a cup that is too full pours out, and a wrong turn only sends the bee home.
+- **No losing.** A wrong tap gets a soft wobble and the answer said out loud ("That's dee. Can you find bee?"). After two misses the right answer gently glows. No timers, scores or lives. Even the Action games can't be lost: a fire never grows, a ghost only sinks back into its hole, fruit that is missed just falls, a bump in Race Car only slows the car, and the aliens in Space Blasters never reach the rocket. The exception is Shoo, Burglars!, for older children: its Toddler mode can't be lost (a burglar who reaches the door just slips on the doormat), but its Grown-up mode has three hearts. The Science and Build games can't be lost either: a tower can always be knocked down and built again, a marble that misses just rolls back, a cup that is too full pours out, and a wrong turn only sends the bee home.
 - **Calm by design.** Soft colours, soft sounds and slow movement. No flashing, tickets, streaks or prizes. The Action games move more, but only in slow arcs and soft sounds. Five right answers (or five fires out, five ghosts caught, eight fruits sliced, a finished race, three dishes cooked, five cups filled, three plants grown and so on) fill a row of dots and earn a sticker, then the game stops and waits for **Again**, which gives you a natural point to stop. The music games have no end: they are for playing with.
 - **Calm mode.** Cuts the movement right down (the Action games run slower, with fewer sparkles). It starts on if the device asks for reduced motion.
 - **Guards for little hands.** Leaving a game needs a one-second hold on the house button (you can switch that off), and settings need a two-second hold on the cog. Long-press menus and pinch zoom are blocked. To lock the device to the app, use Guided Access on iPhone and iPad or Screen pinning on Android.
 - **Letter names and letter sounds.** Most letter games use names ("B. B is for ball."). Letter Sounds and Find the Sound teach all 42 phonics sounds in the order most Irish schools use (s a t i p n first). The device voice can't make pure sounds, so the sounds are recordings in the `sounds/` folder, played before each word ("s... s... sun"). If the folder is missing, Letter Sounds says just the words and Find the Sound asks for a grown-up. To change how a letter name is spoken, edit `LETTER_SAY`.
-- **One file plus the sounds, nothing from anywhere else.** `index.html` (about 350 KB) holds all the CSS, JavaScript and drawings, including a small 2D physics engine of its own (stacking, friction, rolling) for Block Stacker and Marble Run. The pictures are emoji, so they look like the ones on your own device.
+- **One file plus the sounds, nothing from anywhere else.** `index.html` (about 430 KB) holds all the CSS, JavaScript and drawings, including a small 2D physics engine of its own (stacking, friction, rolling) for Block Stacker and Marble Run. The pictures are emoji, so they look like the ones on your own device.
 - **Installable and offline, if you want.** The same manifest and tiny network-first service worker as Gltch Arcade. Chrome, Edge and Android can install it as an app; on iPhone and iPad use Share, then Add to Home Screen.
 - **Private.** Settings stay in `localStorage` on the device. On-device voices are picked first, because online voices send the words being read (including the child's name, if you set one) to the browser maker. The settings mark which voices are online.
 
@@ -101,7 +101,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Synth](https://shanemc92.github.io/toddler-arcade/#synth) | Slide a finger across eight colours to make a held note that glides (up to four fingers at once). Pick a sound: organ, robot, space or buzzy bee. The notes are a pentatonic scale, so anything sounds tuneful. |
 | [Who Says Moo?](https://shanemc92.github.io/toddler-arcade/#who-says-moo) | Which animal makes that sound? |
 
-### Action (5)
+### Action (6)
 
 | Game | What it is |
 |---|---|
@@ -110,6 +110,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Fruit Slice](https://shanemc92.github.io/toddler-arcade/#fruit-slice) | Fruit floats up slowly. Swipe through it to slice it in two, with juice and its name said aloud. Eight slices earn a sticker. |
 | [Race Car](https://shanemc92.github.io/toddler-arcade/#race-car) | Touch the left or right of the road to steer the car between three lanes, around cones, rocks and wandering sheep and cows. A bump only slows the car down. Reach the chequered flag for a sticker. |
 | [Space Blasters](https://shanemc92.github.io/toddler-arcade/#space-blasters) | A gentle take on the arcade classic. Slide a finger to move the rocket and hold to zap rows of pixel aliens as they march from side to side. They never drop anything and never come near the rocket, and each one pops into stars. Three waves earn a sticker. Arrow keys and space work too. |
+| [Shoo, Burglars!](https://shanemc92.github.io/toddler-arcade/#shoo-burglars) | A gentle lane-defence game, a bit more advanced and with no voiceover. Tap falling cookies to collect them, spend them on cookie jars, snowball cannons, marbles, jack-in-the-boxes and pepper pots, and keep the sneaky burglars out of the house across five levels, from the front garden to the living room. Toddler mode can't be lost; Grown-up mode has three hearts and unlocks levels as you win. Press 1 to 6 to pick a trap and P to pause. Has its own sound switch; that setting and the Grown-up levels unlocked are kept on the device. |
 
 ### Science (5)
 
