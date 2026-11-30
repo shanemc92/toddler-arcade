@@ -448,6 +448,7 @@ html.calm .mm-in{transition-duration:.12s}
 .tt-piece.lift{z-index:10;filter:drop-shadow(0 10px 10px rgba(59,53,80,.25))}
 .tt-piece.sel{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 10px var(--sun));transform:translateY(-8px)}
 .tt-piece.placed{visibility:hidden;pointer-events:none}
+.tt-c.hint{animation:hint 1.4s ease-in-out infinite}
 .tt-go{width:var(--go);height:var(--go);border-radius:50%;border:0;background:var(--sage);color:#fff;box-shadow:0 6px 0 #6aa874,var(--lift);display:grid;place-items:center;padding:0;opacity:.45;transition:opacity .3s}
 .tt-go.on{opacity:1}
 html:not(.calm) .tt-go.on{animation:breathe 1.6s ease-in-out infinite}
@@ -6305,8 +6306,9 @@ game('build', 'Bridge Builder', ICO.bridge, (el, ctx) => {
 const TT_DIRS = [[1, 0, 'R'], [-1, 0, 'L'], [0, 1, 'B'], [0, -1, 'T']], TT_OPP = { R: 'L', L: 'R', T: 'B', B: 'T' };
 const TT_EDGE = { L: [0, .5], R: [1, .5], T: [.5, 0], B: [.5, 1] };
 /* a piece of track pointing between two sides of its square ('LR', 'BT' straight; 'BL', 'LT', 'RT', 'BR' curved) */
+const ttKey = conn => [...conn].sort().join(''), ttStraight = conn => ['LR', 'BT'].includes(ttKey(conn));
 function ttPiece(conn, ghost) {
-  const key = [...conn].sort().join(''), curve = !(key === 'LR' || key === 'BT'), rot = { LR: 0, BT: 1, BL: 0, LT: 1, RT: 2, BR: 3 }[key];
+  const key = ttKey(conn), curve = !ttStraight(key), rot = { LR: 0, BT: 1, BL: 0, LT: 1, RT: 2, BR: 3 }[key];
   const svg = s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true', class: 'tt-svg' }), grp = s('g', { transform: `rotate(${rot * 90} 50 50)` });
   const SL = ghost ? 'rgba(255,255,255,.55)' : '#c49a64', RL = ghost ? 'rgba(255,255,255,.85)' : '#9aa0b4';
   if (!curve) {
@@ -6324,7 +6326,7 @@ game('build', 'Train Tracks', ICO.train, (el, ctx) => {
   const bGo = h('button', { class: 'tt-go', 'aria-label': 'Send the train', onclick: () => run() }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M7 4 L20 12 L7 20Z', fill: 'currentColor', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round' })));
   const trail = makeTrail(GOAL), wrap = h('div', { class: 'tt' }, board, h('div', { class: 'tt-side' }, tray, bGo));
   el.append(wrap, h('div', { class: 'pt' }, trail.el));
-  let cs = 80, round = 0, path = [], dirs = [], conns = [], cells = [], left = 0, sel = null, busy = false, engine = null, ready = false, hintBy = 0;
+  let cs = 80, round = 0, path = [], dirs = [], conns = [], cells = [], left = 0, sel = null, busy = false, engine = null, ready = false, hintBy = 0, misses = 0;
   function fit() {
     const W = el.clientWidth, H = el.clientHeight - 56; if (W < 50 || H < 50) return;
     const wide = W > H * 1.15; wrap.classList.toggle('col', !wide);
@@ -6351,7 +6353,7 @@ game('build', 'Train Tracks', ICO.train, (el, ctx) => {
   function newRound() {
     const g0 = makePath(PIECES[Math.min(round, GOAL - 1)]); path = g0.p; dirs = g0.d;
     conns = path.map((_, i) => i === 0 ? dirs[0] + TT_OPP[dirs[0]] : i === path.length - 1 ? TT_OPP[dirs[i - 1]] + dirs[i - 1] : TT_OPP[dirs[i - 1]] + dirs[i]);
-    board.replaceChildren(); cells = []; sel = null; busy = false; ready = false; hintBy = 0; bGo.classList.remove('on');
+    board.replaceChildren(); cells = []; sel = null; busy = false; ready = false; hintBy = 0; misses = 0; bGo.classList.remove('on');
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
       const c = h('div', { class: 'tt-c' + ((x + y) % 2 ? ' b' : '') }); c.dataset.x = x; c.dataset.y = y; cells.push(c); board.append(c);
       c.addEventListener('click', () => cellTap(c));
@@ -6360,19 +6362,19 @@ game('build', 'Train Tracks', ICO.train, (el, ctx) => {
     path.forEach(([x, y], i) => {
       const c = at(x, y), k = conns[i];
       if (i === 0 || i === path.length - 1) { c.classList.add('end'); c.append(ttPiece(k, false)); }
-      else { c.classList.add('need'); c.dataset.i = i; c.dataset.kind = [...k].sort().join('') === 'BT' || [...k].sort().join('') === 'LR' ? 's' : 'c'; c.append(ttPiece(k, true)); }
+      else { c.classList.add('need'); c.dataset.i = i; c.dataset.key = ttKey(k); c.dataset.kind = ttStraight(k) ? 's' : 'c'; c.append(ttPiece(k, true)); }
     });
     const home = h('div', { class: 'tt-home emo', text: '🏡', 'aria-hidden': 'true' }); at(...path[path.length - 1]).append(home);
     engine = h('div', { class: 'tt-engine' }, trainSvg()); board.append(engine);
-    const need = path.slice(1, -1).map((_, i) => { const k = conns[i + 1], key = [...k].sort().join(''); return { kind: key === 'LR' || key === 'BT' ? 's' : 'c', i: i + 1 }; });
+    const need = path.slice(1, -1).map((_, i) => ({ kind: ttStraight(conns[i + 1]) ? 's' : 'c', key: ttKey(conns[i + 1]), i: i + 1 }));
     left = need.length;
     tray.replaceChildren(...shuffle(need.slice()).map(nd => {
-      const p = h('button', { class: 'tt-piece', 'aria-label': nd.kind === 's' ? 'Straight track' : 'Curved track' }, ttPiece(nd.kind === 's' ? 'LR' : 'BL', false)); p.dataset.kind = nd.kind;
+      const p = h('button', { class: 'tt-piece', 'aria-label': nd.kind === 's' ? 'Straight track' : 'Curved track' }, ttPiece(nd.key, false)); p.dataset.kind = nd.kind; p.dataset.key = nd.key;   // drawn exactly as its dotted spot is, never turned or mirrored
       dragPiece(p, { canStart: () => !busy && !p.dataset.done, onLift: () => { unselect(); Sound.tap(); UI.say(nd.kind === 's' ? 'A straight piece.' : 'A curved piece.'); }, onTap: select, onDrop: (pc, cancel) => { const cl = !cancel && nearest(pc.getBoundingClientRect(), cells.filter(c => c.classList.contains('need') && !c.dataset.done)); if (cl) place(pc, cl); else snapBack(pc); } });
       return p;
     }));
     fit(); putEngine(0);
-    UI.prompt('Lay the track', 'Let’s lay the track! Put each piece on the dotted track. Then send the train.');
+    UI.prompt('Lay the track', 'Let’s lay the track! Put each piece on the dotted track that looks just like it. Then send the train.');
   }
   /* the train waits on the first square */
   function putEngine(k) {
@@ -6383,10 +6385,17 @@ game('build', 'Train Tracks', ICO.train, (el, ctx) => {
   function select(p) { if (busy || p.dataset.done) return; if (sel === p) { unselect(); return; } unselect(); sel = p; p.classList.add('sel'); Sound.tap(); UI.say(p.dataset.kind === 's' ? 'A straight piece. Where does it go?' : 'A curved piece. Where does it go?'); }
   function unselect() { if (sel) sel.classList.remove('sel'); sel = null; }
   function cellTap(c) { if (sel && c.classList.contains('need') && !c.dataset.done && !busy) place(sel, c); }
+  /* after two wrong tries the dotted spot(s) that look just like the piece glow */
+  function glow(key) { cells.forEach(c => c.classList.toggle('hint', !!key && c.classList.contains('need') && !c.dataset.done && c.dataset.key === key)); }
   function place(p, c) {
-    const kind = p.dataset.kind;
-    if (c.dataset.kind !== kind) { snapBack(p); wobble(c); Sound.soft(); UI.say(c.dataset.kind === 's' ? `That spot is straight. Where does the ${kind === 's' ? 'straight' : 'curved'} piece go?` : `That spot is a curve. Where does the ${kind === 's' ? 'straight' : 'curved'} piece go?`); return; }
-    p.dataset.done = '1'; c.dataset.done = '1'; p.classList.remove('sel'); p.classList.add('placed'); p.style.transform = ''; sel = null;
+    const kind = p.dataset.kind, sameKind = c.dataset.kind === kind;
+    if (!sameKind || c.dataset.key !== p.dataset.key) {   // wrong sort of spot, or the right sort turned the other way
+      snapBack(p); wobble(c); Sound.soft(); if (++misses >= 2) glow(p.dataset.key);
+      UI.say(!sameKind ? (c.dataset.kind === 's' ? `That spot is straight. Where does the ${kind === 's' ? 'straight' : 'curved'} piece go?` : `That spot is a curve. Where does the ${kind === 's' ? 'straight' : 'curved'} piece go?`)
+        : kind === 's' ? 'That one goes the other way. Can you find a dotted spot that looks just the same?' : 'That curve bends the other way. Can you find a dotted spot that looks just the same?');
+      return;
+    }
+    glow(null); misses = 0; p.dataset.done = '1'; c.dataset.done = '1'; p.classList.remove('sel'); p.classList.add('placed'); p.style.transform = ''; sel = null;
     c.replaceChildren(ttPiece(conns[c.dataset.i], false)); c.classList.add('laid'); Sound.tone(300, .1, 'triangle', .12); Sound.noise(.05, .06, 800); cheer(c, true);
     if (--left > 0) { UI.say(kind === 's' ? 'Straight!' : 'A curve!'); return; }
     ready = true; bGo.classList.add('on'); Sound.chime(); UI.say('All the track is down! Press go.');
