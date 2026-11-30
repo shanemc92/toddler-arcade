@@ -17,7 +17,7 @@ The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
 - **Calm mode.** Cuts the movement right down (the Action games run slower, with fewer sparkles). It starts on if the device asks for reduced motion.
 - **Guards for little hands.** Leaving a game needs a one-second hold on the house button (you can switch that off), and settings need a two-second hold on the cog. Long-press menus and pinch zoom are blocked. To lock the device to the app, use Guided Access on iPhone and iPad or Screen pinning on Android.
 - **Letter names and letter sounds.** Most letter games use names ("B. B is for ball."). Letter Sounds and Find the Sound teach all 42 phonics sounds in the order most Irish schools use (s a t i p n first). The device voice can't make pure sounds, so the sounds are recordings in the `sounds/` folder, played before each word ("s... s... sun"). If the folder is missing, Letter Sounds says just the words and Find the Sound asks for a grown-up. To change how a letter name is spoken, edit `LETTER_SAY`.
-- **One file plus the sounds, nothing from anywhere else.** `index.html` (about 530 KB) holds all the CSS, JavaScript and drawings, including a small 2D physics engine of its own (stacking, friction, rolling) for Block Stacker, Marble Run and Domino Run. The pictures are emoji, so they look like the ones on your own device.
+- **One file plus the sounds, nothing from anywhere else.** `index.html` (about 560 KB) holds all the CSS, JavaScript and drawings, including a small 2D physics engine of its own (stacking, friction, rolling) for Block Stacker, Marble Run and Domino Run. The pictures are emoji, so they look like the ones on your own device.
 - **Installable and offline, if you want.** The same manifest and tiny network-first service worker as Gltch Arcade. Chrome, Edge and Android can install it as an app; on iPhone and iPad use Share, then Add to Home Screen.
 - **Private.** Settings stay in `localStorage` on the device. On-device voices are picked first, because online voices send the words being read (including the child's name, if you set one) to the browser maker. The settings mark which voices are online.
 
@@ -29,9 +29,9 @@ Press and hold the cog on the home screen for two seconds.
 |---|---|
 | Child's name | Used in "Well done!", as the first word in Spell It and when the face in Face Maker says hello. Letters only. |
 | Letters | Capitals, small letters or both. |
-| Count up to | 5, 10 or 20. Count the Cakes goes up to 10 at most. |
+| Count up to | 5, 10 or 20, also the biggest number on a number bubble in Bubble Pop. Count the Cakes goes up to 10 at most. |
 | Sound groups in Find the Sound | Up to group 1 (s a t i p n) through 7 (all 42 sounds). Starts at 1. |
-| Answers to pick from | 2, 3 or 4. Also sets the jigsaw (2, 4 or 6 pieces), memory pairs (2, 3 or 4), shape sorter (3, 4 or 5 shapes), peekaboo bushes, the buttons in Cooking and Coffee Machine, and the answers in Which Instrument?, Weather Dress-up and Where Do I Live? (Tidy Up uses 2 boxes with 2 answers, otherwise 3). |
+| Answers to pick from | 2, 3 or 4. Also sets the jigsaw (2, 4 or 6 pieces), memory pairs (the first round has 2, 3 or 4 pairs and each round adds one), shape sorter (3, 4 or 5 shapes), peekaboo bushes, the buttons in Cooking and Coffee Machine, and the answers in Which Instrument?, Weather Dress-up and Where Do I Live? (Tidy Up uses 2 boxes with 2 answers, otherwise 3). |
 | Voice | On or off, which voice, slow or normal speed. |
 | Sound effects | On or off, and the volume. |
 | Calm mode | Less movement. |
@@ -71,12 +71,12 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 
 | Game | What it is |
 |---|---|
-| [Colour Hunt](https://shanemc92.github.io/toddler-arcade/#colour-hunt) | Find the balloon in each colour. |
+| [Colour Hunt](https://shanemc92.github.io/toddler-arcade/#colour-hunt) | Find the balloon in each colour, then find something that is that colour: "Can you find something red?" with an apple, a fire engine or a rose to pick from. Two balloon rounds and three of things make a set of five. |
 | [Shape Sorter](https://shanemc92.github.io/toddler-arcade/#shape-sorter) | Drag each shape into its hole, or tap it and then tap the hole. |
 | [Find the Shape](https://shanemc92.github.io/toddler-arcade/#find-the-shape) | "Can you find the circle?" Look-alikes (circle and oval, square and rectangle or diamond) never appear together. With 2 answers it sticks to circle, square, triangle, star and heart. |
 | [Mix Colours](https://shanemc92.github.io/toddler-arcade/#mix-colours) | Pour two paints into the bowl and see what they make. |
 | [What Comes Next?](https://shanemc92.github.io/toddler-arcade/#what-comes-next) | Finish the pattern. Starts with AB, then mixes in AAB, ABB and ABC. |
-| [Big or Small](https://shanemc92.github.io/toddler-arcade/#big-or-small) | Tap the big one, or the small one. |
+| [Big or Small](https://shanemc92.github.io/toddler-arcade/#big-or-small) | Tap the big one, or the small one. Later rounds add the biggest, the smallest or the middle one of three, and "which animal is bigger?" (an ant or an elephant, a mouse or a giraffe). |
 | [Shadow Match](https://shanemc92.github.io/toddler-arcade/#shadow-match) | Match a picture to its shadow. |
 | [Jigsaw](https://shanemc92.github.io/toddler-arcade/#jigsaw) | Picture puzzles in 2, 4 or 6 pieces. |
 
@@ -84,11 +84,11 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 
 | Game | What it is |
 |---|---|
-| [Bubble Pop](https://shanemc92.github.io/toddler-arcade/#bubble-pop) | Slow, floating bubbles to pop. |
+| [Bubble Pop](https://shanemc92.github.io/toddler-arcade/#bubble-pop) | Slow, floating bubbles to pop, with a row of four buttons under the picture: plain bubbles, or bubbles carrying letters, numbers or colours. In those three it asks for one ("Can you pop the letter B?"), says what each bubble is as it pops, and nothing is ever wrong. After a few quiet seconds the bubble it asked for gets a golden ring. |
 | [Finger Paint](https://shanemc92.github.io/toddler-arcade/#finger-paint) | Seven colours, a rainbow brush and three stamps picked at random from a pool of 32 every time it opens. Picking a colour or stamp says its name. |
 | [Bath Time](https://shanemc92.github.io/toddler-arcade/#bath-time) | Rub the mud off a muddy animal. |
 | [Peekaboo](https://shanemc92.github.io/toddler-arcade/#peekaboo) | Watch an animal hide behind a bush, then find it. |
-| [Memory Match](https://shanemc92.github.io/toddler-arcade/#memory-match) | Turn over the cards and find the pairs. |
+| [Memory Match](https://shanemc92.github.io/toddler-arcade/#memory-match) | Turn over the cards and find the pairs. Three rounds to a sticker, each with its own pictures (animals, fruit, vehicles, toys) and one more pair than the last. |
 | [Fish Tank](https://shanemc92.github.io/toddler-arcade/#fish-tank) | Tap the water to feed the fish. A different crowd of painted fish, a puffer, a turtle or an octopus, and a jellyfish live in the tank each visit, and every so often a big, smiley, friendly shark swims past (tap it for a giggle and a roll). |
 | [Coffee Machine](https://shanemc92.github.io/toddler-arcade/#coffee-machine) | An animal asks for a drink with a topping ("a hot chocolate with marshmallows"). Press the right button, watch the cup fill, add the topping and serve it. Four customers earn a sticker. |
 | [Cooking](https://shanemc92.github.io/toddler-arcade/#cooking) | Make soup, pizza, salad, a smoothie, a sandwich, pancakes or a cake. Add the three ingredients the recipe card shows, one at a time, then tap to cook it and the finished dish appears. Three dishes earn a sticker. |
@@ -103,9 +103,9 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Xylophone](https://shanemc92.github.io/toddler-arcade/#xylophone) | Eight bars to play. Or pick Twinkle Twinkle, Mary Had a Little Lamb or Row, Row, Row Your Boat, and every tap plays the next note of the song. |
 | [Drums](https://shanemc92.github.io/toddler-arcade/#drums) | A proper drum kit: bass drum, snare, three toms, hi-hat and a crash cymbal. Every finger sounds, so two hands can bang at once, and sliding a finger across the kit rolls over the drums. |
 | [Synth](https://shanemc92.github.io/toddler-arcade/#synth) | Slide a finger across eight colours to make a held note that glides (up to four fingers at once). Pick a sound: organ, robot, space or buzzy bee. The notes are a pentatonic scale, so anything sounds tuneful. |
-| [Who Says Moo?](https://shanemc92.github.io/toddler-arcade/#who-says-moo) | Which animal makes that sound? |
+| [Who Says Moo?](https://shanemc92.github.io/toddler-arcade/#who-says-moo) | Which animal makes that sound? 24 animals, and sometimes a thing instead (a fire engine, a train, a clock). |
 | [Play a Tune](https://shanemc92.github.io/toddler-arcade/#play-a-tune) | A piano of eight coloured keys. Pick Hot Cross Buns, Old MacDonald, Jingle Bells, Happy Birthday or Ode to Joy and it plays the tune first, then lights each key in turn for you to press. Or just press the keys, and slide a finger across them. |
-| [Which Instrument?](https://shanemc92.github.io/toddler-arcade/#which-instrument) | Listen to a short tune on a piano, drum, bell, trumpet, violin or guitar, then pick the instrument that played it. Five right answers earn a sticker. |
+| [Which Instrument?](https://shanemc92.github.io/toddler-arcade/#which-instrument) | Listen to a short tune on a piano, drum, bell, trumpet, violin, guitar or saxophone, then pick the instrument that played it. Five right answers earn a sticker. |
 | [Copy the Beat](https://shanemc92.github.io/toddler-arcade/#copy-the-beat) | A big drum plays a short pattern, then it is your turn to tap it back. The rhythms grow from two beats to five, and the game says the pattern again if you wait. Five patterns copied earn a sticker. |
 
 ### Action (6)
@@ -129,7 +129,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Grow a Plant](https://shanemc92.github.io/toddler-arcade/#grow-a-plant) | Water the seed, give it sunshine, water, sunshine, and watch it sprout, grow leaves and bloom into a sunflower, tulip, daisy, rose or hibiscus. A wrong tap says what the plant needs. Three flowers earn a sticker. |
 | [Magnets](https://shanemc92.github.io/toddler-arcade/#magnets) | Drag a magnet over a table of things. Paper clips, keys and hammers stick, teddies and apples do not (and it says so). Carry the sticky things to the box. Five magnetic things found earn a sticker. |
 | [Weather Dress-up](https://shanemc92.github.io/toddler-arcade/#weather-dress-up) | It is sunny, rainy, snowy or windy, with the weather moving across the sky. What should the child wear or take: sunhat, sunglasses, umbrella, wellies, scarf, gloves, kite or jacket? The right pick goes on, and a wrong one is gently explained. Five rounds earn a sticker. |
-| [Where Do I Live?](https://shanemc92.github.io/toddler-arcade/#where-do-i-live) | "Where does the camel live?" Pick the farm, the sea, the jungle, the desert or the forest. Five animals homed earn a sticker. |
+| [Where Do I Live?](https://shanemc92.github.io/toddler-arcade/#where-do-i-live) | "Where does the camel live?" Pick the farm, the sea, the jungle, the desert, the forest, the snow, the pond, the garden or the mountains (nine homes, 41 animals). Five animals homed earn a sticker. |
 
 ### Build & code (6)
 
