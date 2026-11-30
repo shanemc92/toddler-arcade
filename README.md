@@ -1,6 +1,6 @@
 # Toddler Arcade
 
-Calm little games for small people, in a single HTML file. Forty-eight games for letters, phonics, numbers, colours, shapes, music, gentle play, first science and building, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong", with one exception: Shoo, Burglars!, a more advanced Action game for older children, which has no voiceover. No frameworks, no build step, no tracking.
+Calm little games for small people, in a single HTML file. Sixty games for letters, phonics, numbers, colours, shapes, music, gentle play, first science and building, built for a three-year-old. Every prompt is spoken, nothing is timed and nothing ever says "wrong", with one exception: Shoo, Burglars!, a more advanced Action game for older children, which has no voiceover. No frameworks, no build step, no tracking.
 
 The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
 
@@ -11,13 +11,13 @@ The little sibling of [Gltch Arcade](https://github.com/shanemc92/gltch-arcade).
 ## Made for a toddler
 
 - **Spoken, not written.** A three-year-old can't read, so every prompt is read aloud by the device's own text-to-speech ("Can you find bee?"). The words also show as a caption for grown-ups, and the speaker button says the last thing again. (Shoo, Burglars! is the one game that doesn't speak: it is for older children, who can read.)
-- **Pictures and big buttons.** Every game is on one scrolling home page, grouped under eight headings (Letters, Numbers, Colours & shapes, Play, Music & sounds, Action, Science, Build & code) with 3 to 8 games each, and the heading stays at the top while its games scroll past. Every button is sized for small fingers.
-- **No losing.** A wrong tap gets a soft wobble and the answer said out loud ("That's dee. Can you find bee?"). After two misses the right answer gently glows. No timers, scores or lives. Even the Action games can't be lost: a fire never grows, a ghost only sinks back into its hole, fruit that is missed just falls, a bump in Race Car only slows the car, and the aliens in Space Blasters never reach the rocket. The exception is Shoo, Burglars!, for older children: its Toddler mode can't be lost (a burglar who reaches the door just slips on the doormat), but its Grown-up mode has three hearts. The Science and Build games can't be lost either: a tower can always be knocked down and built again, a marble that misses just rolls back, a cup that is too full pours out, and a wrong turn only sends the bee home.
-- **Calm by design.** Soft colours, soft sounds and slow movement. No flashing, tickets, streaks or prizes. The Action games move more, but only in slow arcs and soft sounds. Five right answers (or five fires out, five ghosts caught, eight fruits sliced, a finished race, three dishes cooked, five cups filled, three plants grown and so on) fill a row of dots and earn a sticker, then the game stops and waits for **Again**, which gives you a natural point to stop. The music games have no end: they are for playing with.
+- **Pictures and big buttons.** Every game is on one scrolling home page, grouped under eight headings (Letters, Numbers, Colours & shapes, Play, Music & sounds, Action, Science, Build & code) with 6 to 11 games each, and the heading stays at the top while its games scroll past. Every button is sized for small fingers.
+- **No losing.** A wrong tap gets a soft wobble and the answer said out loud ("That's dee. Can you find bee?"). After two misses the right answer gently glows. No timers, scores or lives. Even the Action games can't be lost: a fire never grows, a ghost only sinks back into its hole, fruit that is missed just falls, a bump in Race Car only slows the car, and the aliens in Space Blasters never reach the rocket. The exception is Shoo, Burglars!, for older children: its Toddler mode can't be lost (a burglar who reaches the door just slips on the doormat), but its Grown-up mode has three hearts. The Science and Build games can't be lost either: a tower can always be knocked down and built again, a marble that misses just rolls back, a cup that is too full pours out, and a wrong turn only sends the bee home, a bridge with a gap just splashes the car and lets it try again, a train waits until every piece of track is down, and dominoes that stop are simply stood up again.
+- **Calm by design.** Soft colours, soft sounds and slow movement. No flashing, tickets, streaks or prizes. The Action games move more, but only in slow arcs and soft sounds. Five right answers (or five fires out, five ghosts caught, eight fruits sliced, a finished race, three dishes cooked, five cups filled, three plants grown, four vehicles washed, three boxes tidied and so on) fill a row of dots and earn a sticker, then the game stops and waits for **Again**, which gives you a natural point to stop. Xylophone, Drums, Synth, Play a Tune and Face Maker have no end: they are for playing with.
 - **Calm mode.** Cuts the movement right down (the Action games run slower, with fewer sparkles). It starts on if the device asks for reduced motion.
 - **Guards for little hands.** Leaving a game needs a one-second hold on the house button (you can switch that off), and settings need a two-second hold on the cog. Long-press menus and pinch zoom are blocked. To lock the device to the app, use Guided Access on iPhone and iPad or Screen pinning on Android.
 - **Letter names and letter sounds.** Most letter games use names ("B. B is for ball."). Letter Sounds and Find the Sound teach all 42 phonics sounds in the order most Irish schools use (s a t i p n first). The device voice can't make pure sounds, so the sounds are recordings in the `sounds/` folder, played before each word ("s... s... sun"). If the folder is missing, Letter Sounds says just the words and Find the Sound asks for a grown-up. To change how a letter name is spoken, edit `LETTER_SAY`.
-- **One file plus the sounds, nothing from anywhere else.** `index.html` (about 430 KB) holds all the CSS, JavaScript and drawings, including a small 2D physics engine of its own (stacking, friction, rolling) for Block Stacker and Marble Run. The pictures are emoji, so they look like the ones on your own device.
+- **One file plus the sounds, nothing from anywhere else.** `index.html` (about 530 KB) holds all the CSS, JavaScript and drawings, including a small 2D physics engine of its own (stacking, friction, rolling) for Block Stacker, Marble Run and Domino Run. The pictures are emoji, so they look like the ones on your own device.
 - **Installable and offline, if you want.** The same manifest and tiny network-first service worker as Gltch Arcade. Chrome, Edge and Android can install it as an app; on iPhone and iPad use Share, then Add to Home Screen.
 - **Private.** Settings stay in `localStorage` on the device. On-device voices are picked first, because online voices send the words being read (including the child's name, if you set one) to the browser maker. The settings mark which voices are online.
 
@@ -27,11 +27,11 @@ Press and hold the cog on the home screen for two seconds.
 
 | Setting | What it does |
 |---|---|
-| Child's name | Used in "Well done!" and as the first word in Spell It. Letters only. |
+| Child's name | Used in "Well done!", as the first word in Spell It and when the face in Face Maker says hello. Letters only. |
 | Letters | Capitals, small letters or both. |
-| Count up to | 5, 10 or 20. |
+| Count up to | 5, 10 or 20. Count the Cakes goes up to 10 at most. |
 | Sound groups in Find the Sound | Up to group 1 (s a t i p n) through 7 (all 42 sounds). Starts at 1. |
-| Answers to pick from | 2, 3 or 4. Also sets the jigsaw (2, 4 or 6 pieces), memory pairs (2, 3 or 4), shape sorter (3, 4 or 5 shapes), peekaboo bushes and the buttons in Cooking and Coffee Machine. |
+| Answers to pick from | 2, 3 or 4. Also sets the jigsaw (2, 4 or 6 pieces), memory pairs (2, 3 or 4), shape sorter (3, 4 or 5 shapes), peekaboo bushes, the buttons in Cooking and Coffee Machine, and the answers in Which Instrument?, Weather Dress-up and Where Do I Live? (Tidy Up uses 2 boxes with 2 answers, otherwise 3). |
 | Voice | On or off, which voice, slow or normal speed. |
 | Sound effects | On or off, and the volume. |
 | Calm mode | Less movement. |
@@ -55,7 +55,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Trace Letters](https://shanemc92.github.io/toddler-arcade/#trace-letters) | Follow the dotted letter with a finger. Only travelling along a stroke counts, so scribbling across it does not, and the colour shows exactly what has counted. It fills in once nearly all of the line has been followed; a long scribble wipes it and asks for a slow try. |
 | [Spell It](https://shanemc92.github.io/toddler-arcade/#spell-it) | Tap the letters in order to spell a short word. If you set a name, it spells that first. |
 
-### Numbers (6)
+### Numbers (7)
 
 | Game | What it is |
 |---|---|
@@ -65,6 +65,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Dot to Dot](https://shanemc92.github.io/toddler-arcade/#dot-to-dot) | Join the dots in order to make a star, house, heart, fish, rocket, crown, tree or boat. |
 | [Trace Numbers](https://shanemc92.github.io/toddler-arcade/#trace-numbers) | Trace 1 to 10 (or 1 to 5), finished the same way as the letters. |
 | [Feed the Monster](https://shanemc92.github.io/toddler-arcade/#feed-the-monster) | "Can you give me 4 bananas, please?" Count food into a friendly monster. |
+| [Count the Cakes](https://shanemc92.github.io/toddler-arcade/#count-the-cakes) | A bear, puppy, kitten, bunny or another friend asks for some cakes. Tap the cake to put one on the plate (counted aloud), then tap the green tick to serve. It counts the cakes back out one by one: too few and it asks for more, too many and it asks you to tap one off the plate. Goes up to the number set in settings (10 at most). Five orders earn a sticker. |
 
 ### Colours & shapes (8)
 
@@ -79,7 +80,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Shadow Match](https://shanemc92.github.io/toddler-arcade/#shadow-match) | Match a picture to its shadow. |
 | [Jigsaw](https://shanemc92.github.io/toddler-arcade/#jigsaw) | Picture puzzles in 2, 4 or 6 pieces. |
 
-### Play (8)
+### Play (11)
 
 | Game | What it is |
 |---|---|
@@ -91,8 +92,11 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Fish Tank](https://shanemc92.github.io/toddler-arcade/#fish-tank) | Tap the water to feed the fish. A different crowd of painted fish, a puffer, a turtle or an octopus, and a jellyfish live in the tank each visit, and every so often a big, smiley, friendly shark swims past (tap it for a giggle and a roll). |
 | [Coffee Machine](https://shanemc92.github.io/toddler-arcade/#coffee-machine) | An animal asks for a drink with a topping ("a hot chocolate with marshmallows"). Press the right button, watch the cup fill, add the topping and serve it. Four customers earn a sticker. |
 | [Cooking](https://shanemc92.github.io/toddler-arcade/#cooking) | Make soup, pizza, salad, a smoothie, a sandwich, pancakes or a cake. Add the three ingredients the recipe card shows, one at a time, then tap to cook it and the finished dish appears. Three dishes earn a sticker. |
+| [Car Wash](https://shanemc92.github.io/toddler-arcade/#car-wash) | A muddy car, bus, lorry, tractor, fire engine, police car, ambulance, taxi or van drives in. Rub it with the soapy sponge until it is covered in bubbles, rinse it clean with the water, and it drives away sparkling. Four vehicles washed earn a sticker. |
+| [Tidy Up](https://shanemc92.github.io/toddler-arcade/#tidy-up) | A messy rug of toys: animals, balls, vehicles, fruit, clothes and instruments. Drag each toy into the box for its kind, or tap it and then tap the box. Three tidy-ups earn a sticker. |
+| [Face Maker](https://shanemc92.github.io/toddler-arcade/#face-maker) | Build a funny face from 6 pairs of eyes, 6 noses, 6 mouths, 6 hats and 6 skin colours, or press the dice for a surprise. Press the thumbs up and the face says hello (by name, if you set one). It has no end, so it is for playing with. |
 
-### Music & sounds (4)
+### Music & sounds (7)
 
 | Game | What it is |
 |---|---|
@@ -100,6 +104,9 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Drums](https://shanemc92.github.io/toddler-arcade/#drums) | A proper drum kit: bass drum, snare, three toms, hi-hat and a crash cymbal. Every finger sounds, so two hands can bang at once, and sliding a finger across the kit rolls over the drums. |
 | [Synth](https://shanemc92.github.io/toddler-arcade/#synth) | Slide a finger across eight colours to make a held note that glides (up to four fingers at once). Pick a sound: organ, robot, space or buzzy bee. The notes are a pentatonic scale, so anything sounds tuneful. |
 | [Who Says Moo?](https://shanemc92.github.io/toddler-arcade/#who-says-moo) | Which animal makes that sound? |
+| [Play a Tune](https://shanemc92.github.io/toddler-arcade/#play-a-tune) | A piano of eight coloured keys. Pick Hot Cross Buns, Old MacDonald, Jingle Bells, Happy Birthday or Ode to Joy and it plays the tune first, then lights each key in turn for you to press. Or just press the keys, and slide a finger across them. |
+| [Which Instrument?](https://shanemc92.github.io/toddler-arcade/#which-instrument) | Listen to a short tune on a piano, drum, bell, trumpet, violin or guitar, then pick the instrument that played it. Five right answers earn a sticker. |
+| [Copy the Beat](https://shanemc92.github.io/toddler-arcade/#copy-the-beat) | A big drum plays a short pattern, then it is your turn to tap it back. The rhythms grow from two beats to five, and the game says the pattern again if you wait. Five patterns copied earn a sticker. |
 
 ### Action (6)
 
@@ -112,7 +119,7 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Space Blasters](https://shanemc92.github.io/toddler-arcade/#space-blasters) | A gentle take on the arcade classic. Slide a finger to move the rocket and hold to zap rows of pixel aliens as they march from side to side. They never drop anything and never come near the rocket, and each one pops into stars. Three waves earn a sticker. Arrow keys and space work too. |
 | [Shoo, Burglars!](https://shanemc92.github.io/toddler-arcade/#shoo-burglars) | A gentle lane-defence game, a bit more advanced and with no voiceover. Tap falling cookies to collect them, spend them on cookie jars, snowball cannons, marbles, jack-in-the-boxes and pepper pots, and keep the sneaky burglars out of the house across five levels, from the front garden to the living room. Toddler mode can't be lost; Grown-up mode has three hearts and unlocks levels as you win. Press 1 to 6 to pick a trap and P to pause. Has its own sound switch; that setting and the Grown-up levels unlocked are kept on the device. |
 
-### Science (5)
+### Science (7)
 
 | Game | What it is |
 |---|---|
@@ -121,14 +128,19 @@ Every game has its own link, such as `#find-the-letter`, so you can save one to 
 | [Balance Scale](https://shanemc92.github.io/toddler-arcade/#balance-scale) | A kitten, a pineapple or an elephant sits on one side of a scale. Tap numbered cubes onto the other side, counted aloud, until the beam is level, and it says how many cubes the thing weighs. Four things weighed earn a sticker. |
 | [Grow a Plant](https://shanemc92.github.io/toddler-arcade/#grow-a-plant) | Water the seed, give it sunshine, water, sunshine, and watch it sprout, grow leaves and bloom into a sunflower, tulip, daisy, rose or hibiscus. A wrong tap says what the plant needs. Three flowers earn a sticker. |
 | [Magnets](https://shanemc92.github.io/toddler-arcade/#magnets) | Drag a magnet over a table of things. Paper clips, keys and hammers stick, teddies and apples do not (and it says so). Carry the sticky things to the box. Five magnetic things found earn a sticker. |
+| [Weather Dress-up](https://shanemc92.github.io/toddler-arcade/#weather-dress-up) | It is sunny, rainy, snowy or windy, with the weather moving across the sky. What should the child wear or take: sunhat, sunglasses, umbrella, wellies, scarf, gloves, kite or jacket? The right pick goes on, and a wrong one is gently explained. Five rounds earn a sticker. |
+| [Where Do I Live?](https://shanemc92.github.io/toddler-arcade/#where-do-i-live) | "Where does the camel live?" Pick the farm, the sea, the jungle, the desert or the forest. Five animals homed earn a sticker. |
 
-### Build & code (3)
+### Build & code (6)
 
 | Game | What it is |
 |---|---|
 | [Block Stacker](https://shanemc92.github.io/toddler-arcade/#block-stacker) | Drag squares, rectangles, two kinds of triangle, circles and arches down from the shelf and stack them up to the star. Real physics: blocks slide, wobble and topple, and circles roll away. Tap a block to turn it, send in the wrecking ball to knock a tower down, or tidy up. Three towers earn a sticker. |
 | [Marble Run](https://shanemc92.github.io/toddler-arcade/#marble-run) | Tap or drag the ramps so they slope the right way, then press play and watch the marble roll down into the bucket. A miss just tries again. Three marbles in the bucket earn a sticker. |
 | [Bee Path](https://shanemc92.github.io/toddler-arcade/#bee-path) | A first taste of coding. Tap arrows to give the bee a list of steps (up to eight), press go and watch it follow them to the flower. A bump or a miss sends it home to try again, and after two tries dots show the way. Rocks appear in later rounds. Four flowers earn a sticker. |
+| [Domino Run](https://shanemc92.github.io/toddler-arcade/#domino-run) | Tap each dotted spot to stand a domino up (4, then 6, then 8), then push the first one and watch the whole line fall with a ding at the end. It uses the same physics as Block Stacker, so the dominoes really topple one into the next. If a gap stops the run, they are stood up again. Three runs earn a sticker. |
+| [Bridge Builder](https://shanemc92.github.io/toddler-arcade/#bridge-builder) | A car needs to cross the river. Drag planks (short and long) onto the dotted spots, press go and the car drives across. A plank that is too short or too long just goes back to the tray with a kind word. Bridges of one, two and three planks earn a sticker. |
+| [Train Tracks](https://shanemc92.github.io/toddler-arcade/#train-tracks) | Lay the missing straight and curved pieces on the dotted track, on a four-by-four grid, then press go and the little steam train chuffs home. Tracks of 3, 4 and 5 pieces earn a sticker. |
 
 ## Run it locally
 

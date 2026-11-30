@@ -425,6 +425,141 @@ html.calm .mm-in{transition-duration:.12s}
   .shoo-screen .bar .round{width:44px;height:44px;font-size:24px}
   .shoo-screen .stage{padding:2px 8px 8px}
 }
+/* ---------- twelve more games ---------- */
+.pt-b svg{width:30px;height:30px;display:block}
+.pt-b.on{transform:translateY(-5px);box-shadow:0 0 0 4px var(--sun),var(--lift)}
+/* train tracks */
+.tt{--cs:80px;--pz:70px;--go:70px;flex:1;min-height:0;width:100%;display:flex;flex-direction:row;gap:3vmin;align-items:center;justify-content:center}
+.tt.col{flex-direction:column}
+.tt-board{position:relative;flex:0 0 auto;border-radius:22px;overflow:hidden;box-shadow:var(--lift);background:#bfe3a8}
+.tt-c{position:absolute;background:#cdeab5}
+.tt-c.b{background:#bfe3a8}
+.tt-c.need,.tt-c.end{background:#ecdfc6}
+.tt-c .tt-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tt-home{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--cs)*.46);pointer-events:none;padding-top:calc(var(--cs)*.12)}
+.tt-engine{position:absolute;left:0;top:0;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.tt-engine svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .22s}
+.tt-side{display:flex;flex-direction:column;align-items:center;gap:calc(var(--pz)*.25);flex:0 0 auto}
+.tt.col .tt-side{flex-direction:row;max-width:100%}
+.tt-tray{display:flex;flex-wrap:wrap;gap:calc(var(--pz)*.14);justify-content:center;max-width:calc(var(--pz)*2.4)}
+.tt.col .tt-tray{max-width:calc(100vw - var(--go) - 40px)}
+.tt-piece{width:var(--pz);height:var(--pz);border:0;border-radius:16px;background:#ecdfc6;box-shadow:var(--lift);padding:5%;touch-action:none;position:relative;z-index:1;display:grid;place-items:center}
+.tt-piece svg{width:100%;height:100%;display:block}
+.tt-piece.lift{z-index:10;filter:drop-shadow(0 10px 10px rgba(59,53,80,.25))}
+.tt-piece.sel{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 0 10px var(--sun));transform:translateY(-8px)}
+.tt-piece.placed{visibility:hidden;pointer-events:none}
+.tt-go{width:var(--go);height:var(--go);border-radius:50%;border:0;background:var(--sage);color:#fff;box-shadow:0 6px 0 #6aa874,var(--lift);display:grid;place-items:center;padding:0;opacity:.45;transition:opacity .3s}
+.tt-go.on{opacity:1}
+html:not(.calm) .tt-go.on{animation:breathe 1.6s ease-in-out infinite}
+.tt-go svg{width:52%;height:52%}
+/* Play a Tune */
+.pn{flex:1;min-height:0;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:1.2vh}
+.pn-top{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;--b:clamp(48px,13vw,64px)}
+.pn-top .xy-song{width:var(--b);height:var(--b);font-size:calc(var(--b)*.5)}
+.pn-top .xy-song svg{width:55%;height:55%;display:block}
+.pn-prog{flex:0 0 auto;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:14px}
+.pn-prog i{width:12px;height:12px;border-radius:50%;background:var(--paper2);box-shadow:inset 0 0 0 2px var(--line);transition:background-color .25s}
+.pn-prog i.on{background:var(--sun);box-shadow:inset 0 0 0 2px #d9a52f}
+.pn-keys{flex:1;min-height:0;width:100%;max-height:540px;display:flex;gap:3px;padding:16px 10px 10px;border-radius:26px;background:#3b3550;box-shadow:var(--lift);touch-action:none}
+.pn-key{position:relative;flex:1;min-width:0;border:0;padding:0;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#fff 60%,#eee9f5);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08);overflow:hidden;touch-action:none;transition:transform .08s}
+.pn-key::before{content:"";position:absolute;inset:0;background:var(--bc);opacity:0}
+.pn-key::after{content:"";position:absolute;left:14%;right:14%;bottom:7%;height:20%;border-radius:12px;background:var(--bc);box-shadow:inset 0 -6px 0 rgba(0,0,0,.14),inset 0 5px 0 rgba(255,255,255,.28)}
+.pn-key.hit{transform:translateY(5px)}
+.pn-key.hit::before{animation:pnHit .45s ease-out}
+.pn-key.nexty{box-shadow:inset 0 0 0 6px var(--bc),inset 0 -10px 0 rgba(0,0,0,.08)}
+.pn-key.nexty::before{animation:pnPulse 1s ease-in-out infinite}
+@keyframes pnHit{0%{opacity:.85}100%{opacity:0}}
+@keyframes pnPulse{0%,100%{opacity:.1}50%{opacity:.6}}
+/* Which Instrument? */
+.ins-ear{width:min(30vh,44vw,200px);height:min(30vh,44vw,200px);border:0;border-radius:50%;background:var(--lilac2);box-shadow:inset 0 0 0 6px var(--lilac),var(--lift);display:grid;place-items:center;padding:0}
+.ins-ear svg{width:56%;height:56%;display:block}
+.ins-ear.on{animation:insPulse .6s ease-in-out infinite}
+@keyframes insPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+/* Copy the Beat */
+.bt{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:2vh}
+.bt-dots{position:relative;flex:0 0 auto;width:min(88%,620px);height:min(12vmin,70px)}
+.bt-dot{position:absolute;top:50%;width:min(10vmin,60px);height:min(10vmin,60px);margin:0;transform:translate(-50%,-50%);border-radius:50%;background:#fff;box-shadow:inset 0 0 0 4px var(--line);transition:background-color .15s,box-shadow .15s,transform .15s}
+.bt-dot.demo{background:var(--sun);box-shadow:inset 0 0 0 4px #d9a52f;transform:translate(-50%,-50%) scale(1.18)}
+.bt-dot.me{background:var(--sage);box-shadow:inset 0 0 0 4px #5d9b64}
+.bt-drum{flex:0 1 auto;border:0;background:none;padding:0;width:min(78vw,50vh,400px);aspect-ratio:200/170;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bt-drum svg{width:100%;height:100%;display:block;overflow:visible}
+.bt-drum.hit svg{animation:btHit .22s ease-out}
+@keyframes btHit{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+/* Car Wash */
+.cwash{background:linear-gradient(180deg,#d9eefb 0%,#eef6fb 60%,#c9d2dd 60.2%,#b7c0cc 100%)}
+.cw-tool{pointer-events:none}
+.cw-tool .emo{font-size:30px}
+/* Tidy Up */
+.td{flex:1;min-height:0;width:100%;max-width:1000px;display:flex;flex-direction:column;gap:1.5vh}
+.td-rug{flex:1;min-height:0;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:1.2vmin;padding:2vmin;border-radius:28px;background:repeating-linear-gradient(135deg,#fbe3d0 0 16px,#f9d7bd 16px 32px);box-shadow:inset 0 0 0 5px #f2b896,var(--lift);--it:clamp(54px,min(17vw,15vh),110px);overflow:hidden}
+.td-it{width:var(--it);height:var(--it);border:0;border-radius:20px;background:rgba(255,255,255,.72);display:grid;place-items:center;font-size:calc(var(--it)*.62);padding:0;touch-action:none;box-shadow:0 4px 0 rgba(59,53,80,.1);transition:box-shadow .15s}
+.td-it.lift{position:relative;z-index:5;box-shadow:0 12px 20px rgba(59,53,80,.22)}
+.td-it.sel{box-shadow:0 0 0 5px var(--sun),0 4px 0 rgba(59,53,80,.1)}
+.td-boxes{flex:0 0 auto;display:flex;gap:2.5vmin;justify-content:center;padding-top:1.6vh;--bx:clamp(84px,min(27vw,21vh),170px)}
+.td-box{position:relative;width:var(--bx);height:calc(var(--bx)*.78);border:0;border-radius:12px 12px 22px 22px;background:var(--bc);box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),var(--lift);padding:0;display:grid;place-items:end center;transition:transform .15s}
+.td-box::before{content:"";position:absolute;left:5%;right:5%;top:-9%;height:26%;border-radius:50%;background:var(--bc);filter:brightness(.8)}
+.td-in{position:absolute;left:8%;right:8%;top:-8%;height:20%;z-index:1;display:flex;gap:1px;justify-content:center;align-items:center;font-size:calc(var(--bx)*.19);pointer-events:none}
+.td-lab{width:56%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:calc(var(--bx)*.34);margin-bottom:9%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.td-box.hint{animation:hint 1.4s ease-in-out infinite}
+/* Face Maker */
+.fm{flex:1;min-height:0;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
+.fm-face{position:relative;flex:1;min-height:0;width:100%}
+.fm-face .fm-svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;overflow:visible}
+.fm-ctl{flex:0 0 auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:1.2vh;--ob:clamp(44px,min(13vw,10.5vh),80px)}
+.fm-tabs,.fm-opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:100%}
+.fm-tab{width:var(--ob);height:var(--ob);border:0;border-radius:50%;background:var(--card);box-shadow:var(--lift);display:grid;place-items:center;padding:0;font-size:calc(var(--ob)*.52)}
+.fm-tab.on{background:var(--sun2);box-shadow:0 0 0 4px var(--sun),var(--lift)}
+.fm-opt{width:var(--ob);height:var(--ob);border:0;border-radius:18px;background:var(--card);box-shadow:var(--lift);padding:calc(var(--ob)*.07);transition:transform .12s}
+.fm-opt:active{transform:translateY(3px) scale(.98)}
+.fm-opt.on{box-shadow:0 0 0 4px var(--sun),var(--lift)}
+.fm-opt .fm-svg{width:100%;height:100%;display:block;overflow:hidden}
+.fm-ctl .pt{padding-top:0}
+@media (orientation:landscape) and (min-width:560px){
+  .fm{flex-direction:row;align-items:stretch;gap:3vw}
+  .fm-face{flex:1 1 50%}
+  .fm-ctl{flex:1 1 50%;justify-content:center;width:auto;--ob:clamp(44px,min(6vw,13vh),80px)}
+}
+/* Weather Dress-up */
+.wx-spin{transform-box:fill-box;transform-origin:center;animation:wxSpin 16s linear infinite}
+@keyframes wxSpin{to{transform:rotate(360deg)}}
+.wx-rain{animation:wxFall .9s linear infinite}
+@keyframes wxFall{from{transform:translate(0,-10px)}to{transform:translate(-12px,190px)}}
+.wx-snow{animation:wxSnow 4.2s linear infinite}
+@keyframes wxSnow{from{transform:translate(0,-6px)}50%{transform:translate(9px,90px)}to{transform:translate(-4px,190px)}}
+.wx-wind{animation:wxWind 3.4s ease-in-out infinite}
+@keyframes wxWind{from{transform:translateX(-120px);opacity:0}25%{opacity:1}75%{opacity:1}to{transform:translateX(380px);opacity:0}}
+/* Where Do I Live? */
+.show-wd .wd-an{font-size:min(24vh,38vw)}
+.wd-h{display:grid;place-items:center;gap:calc(var(--cell)*.05)}
+.wd-h .emo{font-size:calc(var(--cell)*.44);line-height:1.2}
+.wd-h b{font-size:calc(var(--cell)*.14);font-weight:800;color:var(--ink);line-height:1}
+/* Count the Cakes */
+.cc{flex:1;min-height:0;width:100%;max-width:760px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.5vh}
+.cc-top{flex:0 0 auto;display:flex;align-items:center;gap:2vmin}
+.cc-who{font-size:min(15vh,26vw)}
+.cc-bubble{position:relative;background:#fff;border-radius:26px;padding:.5vh 3.2vmin;box-shadow:var(--lift);text-align:center;color:var(--ink)}
+.cc-bubble::before{content:"";position:absolute;left:-14px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:16px solid #fff;border-left:0}
+.cc-num{font-size:min(14vh,22vw);font-weight:900;line-height:1.05}
+.cc-word{font-size:min(3.6vh,6vw);font-weight:800;color:var(--soft);margin-top:-.4vh}
+.cc-mid{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;gap:1.5vh}
+.cc-plate{flex:0 0 auto;--ps:min(34vh,80vw,340px);width:var(--ps);height:var(--ps);box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:calc(var(--ps)*.01);padding:calc(var(--ps)*.09);border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0 62%,#f1e9dc 66% 100%);box-shadow:inset 0 0 0 5px #e7dcc8,var(--lift);--cw:calc(var(--ps)*.155*var(--k,1))}
+.cc-cake{width:var(--cw);height:var(--cw);border:0;background:none;padding:0;font-size:calc(var(--cw)*.8);display:grid;place-items:center;touch-action:manipulation;transition:transform .15s,width .2s,height .2s,font-size .2s}
+.cc-cake.cnt{transform:scale(1.28) translateY(-8%)}
+.cc-cake.hint{animation:hint 1.4s ease-in-out infinite}
+.cc-ctl{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:5vmin}
+.cc-add{position:relative;width:min(18vh,30vw,140px);height:min(18vh,30vw,140px);border:0;border-radius:50%;background:var(--sun2);box-shadow:inset 0 0 0 6px var(--sun),var(--lift);display:grid;place-items:center;padding:0;transition:transform .12s}
+.cc-add:active{transform:translateY(3px) scale(.97)}
+.cc-add .emo{font-size:min(10.5vh,17vw)}
+.cc-add i{position:absolute;right:2%;top:2%;width:34%;height:34%;border-radius:50%;background:var(--sage);color:#fff;font-style:normal;font-weight:900;font-size:min(7vh,11vw);line-height:1;display:grid;place-items:center;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.cc-add.hint{animation:hint 1.4s ease-in-out infinite}
+.cc-serve{width:min(14vh,24vw,100px);height:min(14vh,24vw,100px);border:0;border-radius:50%;background:var(--sage);box-shadow:0 6px 0 #6aa874,var(--lift);display:grid;place-items:center;padding:0;transition:transform .12s}
+.cc-serve:active{transform:translateY(4px)}
+.cc-serve svg{width:52%;height:52%}
+@media (orientation:landscape) and (min-width:560px){
+  .cc-mid{flex-direction:row;gap:5vmin}
+  .cc-ctl{display:contents}
+  .cc-add{order:1}.cc-plate{order:2;--ps:min(46vh,44vw,420px)}.cc-serve{order:3}
+}
 </style>
 </head>
 <body>
@@ -5852,6 +5987,1067 @@ game('action', 'Shoo, Burglars!', ICO.burglar, (el, app) => {
   // no voiceover on this one: just the title in the header, and the "say it again" button is hidden
   if (UI.cap) UI.cap.textContent = 'Shoo, Burglars!';
   const scr = el.closest('.screen'); if (scr) scr.classList.add('shoo-screen');
+});
+
+/* =====================================================================
+   More building: Domino Run, Bridge Builder and Train Tracks.
+   ===================================================================== */
+ICO.domino = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' },
+  s('rect', { x: 6, y: 74, width: 88, height: 7, rx: 3.5, fill: '#9ed08a' }),
+  [[14, 0, '#ef8b7f'], [36, 14, '#efbd45'], [60, 40, '#6ea7da']].map(([x, r, c]) => s('g', { transform: `rotate(${r} ${x + 18} 74)` },
+    s('rect', { x, y: 22, width: 18, height: 52, rx: 5, fill: c }), s('rect', { x: x + 2, y: 47, width: 14, height: 2.4, fill: '#fff', opacity: .8 }),
+    s('circle', { cx: x + 9, cy: 35, r: 3.2, fill: '#fff' }), s('circle', { cx: x + 9, cy: 61, r: 3.2, fill: '#fff' }))));
+ICO.bridge = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' },
+  s('rect', { x: 0, y: 64, width: 100, height: 30, rx: 6, fill: '#8fc8ef' }),
+  s('rect', { x: 0, y: 42, width: 28, height: 52, rx: 5, fill: '#b98a5a' }), s('rect', { x: 0, y: 42, width: 28, height: 9, rx: 4, fill: '#86c08f' }),
+  s('rect', { x: 72, y: 42, width: 28, height: 52, rx: 5, fill: '#b98a5a' }), s('rect', { x: 72, y: 42, width: 28, height: 9, rx: 4, fill: '#86c08f' }),
+  s('path', { d: 'M20 40 H80', stroke: '#d4a265', 'stroke-width': 9, 'stroke-linecap': 'round' }),
+  s('rect', { x: 36, y: 22, width: 30, height: 14, rx: 6, fill: '#e8594f' }), s('rect', { x: 44, y: 14, width: 16, height: 12, rx: 5, fill: '#e8594f' }),
+  s('circle', { cx: 44, cy: 38, r: 5.5, fill: '#4a4560' }), s('circle', { cx: 60, cy: 38, r: 5.5, fill: '#4a4560' }));
+/* a little steam engine, facing right; used on the tile and for the moving train */
+const trainSvg = () => s('svg', { viewBox: '0 0 100 64', 'aria-hidden': 'true', style: 'overflow:visible' },
+  s('rect', { x: 36, y: 20, width: 54, height: 26, rx: 9, fill: '#e8594f' }), s('rect', { x: 8, y: 10, width: 30, height: 36, rx: 6, fill: '#c9453c' }),
+  s('rect', { x: 14, y: 17, width: 17, height: 13, rx: 3, fill: '#d8eefb' }), s('rect', { x: 2, y: 6, width: 42, height: 8, rx: 4, fill: '#3b3550' }),
+  s('rect', { x: 68, y: 6, width: 12, height: 18, rx: 3, fill: '#3b3550' }), s('rect', { x: 64, y: 2, width: 20, height: 8, rx: 4, fill: '#3b3550' }),
+  s('path', { d: 'M90 36 L100 48 H88z', fill: '#efbd45' }), s('circle', { cx: 80, cy: 33, r: 4, fill: '#efbd45' }),
+  [22, 48, 74].map(x => s('g', null, s('circle', { cx: x, cy: 50, r: 10, fill: '#4a4560' }), s('circle', { cx: x, cy: 50, r: 4, fill: '#d9d4e6' }))));
+ICO.train = () => trainSvg();
+
+/* =====================================================================
+   Domino Run: stand a domino on every dotted spot, then push the first one.
+   ===================================================================== */
+game('build', 'Domino Run', ICO.domino, (el, ctx) => {
+  const DW = .26, DH = 1.15, GAP = .72, PLAN = [4, 6, 8], COLS = ['#ef8b7f', '#efbd45', '#86c08f', '#6ea7da', '#b49ddc', '#e88db4'];
+  const box = h('div', { class: 'play-box skyday' }), trail = makeTrail(PLAN.length);
+  const bPush = h('button', { class: 'pt-b', 'aria-label': 'Push the first domino', onclick: () => push() }, emo('👉'));
+  const bAgain = h('button', { class: 'pt-b', 'aria-label': 'Stand them all up again', onclick: () => { if (pushed) { Sound.tap(); reset(); } } }, icon('again'));
+  el.append(box, h('div', { class: 'pt' }, bPush, trail.el, bAgain));
+  const C = fillCanvas(ctx, box, () => {}), g = C.g, world = Phys.World({ gy: 22 });
+  const puffs = [], CLOUDS = [[.15, .2, .9], [.55, .3, 1.2], [.85, .16, .8]];
+  let t = 0, sc = 40, WW = 8, WH = 6, gy = 5.2, lw = 0, lh = 0, statics = [];
+  let round = 0, spots = [], bellX = 6, pushed = false, over = false, still = 0, rung = 0, lastI = -1, ready = false, hintT = 0, lastClack = -1;
+  function lay() {
+    const W = C.W, H = C.H; sc = clamp(Math.min(H / 4.4, W / 7.6), 10, 100); WW = W / sc; WH = H / sc; gy = WH - .8;
+    if (Math.abs(WW - lw) > .001 || Math.abs(WH - lh) > .001) {
+      for (const b of statics) world.remove(b);
+      const slab = (x, y, hw, hh) => world.add(Phys.makeBody({ x, y, dynamic: false, fric: .8, shapes: [{ poly: [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]] }] }));
+      statics = [slab(WW / 2, gy + 3, WW / 2 + 4, 3), slab(-1, WH / 2, 1, WH * 2), slab(WW + 1, WH / 2, 1, WH * 2)];
+      lw = WW; lh = WH;
+      if (spots.length) layout();
+    }
+  }
+  function layout() {
+    const n = spots.length, span = (n - 1) * GAP, left = (WW - span - 1.5) / 2 + .2;
+    spots.forEach((sp, i) => { sp.x = left + i * GAP; if (sp.b && !pushed) { sp.b.x = sp.x; sp.b.y = gy - DH / 2 - .005; sp.b.a = 0; } });
+    bellX = left + span + 1.2;
+  }
+  world.onImpact = v => { if (v > .6 && t - lastClack > .05) { lastClack = t; Sound.tone(900 + Math.random() * 500, .045, 'triangle', clamp(.03 + v * .01, .03, .1)); Sound.noise(.025, .06, 2200); } };
+  const poof = (x, y, n = 4) => { if (calmNow()) n = 2; for (let i = 0; i < n; i++) puffs.push({ x, y, vx: (Math.random() - .5) * 2.5, vy: -Math.random() * 2, life: .5 + Math.random() * .4 }); };
+  function put(i, quiet) {
+    const sp = spots[i]; if (sp.b) return;
+    sp.b = world.add(Phys.makeBody({ x: sp.x, y: gy - DH / 2 - .005, fric: .55, rest: 0, ld: .02, ad: .04, shapes: [{ poly: [[-DW / 2, -DH / 2], [DW / 2, -DH / 2], [DW / 2, DH / 2], [-DW / 2, DH / 2]] }], data: { dom: true, i } }));
+    if (!quiet) Sound.tone(480 + i * 45, .1, 'triangle', .09);
+  }
+  function take(i) { const sp = spots[i]; if (!sp.b) return; poof(sp.x, gy - DH / 2); world.remove(sp.b); sp.b = null; Sound.tap(); }
+  function check() {
+    const full = spots.length && spots.every(sp => sp.b);
+    if (full && !ready) { ready = true; Sound.chime(); UI.say('All standing! Now push the first one.'); } else if (!full) ready = false;
+    bPush.classList.toggle('on', !!full && !pushed);
+  }
+  function setup() {
+    for (const sp of spots) if (sp.b) world.remove(sp.b);
+    const n = Math.min(PLAN[round], Math.floor((WW - 2.9) / GAP) + 1);
+    spots = Array.from({ length: n }, () => ({ x: 0, b: null }));
+    pushed = false; over = false; rung = 0; still = 0; ready = false; hintT = 0; layout(); check();
+    UI.prompt('Stand the dominoes up', 'Let’s knock down some dominoes! Tap each dotted spot to stand a domino up. Then push the first one.');
+  }
+  function reset() {
+    for (const sp of spots) if (sp.b) { world.remove(sp.b); sp.b = null; }
+    pushed = false; over = false; rung = 0; still = 0; spots.forEach((sp, i) => put(i, true)); ready = true; bPush.classList.add('on');
+  }
+  function push() {
+    if (pushed || over) return;
+    const gaps = spots.filter(sp => !sp.b).length;
+    if (gaps) { Sound.soft(); hintT = t + 2.6; UI.say(gaps === 1 ? 'One more domino to stand up.' : 'Stand a domino on every dotted spot first.'); return; }
+    pushed = true; still = 0; bPush.classList.remove('on'); Sound.tone(260, .25, 'sine', .1, { slide: 140 });
+    const b = spots[0].b; b.vx = 1.7; b.w = 1.5;
+    UI.say('Here they go!');
+  }
+  const toWorld = e => { const [x, y] = localXY(C.cv, e); return [x / sc, y / sc]; };
+  const spotAt = (x, y) => { if (y < gy - 2.8) return -1; let best = -1, bd = GAP * .55; spots.forEach((sp, i) => { const d = Math.abs(sp.x - x); if (d < bd) { bd = d; best = i; } }); return best; };
+  onDrag(ctx, C.cv, {
+    down: e => { if (pushed || over) return; const [x, y] = toWorld(e), i = spotAt(x, y); if (i < 0) return; lastI = i; if (spots[i].b) take(i); else put(i); check(); },
+    move: e => { if (pushed || over) return; const [x, y] = toWorld(e), i = spotAt(x, y); if (i >= 0 && i !== lastI) { lastI = i; if (!spots[i].b) { put(i); check(); } } },
+    up: () => { lastI = -1; }
+  });
+  function win() {
+    over = true; Sound.chime(); cheer(box, true);
+    const full = trail.add(); UI.say(praise() + ' They all fell down!');
+    ctx.timeout(() => {
+      if (full) finale(ctx, { again: () => { trail.reset(); round = 0; setup(); }, text: 'Hooray! You knocked down all the dominoes. Tap again to play more.' });
+      else { round++; setup(); }
+    }, 1700);
+  }
+  function stall() {
+    over = true; Sound.soft(); UI.say('Oh, they stopped. Let’s stand them up again.');
+    ctx.timeout(() => { if (spots.length) reset(); }, 1300);
+  }
+  const dom = (b, i) => {
+    g.save(); g.translate(b.x * sc, b.y * sc); g.rotate(b.a);
+    const w = DW * sc, hh = DH * sc, col = COLS[i % COLS.length];
+    const gr = g.createLinearGradient(-w / 2, 0, w / 2, 0); gr.addColorStop(0, shade(col, .25)); gr.addColorStop(1, col);
+    g.fillStyle = gr; rrect(g, -w / 2, -hh / 2, w, hh, w * .3); g.fill(); g.lineWidth = Math.max(1.5, sc * .035); g.strokeStyle = shade(col, -.28); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.fillRect(-w * .38, -w * .06, w * .76, w * .12);
+    const pr = w * .17; g.beginPath(); g.arc(0, -hh * .26, pr, 0, TAU); g.fill();
+    const k = i % 3 + 1; for (let j = 0; j < k; j++) { g.beginPath(); g.arc(0, hh * (.26 + (j - (k - 1) / 2) * .15), pr, 0, TAU); g.fill(); }
+    g.restore();
+  };
+  ctx.loop(dt => {
+    const s = Math.min(dt, 50) / 1000; t += s; lay(); const W = C.W, H = C.H;
+    world.update(s, 3);
+    if (pushed && !over && spots.length) {
+      const last = spots[spots.length - 1].b;
+      if (!rung && last && Math.abs(last.a) > .5) { rung = t; [1319, 1568, 1976].forEach((f, k) => Sound.tone(f, .9, 'sine', .08, { delay: k * .1 })); }
+      if (rung) { if (t - rung > 1.2 && world.settled(.2)) win(); }
+      else { still = world.settled(.12) ? still + s : 0; if (still > 1.4) stall(); }
+    }
+    for (const p of puffs) { p.x += p.vx * s; p.y += p.vy * s; p.vy += 2 * s; p.life -= s; }
+    while (puffs.length && puffs[0].life <= 0) puffs.shift();
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#cfe9fb'); bg.addColorStop(1, '#f6f0e4'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.8)';
+    for (const [cx, cy, z] of CLOUDS) { const x = ((cx * W + t * 5 * z) % (W + 200)) - 100, y = cy * H; for (const [dx, dy, r] of [[0, 0, 26], [28, 6, 20], [-28, 8, 18], [8, -12, 20]]) { g.beginPath(); g.arc(x + dx * z, y + dy * z, r * z, 0, TAU); g.fill(); } }
+    g.fillStyle = '#9ed08a'; g.fillRect(0, gy * sc, W, H - gy * sc); g.fillStyle = '#7fbb6e'; g.fillRect(0, gy * sc, W, 5); g.fillStyle = '#b08a5b'; g.fillRect(0, (gy + .45) * sc, W, H);
+    /* the dotted spots */
+    spots.forEach((sp, i) => {
+      if (sp.b) return;
+      const pulse = hintT > t ? .5 + .5 * Math.sin(t * 9) : 0;
+      g.fillStyle = `rgba(255,236,150,${.25 + pulse * .45})`; rrect(g, (sp.x - DW * .85) * sc, (gy - DH) * sc, DW * 1.7 * sc, DH * sc, 6); g.fill();
+      g.strokeStyle = 'rgba(120,100,150,.55)'; g.lineWidth = 2.4; g.setLineDash([6, 6]); g.stroke(); g.setLineDash([]);
+    });
+    /* the bell the last domino rings */
+    {
+      const bx = bellX * sc, post = (gy - 1.9) * sc, sw = rung ? Math.sin((t - rung) * 16) * Math.exp(-(t - rung) * 1.8) * .5 : 0;
+      g.strokeStyle = '#8a6f4d'; g.lineWidth = Math.max(4, sc * .1); g.lineCap = 'round'; g.beginPath(); g.moveTo(bx, gy * sc); g.lineTo(bx, post); g.lineTo(bx - sc * .45, post); g.stroke();
+      g.save(); g.translate(bx - sc * .45, post); g.rotate(sw); g.font = `${sc * .8}px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'top'; g.fillText('🔔', 0, 0); g.restore();
+    }
+    for (const b of world.bodies) if (b.data.dom) dom(b, b.data.i);
+    if (ready && !pushed && !over && spots.length && !calmNow()) { g.font = `${sc * .8}px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('👉', (spots[0].x - .85 + Math.sin(t * 5) * .08) * sc, (gy - DH * .5) * sc); }
+    for (const p of puffs) { g.fillStyle = `rgba(255,255,255,${Math.max(0, p.life * 1.4)})`; g.beginPath(); g.arc(p.x * sc, p.y * sc, sc * .12 * (.5 + p.life), 0, TAU); g.fill(); }
+  });
+  setup();
+});
+
+/* =====================================================================
+   Bridge Builder: put each plank on its dotted spot, then drive across.
+   ===================================================================== */
+game('build', 'Bridge Builder', ICO.bridge, (el, ctx) => {
+  const THICK = .24, OV = .3, PIER = .8, LEVELS = [[2.0], [1.0, 1.8], [1.1, 1.8, 1.1]], CARS = ['#e8594f', '#4f8fd6', '#f3c13a', '#8bc34a', '#b49ddc'];
+  const box = h('div', { class: 'play-box skyday' }), trail = makeTrail(LEVELS.length);
+  const bGo = h('button', { class: 'pt-b', 'aria-label': 'Drive the car', onclick: () => go() }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', style: 'width:28px;height:28px' }, s('path', { d: 'M7 4 L20 12 L7 20Z', fill: '#43a047', stroke: '#43a047', 'stroke-width': 2, 'stroke-linejoin': 'round' })));
+  el.append(box, h('div', { class: 'pt' }, bGo, trail.el));
+  const C = fillCanvas(ctx, box, () => {}), g = C.g, world = Phys.World({ gy: 22 });
+  const held = new Map(), puffs = [], CLOUDS = [[.2, .22, .9], [.62, .3, 1.1], [.9, .14, .8]];
+  let t = 0, sc = 40, WW = 8, WH = 7, floorY = 6.2, ct = 4, lw = 0, lh = 0, statics = [], round = 0, slots = [], planks = [], piers = [], xL = 2, xR = 6, car = null, col = CARS[0], driving = false, over = false, stuck = 0, wheel = 0, allSet = false, nudge = 0;
+  const plankBody = (cx, len) => { const L = len / 2; return Phys.makeBody({ x: cx, y: ct + THICK / 2, dynamic: false, fric: .8, shapes: [{ poly: [[-L, -THICK / 2], [L, -THICK / 2], [L, THICK / 2], [-L, THICK / 2]] }] }); };
+  function lay() {
+    const W = C.W, H = C.H; sc = clamp(Math.min(H / 6.8, W / 8), 10, 80); WW = W / sc; WH = H / sc; floorY = WH - .7; ct = floorY - 2;
+    if (Math.abs(WW - lw) > .001 || Math.abs(WH - lh) > .001) { lw = WW; lh = WH; build(); }
+  }
+  /* the cliffs, the piers and every plank already in place; the planks waiting in the tray are only drawn */
+  function build() {
+    for (const b of statics) world.remove(b); statics = [];
+    for (const p of planks) if (p.body) { world.remove(p.body); p.body = null; }
+    const lens = LEVELS[round], total = lens.reduce((a, b) => a + b, 0) + (lens.length - 1) * PIER;
+    xL = (WW - total) / 2; xR = xL + total; slots = []; piers = [];
+    let x = xL; lens.forEach((len, i) => { slots.push({ x0: x, x1: x + len, cx: x + len / 2, len, plank: null, i }); x += len; if (i < lens.length - 1) { piers.push(x + PIER / 2); x += PIER; } });
+    const slab = (x0, x1, y0, y1) => world.add(Phys.makeBody({ x: (x0 + x1) / 2, y: (y0 + y1) / 2, dynamic: false, fric: .8, shapes: [{ poly: [[-(x1 - x0) / 2, -(y1 - y0) / 2], [(x1 - x0) / 2, -(y1 - y0) / 2], [(x1 - x0) / 2, (y1 - y0) / 2], [-(x1 - x0) / 2, (y1 - y0) / 2]] }] }));
+    statics.push(slab(-2, xL - OV, ct, floorY + 3), slab(xL - OV, xL, ct + THICK, floorY + 3), slab(xR, xR + OV, ct + THICK, floorY + 3), slab(xR + OV, WW + 2, ct, floorY + 3), slab(-2, WW + 2, floorY, floorY + 3));
+    for (const px of piers) statics.push(slab(px - PIER / 2, px + PIER / 2, ct + THICK, floorY + 3));
+    /* tray spots along the top */
+    const tl = planks.map(p => p.len), tot = tl.reduce((a, b) => a + b, 0) + (tl.length - 1) * .5; let tx = (WW - tot) / 2;
+    planks.forEach(p => { p.tx = tx + p.len / 2; p.ty = .85; tx += p.len + .5; if (p.state === 'tray') { p.x = p.tx; p.y = p.ty; } if (p.slot) { p.x = p.slot.cx; p.y = ct + THICK / 2; p.body = world.add(plankBody(p.slot.cx, p.len)); } });
+    if (car) world.remove(car); car = null; parkCar();
+  }
+  function parkCar() {
+    if (car) world.remove(car);
+    car = world.add(Phys.makeBody({ x: .9, y: ct - .42, fric: .6, rest: 0, ld: .02, ad: .4, shapes: [{ circle: [0, 0, .4] }], data: { car: true } })); driving = false; stuck = 0;
+  }
+  function setup() {
+    for (const p of planks) if (p.body) world.remove(p.body);
+    const lens = LEVELS[round]; col = CARS[round % CARS.length];
+    planks = shuffle(lens.map(l => ({ len: l + 2 * OV, state: 'tray', x: 0, y: 0, tx: 0, ty: 0, slot: null, body: null })));
+    held.clear(); over = false; allSet = false; lw = 0;   // lay() will rebuild
+    lay();
+    bGo.classList.remove('on');
+    UI.prompt('Build the bridge', 'Let’s build a bridge! Drag each plank onto its dotted spot, then press go and the car will drive across.');
+  }
+  world.onImpact = () => {};
+  const toWorld = e => { const [x, y] = localXY(C.cv, e); return [x / sc, y / sc]; };
+  const hit = (p, x, y) => Math.abs(x - p.x) < p.len / 2 + .25 && Math.abs(y - p.y) < .6;
+  onDrag(ctx, C.cv, {
+    down: e => {
+      if (driving || over) return;
+      const [x, y] = toWorld(e); let p = null;
+      for (let i = planks.length - 1; i >= 0; i--) if (planks[i].state !== 'held' && hit(planks[i], x, y)) { p = planks[i]; break; }
+      if (!p) return;
+      if (p.slot) { p.slot.plank = null; p.slot = null; if (p.body) { world.remove(p.body); p.body = null; } allSet = false; bGo.classList.remove('on'); }
+      p.state = 'held'; held.set(e.pointerId, { p, ox: p.x - x, oy: p.y - y, tx: p.x, ty: p.y }); Sound.tap();
+      UI.say(p.len > 2 ? 'A long plank.' : 'A short plank.');
+    },
+    move: e => { const hd = held.get(e.pointerId); if (!hd) return; const [x, y] = toWorld(e); hd.tx = x + hd.ox; hd.ty = y + hd.oy; },
+    up: e => {
+      const hd = held.get(e.pointerId); if (!hd) return; held.delete(e.pointerId);
+      const p = hd.p; p.x = hd.tx; p.y = hd.ty;
+      let best = null, bd = 1.8;
+      for (const sl of slots) { if (sl.plank) continue; const d = Math.hypot(p.x - sl.cx, p.y - (ct - .1)); if (d < bd) { bd = d; best = sl; } }
+      if (!best) { p.state = 'tray'; if (p.y > ct - 1 && p.x > xL && p.x < xR) { splash(p.x, ct + .5); Sound.soft(); UI.say('Splash! Put it on a dotted spot.'); } return; }
+      const need = best.len + 2 * OV;
+      if (p.len < need - .4) { p.state = 'tray'; wobbleP = t; Sound.soft(); UI.say('That plank is too short. Can you find a longer one?'); return; }
+      if (p.len > need + .4) { p.state = 'tray'; wobbleP = t; Sound.soft(); UI.say('That plank is too long. Can you find a shorter one?'); return; }
+      p.state = 'placed'; p.slot = best; best.plank = p; p.x = best.cx; p.y = ct + THICK / 2; p.body = world.add(plankBody(best.cx, p.len));
+      Sound.tone(300, .1, 'triangle', .12); Sound.noise(.05, .08, 700); cheer(box, true);
+      allSet = slots.every(sl => sl.plank);
+      if (allSet) { bGo.classList.add('on'); Sound.chime(); UI.say('The bridge is ready! Press go.'); }
+    }
+  });
+  let wobbleP = -9;
+  const splash = (x, y) => { Sound.noise(.3, .08, 1200); if (calmNow()) return; for (let i = 0; i < 7; i++) puffs.push({ x, y, vx: (Math.random() - .5) * 3, vy: -1.5 - Math.random() * 2.5, life: .6 + Math.random() * .4, blue: true }); };
+  function go() {
+    if (driving || over) return;
+    if (!car || car.x > xL + .5) parkCar();
+    driving = true; stuck = 0; Sound.tone(160, .5, 'sawtooth', .05, { slide: 60 }); UI.say('Beep beep! Off we go!');
+  }
+  function crossed() {
+    over = true; driving = false; Sound.chime(); cheer(box, true);
+    const full = trail.add(); UI.say(praise() + ' The car crossed the bridge!');
+    ctx.timeout(() => {
+      if (full) finale(ctx, { again: () => { trail.reset(); round = 0; setup(); }, text: 'Hooray! The car crossed every bridge. Tap again to build more.' });
+      else { round++; setup(); }
+    }, 1700);
+  }
+  function fell() {
+    splash(car.x, ct + .8); world.remove(car); car = null; driving = false; Sound.soft();
+    UI.say(allSet ? 'Splash! Try again.' : 'Splash! There is a gap. Put a plank on every dotted spot.');
+    ctx.timeout(() => { if (!over) parkCar(); }, 900);
+  }
+  const wood = (x, y, L, lift) => {
+    const T = THICK * sc, l = L * sc;
+    g.save(); g.translate(x * sc, y * sc);
+    if (lift) { g.fillStyle = 'rgba(40,30,70,.16)'; rrect(g, -l / 2 + 5, -T / 2 + 9, l, T, T * .35); g.fill(); }
+    const gr = g.createLinearGradient(0, -T / 2, 0, T / 2); gr.addColorStop(0, '#e2b77d'); gr.addColorStop(1, '#bf9158'); g.fillStyle = gr; rrect(g, -l / 2, -T / 2, l, T, T * .35); g.fill();
+    g.strokeStyle = '#8f6a3c'; g.lineWidth = Math.max(2, sc * .04); g.stroke();
+    g.strokeStyle = 'rgba(120,80,40,.4)'; g.lineWidth = 1.4; g.beginPath(); for (let k = -.32; k <= .33; k += .21) { g.moveTo(l * k - l * .05, -T * .1); g.lineTo(l * k + l * .07, -T * .1); } g.stroke();
+    g.restore();
+  };
+  const drawCar = () => {
+    if (!car) return;
+    g.save(); g.translate(car.x * sc, (car.y + .1) * sc); const u = sc;
+    g.fillStyle = col; rrect(g, -.5 * u, -.32 * u, 1 * u, .38 * u, .12 * u); g.fill(); rrect(g, -.28 * u, -.62 * u, .62 * u, .4 * u, .14 * u); g.fill();
+    g.fillStyle = '#d8eefb'; rrect(g, -.2 * u, -.55 * u, .22 * u, .26 * u, .05 * u); g.fill(); rrect(g, .06 * u, -.55 * u, .22 * u, .26 * u, .05 * u); g.fill();
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(.45 * u, -.2 * u, .05 * u, 0, TAU); g.fill();
+    for (const wx of [-.28, .28]) { g.save(); g.translate(wx * u, .05 * u); g.rotate(wheel); g.fillStyle = '#4a4560'; g.beginPath(); g.arc(0, 0, .17 * u, 0, TAU); g.fill(); g.fillStyle = '#d9d4e6'; g.fillRect(-.02 * u, -.12 * u, .04 * u, .24 * u); g.restore(); }
+    g.restore();
+  };
+  ctx.loop(dt => {
+    const s = Math.min(dt, 50) / 1000; t += s; lay(); const W = C.W, H = C.H;
+    for (const hd of held.values()) { const k = Math.min(1, s * 22); hd.p.x += (hd.tx - hd.p.x) * k; hd.p.y += (hd.ty - hd.p.y) * k; }
+    for (const p of planks) if (p.state === 'tray') { const k = Math.min(1, s * 12); p.x += (p.tx - p.x) * k; p.y += (p.ty - p.y) * k; }
+    if (car && driving) {
+      car.vx += (2.7 - car.vx) * Math.min(1, s * 3);
+      stuck = Math.abs(car.vx) < .5 && Math.abs(car.vy) < .3 ? stuck + s : 0; if (stuck > 1.4) { car.vy = -5; stuck = 0; }
+      wheel += car.vx * s * 2.4;
+    }
+    world.update(s, 3);
+    if (car && !over) {
+      if (car.y > ct + 1 && car.x > xL - .5 && car.x < xR + .5) fell();
+      else if (driving && car.x > xR + 1.1) crossed();
+      else if (car.x > WW + 1 || car.y > WH + 2) { world.remove(car); car = null; if (!over) parkCar(); }
+    }
+    for (const p of puffs) { p.x += p.vx * s; p.y += p.vy * s; p.vy += 6 * s; p.life -= s; }
+    while (puffs.length && puffs[0].life <= 0) puffs.shift();
+    /* sky, clouds */
+    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#cfe9fb'); bg.addColorStop(1, '#f6f0e4'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.8)';
+    for (const [cx, cy, z] of CLOUDS) { const x = ((cx * W + t * 5 * z) % (W + 200)) - 100, y = cy * H; for (const [dx, dy, r] of [[0, 0, 26], [28, 6, 20], [-28, 8, 18], [8, -12, 20]]) { g.beginPath(); g.arc(x + dx * z, y + dy * z, r * z, 0, TAU); g.fill(); } }
+    /* the river bed and water behind the car */
+    g.fillStyle = '#e8d3a8'; g.fillRect(0, floorY * sc, W, H - floorY * sc);
+    g.fillStyle = '#8f6a45'; g.fillRect(0, (floorY + .4) * sc, W, H);
+    /* cliffs and piers */
+    const cliff = (x0, x1, top) => { g.fillStyle = '#b98a5a'; g.fillRect(x0 * sc, top * sc, (x1 - x0) * sc, (floorY + .5 - top) * sc); g.fillStyle = '#a07445'; for (let k = 0; k < 6; k++) g.fillRect((x0 + (x1 - x0) * ((k * .37 + .1) % 1)) * sc, (ct + .6 + (k % 3) * .55) * sc, sc * .5, sc * .14); g.fillStyle = '#86c08f'; g.fillRect(x0 * sc, top * sc, (x1 - x0) * sc, sc * .2); g.fillStyle = '#6fae79'; g.fillRect(x0 * sc, (top + .17) * sc, (x1 - x0) * sc, sc * .05); };
+    cliff(-.2, xL - OV, ct); cliff(xL - OV, xL, ct + THICK); cliff(xR, xR + OV, ct + THICK); cliff(xR + OV, WW + .2, ct);
+    for (const px of piers) { g.fillStyle = '#a3a9bd'; g.fillRect((px - PIER / 2) * sc, (ct + THICK) * sc, PIER * sc, (floorY - ct - THICK + .4) * sc); g.fillStyle = '#8c93aa'; for (let k = 0; k < 4; k++) g.fillRect((px - PIER / 2) * sc, (ct + .6 + k * .5) * sc, PIER * sc, 3); g.fillStyle = '#b9bfd1'; g.fillRect((px - PIER / 2) * sc, (ct + THICK) * sc, PIER * sc, sc * .14); }
+    /* the dotted spots */
+    for (const sl of slots) {
+      if (sl.plank) continue;
+      const pulse = .5 + .5 * Math.sin(t * 4), L = (sl.len + 2 * OV) * sc;
+      g.save(); g.translate(sl.cx * sc, (ct + THICK / 2) * sc); g.strokeStyle = `rgba(255,255,255,${.7 + pulse * .3})`; g.fillStyle = `rgba(255,236,150,${.2 + pulse * .25})`; g.lineWidth = 3; g.setLineDash([8, 7]);
+      rrect(g, -L / 2, -THICK * sc * .75, L, THICK * sc * 1.5, 6); g.fill(); g.stroke(); g.setLineDash([]); g.restore();
+    }
+    /* water in the gap */
+    g.fillStyle = 'rgba(96,170,230,.82)'; g.beginPath(); g.moveTo(xL * sc, (ct + .75) * sc);
+    for (let x = xL * sc; x <= xR * sc + 4; x += 6) g.lineTo(x, (ct + .75) * sc + Math.sin(x * .05 + t * 2.4) * 3.5);
+    g.lineTo(xR * sc, floorY * sc); g.lineTo(xL * sc, floorY * sc); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.35)'; for (let k = 0; k < 5; k++) { const x = xL * sc + ((k * 83 + t * 14) % Math.max(60, (xR - xL) * sc)); g.fillRect(x, (ct + 1.15 + (k % 2) * .5) * sc, 22, 3); }
+    /* planks in place, the car, planks in the tray, the one in the hand */
+    for (const p of planks) if (p.state === 'placed') wood(p.x, p.y, p.len, false);
+    drawCar();
+    if (planks.some(p => p.state !== 'placed')) { g.fillStyle = 'rgba(255,255,255,.62)'; rrect(g, 6, 6, W - 12, 1.7 * sc - 8, 16); g.fill(); }
+    for (const p of planks) if (p.state === 'tray') { const w = Math.sin((t - wobbleP) * 30) * Math.max(0, 1 - (t - wobbleP) * 2.2) * .12; wood(p.x + w, p.y, p.len, false); }
+    for (const hd of held.values()) wood(hd.p.x, hd.p.y, hd.p.len, true);
+    for (const p of puffs) { g.fillStyle = p.blue ? `rgba(160,210,250,${Math.max(0, p.life * 1.4)})` : `rgba(255,255,255,${Math.max(0, p.life * 1.4)})`; g.beginPath(); g.arc(p.x * sc, p.y * sc, sc * .1 * (.5 + p.life), 0, TAU); g.fill(); }
+  });
+  setup();
+});
+
+/* =====================================================================
+   Train Tracks: lay the straight and curved pieces on the dotted track, then send the train.
+   ===================================================================== */
+const TT_DIRS = [[1, 0, 'R'], [-1, 0, 'L'], [0, 1, 'B'], [0, -1, 'T']], TT_OPP = { R: 'L', L: 'R', T: 'B', B: 'T' };
+const TT_EDGE = { L: [0, .5], R: [1, .5], T: [.5, 0], B: [.5, 1] };
+/* a piece of track pointing between two sides of its square ('LR', 'BT' straight; 'BL', 'LT', 'RT', 'BR' curved) */
+function ttPiece(conn, ghost) {
+  const key = [...conn].sort().join(''), curve = !(key === 'LR' || key === 'BT'), rot = { LR: 0, BT: 1, BL: 0, LT: 1, RT: 2, BR: 3 }[key];
+  const svg = s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true', class: 'tt-svg' }), grp = s('g', { transform: `rotate(${rot * 90} 50 50)` });
+  const SL = ghost ? 'rgba(255,255,255,.55)' : '#c49a64', RL = ghost ? 'rgba(255,255,255,.85)' : '#9aa0b4';
+  if (!curve) {
+    [12, 37, 62, 87].forEach(x => grp.append(s('rect', { x: x - 5, y: 20, width: 10, height: 60, rx: 2, fill: SL })));
+    [36, 64].forEach(y => grp.append(s('path', { d: `M0 ${y}H100`, stroke: RL, 'stroke-width': 7, fill: 'none' })));
+  } else {
+    [-76, -54, -33, -12].forEach(a => { const r = a * Math.PI / 180, x0 = 22 * Math.cos(r), y0 = 100 + 22 * Math.sin(r), x1 = 78 * Math.cos(r), y1 = 100 + 78 * Math.sin(r); grp.append(s('path', { d: `M${x0} ${y0}L${x1} ${y1}`, stroke: SL, 'stroke-width': 10, 'stroke-linecap': 'butt', fill: 'none' })); });
+    [36, 64].forEach(r => grp.append(s('path', { d: `M0 ${100 - r}A${r} ${r} 0 0 1 ${r} 100`, stroke: RL, 'stroke-width': 7, fill: 'none' })));
+  }
+  svg.append(grp); return svg;
+}
+game('build', 'Train Tracks', ICO.train, (el, ctx) => {
+  const N = 4, PIECES = [3, 4, 5], GOAL = PIECES.length;
+  const board = h('div', { class: 'tt-board' }), tray = h('div', { class: 'tt-tray' });
+  const bGo = h('button', { class: 'tt-go', 'aria-label': 'Send the train', onclick: () => run() }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M7 4 L20 12 L7 20Z', fill: 'currentColor', stroke: 'currentColor', 'stroke-width': 2, 'stroke-linejoin': 'round' })));
+  const trail = makeTrail(GOAL), wrap = h('div', { class: 'tt' }, board, h('div', { class: 'tt-side' }, tray, bGo));
+  el.append(wrap, h('div', { class: 'pt' }, trail.el));
+  let cs = 80, round = 0, path = [], dirs = [], conns = [], cells = [], left = 0, sel = null, busy = false, engine = null, ready = false, hintBy = 0;
+  function fit() {
+    const W = el.clientWidth, H = el.clientHeight - 56; if (W < 50 || H < 50) return;
+    const wide = W > H * 1.15; wrap.classList.toggle('col', !wide);
+    const bs = wide ? Math.min(H, W * .58) : Math.min(W, H * .6);
+    cs = Math.floor(bs / N); board.style.width = board.style.height = cs * N + 'px'; wrap.style.setProperty('--cs', cs + 'px');
+    wrap.style.setProperty('--pz', clamp(Math.floor(cs * .92), 52, 104) + 'px'); wrap.style.setProperty('--go', clamp(Math.floor(cs * .9), 56, 96) + 'px');
+    cells.forEach(c => { c.style.left = c.dataset.x * cs + 'px'; c.style.top = c.dataset.y * cs + 'px'; c.style.width = c.style.height = cs + 'px'; });
+    if (engine && !busy) putEngine(0);
+  }
+  const ro = new ResizeObserver(fit); ro.observe(el); ctx.onDestroy(() => ro.disconnect());
+  function makePath(n) {
+    for (let tries = 0; tries < 500; tries++) {
+      let x = rnd(N), y = rnd(N); const p = [[x, y]], d = [], seen = new Set([x + ',' + y]);
+      for (let k = 0; k < n + 1; k++) {
+        const opts = shuffle(TT_DIRS.slice()).map(q => [x + q[0], y + q[1], q[2]]).filter(([a, b]) => a >= 0 && b >= 0 && a < N && b < N && !seen.has(a + ',' + b));
+        if (!opts.length) break; [x, y] = opts[0]; d.push(opts[0][2]); p.push([x, y]); seen.add(x + ',' + y);
+      }
+      if (p.length !== n + 2) continue;
+      if (!d.some((q, i) => i && q !== d[i - 1])) continue;   // at least one bend
+      return { p, d };
+    }
+    return null;
+  }
+  function newRound() {
+    const g0 = makePath(PIECES[Math.min(round, GOAL - 1)]); path = g0.p; dirs = g0.d;
+    conns = path.map((_, i) => i === 0 ? dirs[0] + TT_OPP[dirs[0]] : i === path.length - 1 ? TT_OPP[dirs[i - 1]] + dirs[i - 1] : TT_OPP[dirs[i - 1]] + dirs[i]);
+    board.replaceChildren(); cells = []; sel = null; busy = false; ready = false; hintBy = 0; bGo.classList.remove('on');
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const c = h('div', { class: 'tt-c' + ((x + y) % 2 ? ' b' : '') }); c.dataset.x = x; c.dataset.y = y; cells.push(c); board.append(c);
+      c.addEventListener('click', () => cellTap(c));
+    }
+    const at = (x, y) => cells[y * N + x];
+    path.forEach(([x, y], i) => {
+      const c = at(x, y), k = conns[i];
+      if (i === 0 || i === path.length - 1) { c.classList.add('end'); c.append(ttPiece(k, false)); }
+      else { c.classList.add('need'); c.dataset.i = i; c.dataset.kind = [...k].sort().join('') === 'BT' || [...k].sort().join('') === 'LR' ? 's' : 'c'; c.append(ttPiece(k, true)); }
+    });
+    const home = h('div', { class: 'tt-home emo', text: '🏡', 'aria-hidden': 'true' }); at(...path[path.length - 1]).append(home);
+    engine = h('div', { class: 'tt-engine' }, trainSvg()); board.append(engine);
+    const need = path.slice(1, -1).map((_, i) => { const k = conns[i + 1], key = [...k].sort().join(''); return { kind: key === 'LR' || key === 'BT' ? 's' : 'c', i: i + 1 }; });
+    left = need.length;
+    tray.replaceChildren(...shuffle(need.slice()).map(nd => {
+      const p = h('button', { class: 'tt-piece', 'aria-label': nd.kind === 's' ? 'Straight track' : 'Curved track' }, ttPiece(nd.kind === 's' ? 'LR' : 'BL', false)); p.dataset.kind = nd.kind;
+      dragPiece(p, { canStart: () => !busy && !p.dataset.done, onLift: () => { unselect(); Sound.tap(); UI.say(nd.kind === 's' ? 'A straight piece.' : 'A curved piece.'); }, onTap: select, onDrop: (pc, cancel) => { const cl = !cancel && nearest(pc.getBoundingClientRect(), cells.filter(c => c.classList.contains('need') && !c.dataset.done)); if (cl) place(pc, cl); else snapBack(pc); } });
+      return p;
+    }));
+    fit(); putEngine(0);
+    UI.prompt('Lay the track', 'Let’s lay the track! Put each piece on the dotted track. Then send the train.');
+  }
+  /* the train waits on the first square */
+  function putEngine(k) {
+    const [x, y] = path[0], sz = cs * .86; engine.style.width = sz + 'px'; engine.style.height = sz * .64 + 'px';
+    engine.style.transform = `translate(${(x + .5) * cs - sz / 2}px,${(y + .5) * cs - sz * .32}px) rotate(${{ R: 0, B: 90, L: 180, T: 270 }[dirs[0]] + k}deg)`;
+    engine.firstChild.style.transform = dirs[0] === 'L' ? 'scaleY(-1)' : '';   // never upside down when heading left
+  }
+  function select(p) { if (busy || p.dataset.done) return; if (sel === p) { unselect(); return; } unselect(); sel = p; p.classList.add('sel'); Sound.tap(); UI.say(p.dataset.kind === 's' ? 'A straight piece. Where does it go?' : 'A curved piece. Where does it go?'); }
+  function unselect() { if (sel) sel.classList.remove('sel'); sel = null; }
+  function cellTap(c) { if (sel && c.classList.contains('need') && !c.dataset.done && !busy) place(sel, c); }
+  function place(p, c) {
+    const kind = p.dataset.kind;
+    if (c.dataset.kind !== kind) { snapBack(p); wobble(c); Sound.soft(); UI.say(c.dataset.kind === 's' ? `That spot is straight. Where does the ${kind === 's' ? 'straight' : 'curved'} piece go?` : `That spot is a curve. Where does the ${kind === 's' ? 'straight' : 'curved'} piece go?`); return; }
+    p.dataset.done = '1'; c.dataset.done = '1'; p.classList.remove('sel'); p.classList.add('placed'); p.style.transform = ''; sel = null;
+    c.replaceChildren(ttPiece(conns[c.dataset.i], false)); c.classList.add('laid'); Sound.tone(300, .1, 'triangle', .12); Sound.noise(.05, .06, 800); cheer(c, true);
+    if (--left > 0) { UI.say(kind === 's' ? 'Straight!' : 'A curve!'); return; }
+    ready = true; bGo.classList.add('on'); Sound.chime(); UI.say('All the track is down! Press go.');
+  }
+  /* the route: along each square from the middle of one edge to the middle of the next, round the corners in an arc */
+  function route() {
+    const pts = [], P = (cx, cy, fx, fy) => [(cx + fx) * cs, (cy + fy) * cs];
+    path.forEach(([x, y], i) => {
+      if (i === 0) { pts.push(P(x, y, .5, .5), P(x, y, ...TT_EDGE[dirs[0]])); return; }
+      const inn = TT_OPP[dirs[i - 1]], out = i === path.length - 1 ? null : dirs[i];
+      pts.push(P(x, y, ...TT_EDGE[inn]));
+      if (!out) { pts.push(P(x, y, .5, .5)); return; }
+      if (out !== TT_OPP[inn]) {
+        const ix = 'L' === inn || 'L' === out ? 0 : 1, iy = 'T' === inn || 'T' === out ? 0 : 1, a = TT_EDGE[inn], b = TT_EDGE[out];
+        const a0 = Math.atan2(a[1] - iy, a[0] - ix); let d = Math.atan2(b[1] - iy, b[0] - ix) - a0; while (d > Math.PI) d -= TAU; while (d < -Math.PI) d += TAU;
+        for (let k = 1; k < 8; k++) pts.push(P(x, y, ix + .5 * Math.cos(a0 + d * k / 8), iy + .5 * Math.sin(a0 + d * k / 8)));
+      }
+      pts.push(P(x, y, ...TT_EDGE[out]));
+    });
+    return pts;
+  }
+  async function run() {
+    if (busy) return; if (!ready) { Sound.soft(); UI.say('Put all the track down first.'); return; }
+    busy = true; bGo.classList.remove('on'); Sound.tone(520, .5, 'sawtooth', .04, { slide: 40 }); UI.say('Choo choo!');
+    const pts = route(), segs = []; let tot = 0;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(l); tot += l; }
+    const sz = cs * .86; let ang = { R: 0, B: 90, L: 180, T: 270 }[dirs[0]], dist = 0, chug = 0;
+    await new Promise(res => {
+      ctx.loop(dt => {
+        dist += dt / 1000 * cs * (calmNow() ? 2.4 : 2); chug += dt;
+        if (chug > 260) { chug = 0; Sound.noise(.05, .04, 500); Sound.tone(110, .06, 'sine', .05); }
+        let d = Math.min(dist, tot), i = 0; while (i < segs.length - 1 && d > segs[i]) { d -= segs[i]; i++; }
+        const k = segs[i] ? d / segs[i] : 1, a = pts[i], b = pts[i + 1], x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
+        const want = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI; let df = want - ang; while (df > 180) df -= 360; while (df < -180) df += 360; ang += df * Math.min(1, dt / 90);
+        engine.style.transform = `translate(${x - sz / 2}px,${y - sz * .32}px) rotate(${ang}deg)`;
+        engine.firstChild.style.transform = Math.cos(ang * Math.PI / 180) < -.2 ? 'scaleY(-1)' : '';
+        if (dist >= tot) { res(); return false; }
+      });
+    });
+    if (!ctx.alive) return;
+    [784, 988, 1175].forEach((f, k) => Sound.tone(f, .5, 'triangle', .09, { delay: k * .12 })); cheer(board, true);
+    const full = trail.add(); await UI.say(praise() + ' The train made it home!'); await ctx.wait(700); if (!ctx.alive) return;
+    if (full) finale(ctx, { again: () => { trail.reset(); round = 0; newRound(); }, text: 'Hooray! The train got home every time. Tap again to play more.' }); else { round++; newRound(); }
+  }
+  fit(); newRound();
+});
+
+/* =====================================================================
+   More music: Play a Tune, Which Instrument? and Copy the Beat.
+   ===================================================================== */
+/* a few more voices for the synth: a piano, a bell, a horn or violin that holds a note, and a plucked guitar string */
+Sound.piano = function (f, v = .2, delay = 0) {
+  this.tone(f, 1.5, 'triangle', v, { attack: .005, delay }); this.tone(f * 2, .7, 'sine', v * .3, { attack: .004, delay }); this.tone(f * 3, .35, 'sine', v * .1, { attack: .003, delay });
+};
+Sound.bell = function (f, v = .2, delay = 0) {
+  [[1, 1], [2.76, .45], [5.4, .2], [8.93, .08]].forEach(([m, k], i) => this.tone(f * m, 2.4 / (1 + i * .7), 'sine', v * k, { attack: .003, delay }));
+};
+Sound.horn = function (f, d, { type = 'sawtooth', v = .08, delay = 0, attack = .04, vib = 0, cut = [800, 2600] } = {}) {
+  if (!this.live) return;
+  const a = this.ac, t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain(), lp = a.createBiquadFilter();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  lp.type = 'lowpass'; lp.Q.value = 2; lp.frequency.setValueAtTime(cut[0], t); lp.frequency.linearRampToValueAtTime(cut[1], t + Math.min(d, attack * 3));
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + attack); g.gain.setValueAtTime(v, t + Math.max(attack, d - .1)); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  if (vib) { const l = a.createOscillator(), lg = a.createGain(); l.frequency.value = 5.6; lg.gain.value = vib; l.connect(lg).connect(o.frequency); l.start(t); l.stop(t + d + .05); }
+  o.connect(lp).connect(g).connect(this.out); o.start(t); o.stop(t + d + .05);
+};
+Sound.pluck = function (f, v = .3, delay = 0) {   // a string, by the Karplus-Strong trick
+  if (!this.live) return;
+  const a = this.ac, sr = a.sampleRate, len = Math.floor(sr * 1.4), buf = a.createBuffer(1, len, sr), ch = buf.getChannelData(0), n = Math.max(2, Math.round(sr / f));
+  for (let i = 0; i < n; i++) ch[i] = Math.random() * 2 - 1;
+  for (let i = n; i < len; i++) ch[i] = (ch[i - n] + ch[i - n + 1]) * .497;
+  const src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = v; src.connect(g).connect(this.out); src.start(a.currentTime + delay);
+};
+
+/* a drum seen from the front, with two sticks; the tile, and the big drum in Copy the Beat */
+const bigDrum = () => s('svg', { viewBox: '0 0 200 170', 'aria-hidden': 'true', style: 'overflow:visible' },
+  s('path', { d: 'M28 66V130A72 25 0 0 0 172 130V66Z', fill: '#e0524a' }),
+  s('path', { d: 'M30 84L52 128L74 92L96 136L118 92L140 136L162 98L170 118', fill: 'none', stroke: '#fff', 'stroke-width': 6, 'stroke-linejoin': 'round', opacity: .85 }),
+  s('path', { d: 'M30 130A70 24 0 0 0 170 130', fill: 'none', stroke: '#d9dee8', 'stroke-width': 7 }),
+  s('ellipse', { cx: 100, cy: 66, rx: 70, ry: 24, fill: '#fbf3e0', stroke: '#d9dee8', 'stroke-width': 7 }),
+  s('ellipse', { cx: 100, cy: 66, rx: 52, ry: 16, fill: 'none', stroke: 'rgba(120,100,70,.16)', 'stroke-width': 2 }),
+  s('path', { d: 'M52 12L92 54M148 12L108 54', stroke: '#c99a5f', 'stroke-width': 8, 'stroke-linecap': 'round' }),
+  s('circle', { cx: 52, cy: 12, r: 8, fill: '#efbd45' }), s('circle', { cx: 148, cy: 12, r: 8, fill: '#efbd45' }));
+ICO.beat = () => { const e = bigDrum(); e.setAttribute('viewBox', '8 -9 184 184'); return e; };   // squarer, so the tile's label has room
+ICO.piano = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' },
+  s('rect', { x: 6, y: 20, width: 88, height: 64, rx: 10, fill: '#3b3550' }),
+  s('rect', { x: 10, y: 28, width: 80, height: 52, rx: 6, fill: '#fff' }),
+  ['#e8594f', '#f3c13a', '#8bc34a', '#4f8fd6', '#8e6bc9'].map((c, i) => s('g', null,
+    i ? s('line', { x1: 10 + i * 16, y1: 28, x2: 10 + i * 16, y2: 80, stroke: '#c9c2d8', 'stroke-width': 2 }) : null,
+    s('rect', { x: 12.5 + i * 16, y: 58, width: 11, height: 16, rx: 4, fill: c }))));
+
+/* =====================================================================
+   Play a Tune: pick a song, then press each key as it glows.
+   ===================================================================== */
+game('music', 'Play a Tune', ICO.piano, (el, ctx) => {
+  const NOTES = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5];
+  const COLS = ['#e8594f', '#f39233', '#f3c13a', '#8bc34a', '#3fb3a7', '#4f8fd6', '#8e6bc9', '#e86fa8'];
+  const TUNES = [
+    { e: '🍞', name: 'Hot Cross Buns', n: [2, 1, 0, 2, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 1, 0] },
+    { e: '🐮', name: 'Old MacDonald', n: [0, 0, 0, 4, 5, 5, 4, 2, 2, 1, 1, 0] },
+    { e: '🔔', name: 'Jingle Bells', n: [2, 2, 2, 2, 2, 2, 2, 4, 0, 1, 2] },
+    { e: '🎂', name: 'Happy Birthday', n: [0, 0, 1, 0, 3, 2, 0, 0, 1, 0, 4, 3] },
+    { e: '🌞', name: 'Ode to Joy', n: [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1] }
+  ];
+  const keys = NOTES.map((f, i) => h('button', { class: 'pn-key', style: `--bc:${COLS[i]}`, 'aria-label': 'Piano key ' + (i + 1) }));
+  const board = h('div', { class: 'pn-keys' }, keys), prog = h('div', { class: 'pn-prog', 'aria-hidden': 'true' });
+  const tBtns = TUNES.map(tn => h('button', { class: 'xy-song', 'aria-label': tn.name, onclick: () => start(tn) }, emo(tn.e)));
+  const bListen = h('button', { class: 'xy-song', 'aria-label': 'Hear the tune', hidden: true, onclick: () => listen() }, icon('speaker'));
+  el.append(h('div', { class: 'pn' }, h('div', { class: 'pn-top' }, tBtns, bListen), prog, board));
+  let tune = null, at = 0, demoing = false, gen = 0, misses = 0;
+  function light(i) { const b = keys[i]; b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); }
+  function hint() { keys.forEach(b => b.classList.remove('nexty')); if (tune && !demoing && at < tune.n.length) keys[tune.n[at]].classList.add('nexty'); dots(); }
+  function dots() { [...prog.children].forEach((d, i) => d.classList.toggle('on', i < at)); }
+  function start(tn) {
+    Sound.tap(); gen++; demoing = false; tune = tn; at = 0; misses = 0;
+    tBtns.forEach((b, k) => b.classList.toggle('on', TUNES[k] === tn));
+    prog.replaceChildren(...tn.n.map(() => h('i'))); bListen.hidden = false; hint();
+    UI.prompt(tn.name, `Let’s play ${tn.name}! Press the glowing key.`);
+  }
+  async function finish() {
+    const done = tune; tune = null; tBtns.forEach(b => b.classList.remove('on')); bListen.hidden = true; hint();
+    await ctx.wait(500); if (!ctx.alive) return;
+    Sound.yay(); cheer(board, true);
+    UI.prompt('Play a tune!', `${praise()} You played ${done.name}!`);
+  }
+  function press(i) {
+    Sound.init(); Sound.piano(NOTES[i]); light(i);
+    if (!tune || demoing) return;
+    if (i === tune.n[at]) { misses = 0; at++; if (at >= tune.n.length) { dots(); finish(); } else hint(); }
+    else if (++misses === 3) { misses = 0; UI.say('Press the glowing key.'); }
+  }
+  /* the piano plays the tune by itself, key by key */
+  function listen() {
+    if (!tune || demoing) return;
+    Sound.tap(); const g = ++gen, tn = tune; demoing = true; at = 0; hint(); UI.say(`Listen to ${tn.name}.`);
+    tn.n.forEach((k, j) => ctx.timeout(() => { if (g !== gen) return; Sound.init(); Sound.piano(NOTES[k]); light(k); }, 900 + j * 430));
+    ctx.timeout(() => { if (g !== gen) return; demoing = false; hint(); UI.say('Now you play! Press the glowing key.'); }, 900 + tn.n.length * 430 + 300);
+  }
+  /* sliding a finger along the keys plays each one it crosses */
+  const last = new Map();
+  ctx.on(board, 'pointerdown', e => {
+    const b = e.target.closest('.pn-key'); if (!b) return;
+    try { e.target.releasePointerCapture?.(e.pointerId); } catch { /* fine */ }
+    last.set(e.pointerId, b); press(keys.indexOf(b));
+  });
+  ctx.on(board, 'pointermove', e => {
+    if (!last.has(e.pointerId)) return;
+    const b = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.pn-key');
+    if (b && b !== last.get(e.pointerId)) { last.set(e.pointerId, b); press(keys.indexOf(b)); }
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => ctx.on(board, ev, e => last.delete(e.pointerId)));
+  ctx.on(window, 'keydown', e => { const i = '12345678'.indexOf(e.key); if (i >= 0 && !e.repeat) press(i); });
+  UI.prompt('Play a tune!', 'Play a tune! Pick a song, or just press the keys.');
+});
+
+/* =====================================================================
+   Which Instrument?: hear it, then pick the one that is playing.
+   ===================================================================== */
+game('music', 'Which Instrument?', '🎺', (el, ctx) => {
+  const INST = [
+    { id: 'piano', e: '🎹', n: 'piano', len: 1900, ev: [[0, 523.25], [380, 659.25], [760, 783.99], [1140, 659.25], [1520, 1046.5]].map(([ms, f]) => [ms, () => Sound.piano(f)]) },
+    { id: 'drum', e: '🥁', n: 'drum', len: 1900, ev: [[0, () => Sound.kick()], [320, () => Sound.snare()], [640, () => Sound.kick()], [960, () => Sound.snare()], [1250, () => Sound.tom(230)], [1450, () => Sound.tom(170)], [1650, () => Sound.tom(120)]] },
+    { id: 'bell', e: '🔔', n: 'bell', len: 2400, ev: [[0, 1319], [700, 1047], [1400, 1319]].map(([ms, f]) => [ms, () => Sound.bell(f)]) },
+    { id: 'trumpet', e: '🎺', n: 'trumpet', len: 1900, ev: [[0, () => Sound.horn(392, .3, { cut: [700, 2800], v: .09 })], [420, () => Sound.horn(392, .3, { cut: [700, 2800], v: .09 })], [840, () => Sound.horn(523.25, .9, { cut: [700, 3000], v: .1, attack: .03 })]] },
+    { id: 'violin', e: '🎻', n: 'violin', len: 2300, ev: [[0, () => Sound.horn(440, 1.05, { vib: 6, attack: .2, cut: [1400, 2400], v: .07 })], [1150, () => Sound.horn(523.25, 1.05, { vib: 6, attack: .2, cut: [1400, 2400], v: .07 })]] },
+    { id: 'guitar', e: '🎸', n: 'guitar', len: 2000, ev: [[0, 164.81], [260, 196], [520, 246.94], [780, 329.63], [1040, 246.94], [1300, 196]].map(([ms, f]) => [ms, () => Sound.pluck(f, .32)]) }
+  ];
+  const deck = makeDeck(INST); let ear = null, cur = null, gen = 0;
+  function hear(t) {
+    if (!ctx.alive || !t) return;
+    Sound.init(); const g = ++gen; t.ev.forEach(([ms, fn]) => ctx.timeout(() => { if (g === gen) fn(); }, ms));
+    if (ear) { ear.classList.add('on'); ctx.timeout(() => { if (g === gen && ear) ear.classList.remove('on'); }, t.len); }
+  }
+  quiz(el, ctx, {
+    showClass: 'show-ins',
+    round(show) {
+      const t = deck(), others = sample(INST.filter(x => x !== t), S.choices - 1); cur = t;
+      ear = h('button', { class: 'ins-ear', 'aria-label': 'Hear the sound again', onclick: () => hear(t) }, icon('speaker'));
+      show.append(ear);
+      return {
+        prompt: ['Which instrument?', 'Listen! Which instrument is playing?'],
+        options: shuffle([t, ...others]).map(x => ({ value: x.id, node: emo(x.e), label: x.n, x })),
+        answer: t.id,
+        right: () => `${praise()} That is the ${t.n}!`,
+        wrong: o => { ctx.timeout(() => hear(t), 1700); return `That is the ${o.x.n}. Listen again!`; }
+      };
+    },
+    onRound: () => { const t = cur; ctx.timeout(() => { if (cur === t) hear(t); }, S.voice ? 2500 : 500); }
+  });
+});
+
+/* =====================================================================
+   Copy the Beat: listen to the drum, then tap the same number of beats.
+   ===================================================================== */
+game('music', 'Copy the Beat', ICO.beat, (el, ctx) => {
+  const PATS = [[0, 1], [0, 1, 2], [0, 1, 3], [0, 1, 2, 3], [0, 1, 1.5, 3, 4]], BEAT = 520, GOAL = PATS.length;
+  const dotsEl = h('div', { class: 'bt-dots', 'aria-hidden': 'true' });
+  const drum = h('button', { class: 'bt-drum', 'aria-label': 'Drum', onpointerdown: e => { e.preventDefault(); beat(); }, onclick: e => { if (e.detail === 0) beat(); } }, bigDrum());
+  const bEar = h('button', { class: 'pt-b', 'aria-label': 'Hear the beat again', onclick: () => { if (phase !== 'done') { Sound.tap(); demo(); } } }, icon('speaker'));
+  const trail = makeTrail(GOAL);
+  el.append(h('div', { class: 'bt' }, dotsEl, drum), h('div', { class: 'pt' }, bEar, trail.el));
+  let round = 0, phase = 'demo', taps = 0, gen = 0, idle = 0, dots = [];
+  const lit = (i, cls) => { const d = dots[i]; if (d) d.classList.add(cls); };
+  function bounce() { drum.classList.remove('hit'); void drum.offsetWidth; drum.classList.add('hit'); }
+  function hitSound() { Sound.init(); Sound.tom(175); bounce(); }
+  function newRound() {
+    const pat = PATS[round], max = pat[pat.length - 1] || 1;
+    dots = pat.map(o => h('i', { class: 'bt-dot', style: `left:${(6 + o / max * 88).toFixed(1)}%` }));
+    dotsEl.replaceChildren(...dots); demo(true);
+  }
+  /* the drum plays the pattern with the dots lighting in time; then it is the child's turn */
+  function demo(first) {
+    const g = ++gen, pat = PATS[round]; phase = 'demo'; taps = 0; ctx.clear(idle);
+    dots.forEach(d => d.classList.remove('demo', 'me'));
+    UI.prompt('Listen', first ? 'Listen to the drum!' : 'Listen again!');
+    const t0 = S.voice ? 1500 : 500;
+    pat.forEach((o, i) => ctx.timeout(() => { if (g !== gen) return; hitSound(); lit(i, 'demo'); }, t0 + o * BEAT));
+    ctx.timeout(() => {
+      if (g !== gen) return; phase = 'play'; dots.forEach(d => d.classList.remove('demo'));
+      UI.prompt('Your turn', `Your turn! Tap the drum ${NUMW[pat.length] || pat.length} times.`); wake();
+    }, t0 + pat[pat.length - 1] * BEAT + 700);
+  }
+  /* if nothing happens for a while, play it again */
+  function wake() { ctx.clear(idle); const g = gen; idle = ctx.timeout(() => { if (g === gen && phase === 'play') demo(); }, 9000); }
+  async function beat() {
+    hitSound();
+    if (phase !== 'play') return;
+    lit(taps, 'me'); taps++; wake();
+    if (taps < PATS[round].length) return;
+    phase = 'done'; ctx.clear(idle); const g = gen;
+    await ctx.wait(350); if (!ctx.alive || g !== gen) return;
+    cheer(drum); const full = trail.add(); await UI.say(`${praise()} You copied the beat!`); await ctx.wait(500); if (!ctx.alive) return;
+    if (full) finale(ctx, { again: () => { trail.reset(); round = 0; newRound(); } }); else { round++; newRound(); }
+  }
+  newRound();
+});
+
+/* =====================================================================
+   More play: Car Wash, Tidy Up and Face Maker.
+   ===================================================================== */
+ICO.carwash = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' },
+  s('rect', { x: 8, y: 46, width: 84, height: 30, rx: 11, fill: '#4f8fd6' }),
+  s('path', { d: 'M24 48L33 26H66L78 48Z', fill: '#4f8fd6' }),
+  s('path', { d: 'M31 46L37 30H48V46ZM52 46V30H64L72 46Z', fill: '#d8eefb' }),
+  [28, 72].map(x => s('g', null, s('circle', { cx: x, cy: 77, r: 10, fill: '#4a4560' }), s('circle', { cx: x, cy: 77, r: 4, fill: '#d9d4e6' }))),
+  [[18, 28, 7], [32, 12, 5], [82, 22, 8], [70, 10, 5], [91, 42, 4]].map(([x, y, r]) => s('circle', { cx: x, cy: y, r, fill: '#fff', stroke: '#8fc8ef', 'stroke-width': 2.4 })));
+ICO.face = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' },
+  s('circle', { cx: 50, cy: 60, r: 34, fill: '#ffd9b5', stroke: '#e9b98f', 'stroke-width': 3 }),
+  s('path', { d: 'M50 8L30 36Q50 43 70 36Z', fill: '#e86fa8' }), s('circle', { cx: 50, cy: 8, r: 5, fill: '#f3c13a' }),
+  s('circle', { cx: 38, cy: 58, r: 5, fill: '#3b3550' }), s('circle', { cx: 62, cy: 58, r: 5, fill: '#3b3550' }),
+  s('circle', { cx: 28, cy: 70, r: 6, fill: 'rgba(240,120,140,.4)' }), s('circle', { cx: 72, cy: 70, r: 6, fill: 'rgba(240,120,140,.4)' }),
+  s('path', { d: 'M36 74Q50 88 64 74', fill: 'none', stroke: '#3b3550', 'stroke-width': 4.5, 'stroke-linecap': 'round' }));
+
+/* =====================================================================
+   Car Wash: rub the muddy vehicle with the soapy sponge, then rinse the soap away.
+   ===================================================================== */
+game('play', 'Car Wash', ICO.carwash, (el, ctx) => {
+  const VEH = [['🚗', 'car'], ['🚌', 'bus'], ['🚚', 'lorry'], ['🚜', 'tractor'], ['🚒', 'fire engine'], ['🚓', 'police car'], ['🚑', 'ambulance'], ['🚕', 'taxi'], ['🚐', 'van']];
+  const deck = makeDeck(VEH), trail = makeTrail(4);
+  const box = h('div', { class: 'play-box cwash' }), tool = h('div', { class: 'pt-b cw-tool', 'aria-hidden': 'true' }, emo('🧽'));
+  el.append(box, h('div', { class: 'pt' }, tool, trail.el));
+  let rp = 0; const repaint = () => { cancelAnimationFrame(rp); rp = requestAnimationFrame(() => { if (ctx.alive) paintAll(); }); };
+  const A = fillCanvas(ctx, box, repaint, 'cw-a'), M = fillCanvas(ctx, box, repaint, 'cw-m', { willReadFrequently: true }), F = fillCanvas(ctx, box, () => {}, 'cw-f'), P = fillCanvas(ctx, box, () => {}, 'cw-p');
+  ctx.onDestroy(() => cancelAnimationFrame(rp));
+  let veh = null, stage = 1, lay = null, inside = [], soap = [], rinse = [], nIn = 0, nSoap = 0, nRinse = 0, parts = [], lastTouch = 0, lastSnd = 0, lastP = new Map(), busy = false, nSparkle = 0, armed = true;
+  const layout = () => { const W = A.W, H = A.H, sz = Math.min(W * .7, H * .8); return { W, H, sz, cx: W / 2, cy: H * .5, r: sz * .085, cell: sz * .07 }; };
+  const glyph = (g, L) => { g.font = `${L.sz}px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(veh[0], L.cx, L.cy); };
+  function paintAll() {
+    if (!veh || !A.W) return;
+    if (stage === 2) { stage = 1; tool.firstChild.textContent = '🧽'; }   // a resize wipes the soap, so start washing again
+    const L = lay = layout(), g = A.g;
+    g.clearRect(0, 0, L.W, L.H);
+    g.fillStyle = 'rgba(60,70,90,.14)'; g.beginPath(); g.ellipse(L.cx, L.cy + L.sz * .36, L.sz * .52, L.sz * .06, 0, 0, TAU); g.fill();
+    g.globalCompositeOperation = 'source-over'; glyph(g, L);
+    const m = M.g; m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, L.W, L.H);
+    glyph(m, L); m.globalCompositeOperation = 'source-atop';
+    m.fillStyle = 'rgba(122,88,58,.55)'; m.fillRect(0, 0, L.W, L.H);
+    m.fillStyle = 'rgba(95,66,42,.9)';
+    for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, d = Math.random() * L.sz * .42; m.beginPath(); m.arc(L.cx + Math.cos(a) * d * 1.15, L.cy + Math.sin(a) * d * .8, L.sz * (.03 + Math.random() * .06), 0, TAU); m.fill(); }
+    m.globalCompositeOperation = 'source-over';
+    F.g.clearRect(0, 0, L.W, L.H); P.g.clearRect(0, 0, L.W, L.H);
+    /* which little squares of the vehicle are there to wash: where the mud has landed */
+    const k = M.cv.width / Math.max(1, M.W), cols = Math.ceil(L.W / L.cell), rows = Math.ceil(L.H / L.cell);
+    inside = new Uint8Array(cols * rows); soap = new Uint8Array(cols * rows); rinse = new Uint8Array(cols * rows); nIn = nSoap = nRinse = 0;
+    L.cols = cols; L.rows = rows;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const x = (i + .5) * L.cell, y = (j + .5) * L.cell; if (Math.abs(x - L.cx) > L.sz * .75 || Math.abs(y - L.cy) > L.sz * .62) continue;
+      if (m.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data[3] > 60) { inside[j * cols + i] = 1; nIn++; }
+    }
+  }
+  /* each cell the brush passes over: 1 = soap on it, 2 = rinsed */
+  function touch(x, y, rad, arr, from) {
+    const L = lay; let n = 0;
+    for (let j = Math.max(0, Math.floor((y - rad) / L.cell)); j <= Math.min(L.rows - 1, Math.floor((y + rad) / L.cell)); j++)
+      for (let i = Math.max(0, Math.floor((x - rad) / L.cell)); i <= Math.min(L.cols - 1, Math.floor((x + rad) / L.cell)); i++) {
+        const q = j * L.cols + i; if (!inside[q] || arr[q] || (from && !from[q])) continue;
+        if (Math.hypot((i + .5) * L.cell - x, (j + .5) * L.cell - y) <= rad + L.cell * .4) { arr[q] = 1; n++; }
+      }
+    return n;
+  }
+  function foamBlob(x, y, r) {
+    const f = F.g; f.fillStyle = 'rgba(255,255,255,.96)'; f.strokeStyle = 'rgba(150,196,232,.95)'; f.lineWidth = 2;
+    f.beginPath(); f.arc(x, y, r, 0, TAU); f.fill(); f.stroke();
+    for (let i = 0; i < 3; i++) { const a = Math.random() * TAU, d = r * (.7 + Math.random() * .5), rr = r * (.25 + Math.random() * .25); f.beginPath(); f.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, rr, 0, TAU); f.fill(); f.stroke(); }
+  }
+  function clipFoam() { const f = F.g; f.globalCompositeOperation = 'destination-in'; glyph(f, lay); f.globalCompositeOperation = 'source-over'; }
+  function brush(x, y, lx, ly) {
+    const L = lay, now = performance.now();
+    lastTouch = now;
+    if (stage === 1) {
+      const n = Math.max(1, Math.round(Math.hypot(x - lx, y - ly) / (L.r * .6)));
+      for (let i = 1; i <= n; i++) { const px = lx + (x - lx) * i / n, py = ly + (y - ly) * i / n; foamBlob(px + (Math.random() - .5) * L.r * .5, py + (Math.random() - .5) * L.r * .5, L.r * (.5 + Math.random() * .45)); nSoap += touch(px, py, L.r * 1.05, soap); }
+      clipFoam();
+      if (parts.length < 40 && !calmNow()) parts.push({ x: x + (Math.random() - .5) * L.r, y, vx: (Math.random() - .5) * .02, vy: -.03 - Math.random() * .05, r: L.r * (.15 + Math.random() * .25), life: 1, k: 0 });
+      if (now - lastSnd > 150) { lastSnd = now; Sound.squeak(); Sound.noise(.05, .025, 3600); }
+      if (nSoap / Math.max(1, nIn) >= .82) soapy();
+    } else if (stage === 2) {
+      for (const c of [F.g, M.g]) { c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round'; c.lineWidth = L.r * 2.8; c.beginPath(); c.moveTo(lx, ly); c.lineTo(x + .01, y); c.stroke(); c.globalCompositeOperation = 'source-over'; }
+      const n = Math.max(1, Math.round(Math.hypot(x - lx, y - ly) / (L.r * .8)));
+      for (let i = 1; i <= n; i++) nRinse += touch(lx + (x - lx) * i / n, ly + (y - ly) * i / n, L.r * 1.5, rinse, soap);
+      if (!calmNow()) for (let i = 0; i < 2 && parts.length < 60; i++) parts.push({ x: x + (Math.random() - .5) * L.r * 2, y: y - L.r, vx: (Math.random() - .5) * .05, vy: .04 + Math.random() * .08, r: L.r * (.08 + Math.random() * .1), life: 1, k: 1 });
+      if (now - lastSnd > 100) { lastSnd = now; Sound.noise(.09, .05, 1500); Sound.blub(); }
+      if (nRinse / Math.max(1, nSoap) >= .9) finish();
+    }
+  }
+  /* the vehicle is wearing soap all over: time to rinse */
+  function soapy() {
+    stage = 2; armed = false; tool.firstChild.textContent = '💦'; fx(tool, POP, 400); Sound.chime();   // the finger has to lift and press again before the water starts
+    const L = lay, f = F.g;
+    for (let j = 0; j < L.rows; j++) for (let i = 0; i < L.cols; i++) { const q = j * L.cols + i; if (inside[q] && !soap[q]) { soap[q] = 1; nSoap++; foamBlob((i + .5) * L.cell, (j + .5) * L.cell, L.cell * .8); } }
+    clipFoam();
+    UI.prompt('Rinse it off', 'Lots of soap! Now rinse it off with the water.');
+  }
+  async function finish() {
+    if (stage === 3) return; stage = 3; busy = true;
+    for (const c of [F.cv, M.cv]) { fx(c, [{ opacity: 1 }, { opacity: 0 }], 500, { fill: 'forwards' }); }
+    parts.length = 0; for (let i = 0; i < 16; i++) parts.push({ x: lay.cx + (Math.random() - .5) * lay.sz * 1.1, y: lay.cy + (Math.random() - .5) * lay.sz * .7, vx: 0, vy: -.01, r: lay.sz * (.05 + Math.random() * .05), life: 1 + Math.random() * .6, k: 2 });
+    Sound.chime(); cheer(box, true);
+    const full = trail.add();
+    await UI.say(`${praise()} The ${veh[1]} is clean and shiny!`);
+    if (!ctx.alive) return;
+    await ctx.wait(400); if (!ctx.alive) return;
+    Sound.tone(330, .14, 'square', .05); Sound.tone(440, .22, 'square', .05, { delay: .17 });
+    const W = lay.W;
+    await Promise.all([A.cv, M.cv, F.cv, P.cv].map(c => fx(c, [{ transform: 'translateX(0)' }, { transform: `translateX(${W * 1.15}px)` }], 850, { fill: 'forwards', easing: 'ease-in' }).finished));
+    if (!ctx.alive) return;
+    if (full) finale(ctx, { again: () => { trail.reset(); start(); } }); else start();
+  }
+  function start() {
+    veh = deck(); stage = 1; busy = false; armed = true; nSparkle = 0; parts.length = 0;
+    for (const c of [A.cv, M.cv, F.cv, P.cv]) c.getAnimations().forEach(a => a.cancel());
+    M.cv.style.opacity = 1; F.cv.style.opacity = 1; tool.firstChild.textContent = '🧽';
+    paintAll(); lastTouch = performance.now();
+    if (lay) for (const c of [A.cv, M.cv, F.cv, P.cv]) fx(c, [{ transform: `translateX(${-lay.W * 1.15}px)` }, { transform: 'none' }], 700);
+    UI.prompt(`Wash the ${veh[1]}`, `Oh no! The ${veh[1]} is all muddy. Rub it with the soapy sponge!`);
+  }
+  onDrag(ctx, P.cv, {
+    down: e => { if (busy || !lay) return; armed = true; const [x, y] = localXY(P.cv, e); lastP.set(e.pointerId, [x, y]); brush(x, y, x, y); },
+    move: e => { if (busy || !lay || !armed) return; const [x, y] = localXY(P.cv, e), [lx, ly] = lastP.get(e.pointerId) || [x, y]; lastP.set(e.pointerId, [x, y]); brush(x, y, lx, ly); },
+    up: e => lastP.delete(e.pointerId)
+  });
+  ctx.interval(() => { if (!busy && performance.now() - lastTouch > 10000) { lastTouch = performance.now(); fx(tool, POP, 500); UI.say(stage === 1 ? 'Rub the muddy car with the sponge.' : 'Rub the soap to rinse it off.'); } }, 1500);
+  ctx.loop(dt => {
+    const g = P.g; if (!parts.length && !nSparkle) return;
+    g.clearRect(0, 0, P.W, P.H);
+    for (const p of parts) {
+      if (p.k === 1) p.vy += dt * .0004; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt / (p.k === 2 ? 1000 : 1400);
+      g.globalAlpha = Math.max(0, Math.min(1, p.life * 1.3));
+      if (p.k === 2) { g.font = `${p.r * 2}px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('✨', p.x, p.y); continue; }
+      g.fillStyle = p.k ? '#7ec0ee' : 'rgba(255,255,255,.7)'; g.strokeStyle = p.k ? '#5aa6dc' : '#9fcdf0'; g.lineWidth = 1.5; g.beginPath(); g.arc(p.x, p.y, p.r, 0, TAU); g.fill(); if (!p.k) g.stroke();
+    }
+    g.globalAlpha = 1;
+    parts = parts.filter(p => p.life > 0); nSparkle = parts.length;
+    if (!parts.length) g.clearRect(0, 0, P.W, P.H);
+  });
+  start();
+});
+
+/* =====================================================================
+   Tidy Up: drag every toy into the box where it belongs.
+   ===================================================================== */
+game('play', 'Tidy Up', '🧺', (el, ctx) => {
+  const CATS = [
+    { id: 'animals', say: 'animals', e: '🐶', col: '#f2a35e', items: [['🐶', 'dog'], ['🐱', 'cat'], ['🐰', 'rabbit'], ['🐻', 'bear'], ['🐼', 'panda'], ['🦁', 'lion'], ['🐷', 'pig'], ['🐸', 'frog']] },
+    { id: 'balls', say: 'balls', e: '⚽', col: '#6ea7da', items: [['⚽', 'football'], ['🏀', 'basketball'], ['🎾', 'tennis ball'], ['🏐', 'volleyball'], ['🏈', 'rugby ball'], ['⚾', 'baseball']] },
+    { id: 'vehicles', say: 'vehicles', e: '🚗', col: '#ef8b7f', items: [['🚗', 'car'], ['🚌', 'bus'], ['🚜', 'tractor'], ['🚂', 'train'], ['🚲', 'bike'], ['🚒', 'fire engine'], ['✈️', 'aeroplane']] },
+    { id: 'fruit', say: 'fruit', e: '🍎', col: '#86c08f', items: [['🍎', 'apple'], ['🍌', 'banana'], ['🍇', 'grapes'], ['🍓', 'strawberry'], ['🍐', 'pear'], ['🍊', 'orange']] },
+    { id: 'clothes', say: 'clothes', e: '👕', col: '#b49ddc', items: [['👕', 't-shirt'], ['🧦', 'socks'], ['🧢', 'cap'], ['🧣', 'scarf'], ['🧤', 'gloves'], ['👖', 'jeans']] },
+    { id: 'music', say: 'instruments', e: '🎸', col: '#e88db4', items: [['🎸', 'guitar'], ['🥁', 'drum'], ['🎺', 'trumpet'], ['🎹', 'piano'], ['🎻', 'violin']] }
+  ];
+  const GOAL = 3, trail = makeTrail(GOAL), deck = makeDeck(CATS);
+  const rug = h('div', { class: 'td-rug' }), shelf = h('div', { class: 'td-boxes' });
+  el.append(h('div', { class: 'td' }, rug, shelf), h('div', { class: 'pt' }, trail.el));
+  let cats = [], boxes = [], toys = [], left = 0, sel = null, misses = 0;
+  function newRound() {
+    const nC = S.choices >= 3 ? 3 : 2, per = nC === 2 ? 3 : 2, seen = new Set(); cats = [];
+    while (cats.length < nC) { const c = deck(); if (!seen.has(c.id)) { seen.add(c.id); cats.push(c); } }
+    toys = shuffle(cats.flatMap(c => sample(c.items, per).map(it => ({ c, it }))));
+    sel = null; misses = 0; left = toys.length;
+    boxes = cats.map(c => {
+      const b = h('button', { class: 'td-box', style: `--bc:${c.col}`, 'aria-label': 'The ' + c.say + ' box', onclick: () => { if (sel) drop(sel, b); else UI.say(`The ${c.say} box.`); } },
+        h('span', { class: 'td-in' }), h('span', { class: 'td-lab emo', text: c.e, 'aria-hidden': 'true' }));
+      b._c = c; return b;
+    });
+    shelf.replaceChildren(...boxes);
+    rug.replaceChildren(...toys.map(t => {
+      /* the tilt goes on the picture, not the button: a rotated button would turn its own drag around */
+      const pic = emo(t.it[0]); pic.style.rotate = `${(Math.random() * 28 - 14).toFixed(0)}deg`;
+      const p = h('button', { class: 'td-it', 'aria-label': t.it[1], style: `margin:${(Math.random() * 1.6).toFixed(1)}vmin` }, pic);
+      p._t = t;
+      dragPiece(p, { canStart: () => !p.dataset.done, onLift: () => { unselect(); Sound.tap(); UI.say(`A ${t.it[1]}.`); }, onTap: pick1, onDrop: (pc, cancel) => { const bx = !cancel && nearest(pc.getBoundingClientRect(), boxes); if (bx) drop(pc, bx); else snapBack(pc); } });
+      return p;
+    }));
+    const say = cats.map(c => c.say);
+    UI.prompt('Tidy up', `Let’s tidy up! Put each toy in the right box. There are ${say.slice(0, -1).join(', ')} and ${say[say.length - 1]}.`);
+  }
+  function unselect() { if (sel) sel.classList.remove('sel'); sel = null; }
+  function pick1(p) { if (p.dataset.done) return; if (sel === p) { unselect(); return; } unselect(); sel = p; p.classList.add('sel'); Sound.tap(); UI.say(`A ${p._t.it[1]}. Which box does it go in?`); }
+  async function drop(p, b) {
+    const t = p._t;
+    if (b._c !== t.c) {
+      snapBack(p); unselect(); Sound.soft(); misses++;
+      const right = boxes.find(x => x._c === t.c); wobble(b);
+      if (misses >= 1 && right) { right.classList.add('hint'); ctx.timeout(() => right.classList.remove('hint'), 2200); }
+      UI.say(`The ${t.it[1]} goes with the ${t.c.say}.`); return;
+    }
+    misses = 0; unselect(); p.dataset.done = '1';
+    const pr = p.getBoundingClientRect(), br = b.getBoundingClientRect(), m = /translate\((-?[\d.]+)px,\s*(-?[\d.]+)px\)/.exec(p.style.transform || ''), cx = m ? +m[1] : 0, cy = m ? +m[2] : 0;
+    const tx = cx + (br.left + br.width / 2) - (pr.left + pr.width / 2), ty = cy + (br.top + br.height * .35) - (pr.top + pr.height / 2);
+    p.style.pointerEvents = 'none';
+    fx(p, [{ transform: `translate(${cx}px,${cy}px) scale(1.06)`, opacity: 1 }, { transform: `translate(${tx}px,${ty}px) scale(.4)`, opacity: .2 }], 320, { fill: 'forwards' });
+    Sound.pop(); wobble(b);
+    ctx.timeout(() => { p.style.visibility = 'hidden'; b.firstChild.append(emo(t.it[0])); }, 320);
+    if (--left > 0) { UI.say(praise()); return; }
+    Sound.chime(); cheer(shelf, true);
+    const full = trail.add(); await UI.say(`${praise()} Everything is tidy!`); await ctx.wait(500); if (!ctx.alive) return;
+    if (full) finale(ctx, { again: () => { trail.reset(); newRound(); } }); else newRound();
+  }
+  newRound();
+});
+
+/* =====================================================================
+   Face Maker: choose the eyes, the nose, the mouth, a hat and a colour, then say hello.
+   ===================================================================== */
+game('play', 'Face Maker', ICO.face, (el, ctx) => {
+  const INK = '#3b3550', heart = (cx, cy, r) => `M${cx} ${cy + r * .9}C${cx - r * 1.6} ${cy - r * .1} ${cx - r * .7} ${cy - r * 1.1} ${cx} ${cy - r * .35}C${cx + r * .7} ${cy - r * 1.1} ${cx + r * 1.6} ${cy - r * .1} ${cx} ${cy + r * .9}Z`;
+  const line = (d, w = 6, c = INK) => s('path', { d, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const EYES = [
+    { n: 'round eyes', d: () => [70, 130].map(x => s('g', null, s('circle', { cx: x, cy: 100, r: 13, fill: '#fff', stroke: INK, 'stroke-width': 3 }), s('circle', { cx: x + 2, cy: 102, r: 6.5, fill: INK }), s('circle', { cx: x + 4, cy: 99, r: 2, fill: '#fff' }))) },
+    { n: 'dot eyes', d: () => [70, 130].map(x => s('circle', { cx: x, cy: 100, r: 7, fill: INK })) },
+    { n: 'big eyes', d: () => [70, 130].map(x => s('g', null, s('circle', { cx: x, cy: 98, r: 19, fill: '#fff', stroke: INK, 'stroke-width': 3 }), s('circle', { cx: x, cy: 100, r: 10, fill: '#3b8fd6' }), s('circle', { cx: x, cy: 100, r: 5, fill: '#1f2a44' }), s('circle', { cx: x + 4, cy: 95, r: 3, fill: '#fff' }))) },
+    { n: 'happy eyes', d: () => [70, 130].map(x => line(`M${x - 14} 104Q${x} 86 ${x + 14} 104`)) },
+    { n: 'heart eyes', d: () => [70, 130].map(x => s('path', { d: heart(x, 100, 15), fill: '#e8594f' })) },
+    { n: 'glasses', d: () => [s('path', { d: 'M87 98H113', stroke: INK, 'stroke-width': 4, fill: 'none' }), ...[70, 130].map(x => s('g', null, s('circle', { cx: x, cy: 100, r: 19, fill: 'rgba(255,255,255,.6)', stroke: INK, 'stroke-width': 4 }), s('circle', { cx: x, cy: 101, r: 6, fill: INK })))] }
+  ];
+  const NOSES = [
+    { n: 'a dot nose', d: c => [s('circle', { cx: 100, cy: 122, r: 5, fill: shade(c, -.28) })] },
+    { n: 'a button nose', d: c => [s('circle', { cx: 100, cy: 122, r: 10, fill: shade(c, -.14) }), s('circle', { cx: 97, cy: 118, r: 3, fill: shade(c, .4) })] },
+    { n: 'a triangle nose', d: c => [s('path', { d: 'M100 110L89 130H111Z', fill: shade(c, -.2), stroke: shade(c, -.34), 'stroke-width': 2, 'stroke-linejoin': 'round' })] },
+    { n: 'a clown nose', d: () => [s('circle', { cx: 100, cy: 123, r: 14, fill: '#e8594f' }), s('circle', { cx: 95, cy: 118, r: 4, fill: '#fff', opacity: .7 })] },
+    { n: 'a pig nose', d: () => [s('ellipse', { cx: 100, cy: 124, rx: 18, ry: 13, fill: '#f4a3b3', stroke: '#d97a90', 'stroke-width': 2 }), s('ellipse', { cx: 93, cy: 124, rx: 3, ry: 5, fill: '#b05468' }), s('ellipse', { cx: 107, cy: 124, rx: 3, ry: 5, fill: '#b05468' })] },
+    { n: 'a cat nose', d: () => [s('path', { d: 'M90 117H110L100 129Z', fill: '#e88db4', stroke: '#c9648f', 'stroke-width': 2, 'stroke-linejoin': 'round' })] }
+  ];
+  const MOUTHS = [
+    { n: 'a smile', d: () => [line('M76 140Q100 168 124 140')] },
+    { n: 'a big smile', d: () => [s('path', { d: 'M68 138Q100 196 132 138Z', fill: '#7a2f3a', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' }), s('ellipse', { cx: 100, cy: 166, rx: 14, ry: 8, fill: '#e8708a' })] },
+    { n: 'a tongue', d: () => [s('path', { d: 'M92 154Q100 180 108 154Z', fill: '#e8708a', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' }), line('M76 140Q100 168 124 140')] },
+    { n: 'an o mouth', d: () => [s('ellipse', { cx: 100, cy: 152, rx: 10, ry: 13, fill: '#7a2f3a', stroke: INK, 'stroke-width': 4 })] },
+    { n: 'a cat mouth', d: () => [line('M80 142Q90 158 100 146Q110 158 120 142', 5)] },
+    { n: 'a toothy grin', d: () => [s('path', { d: 'M72 140Q100 170 128 140Z', fill: '#fff', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' }), line('M87 142V150M100 142V154M113 142V150', 2.5)] }
+  ];
+  const HATS = [
+    { n: 'no hat', d: () => [] },
+    { n: 'a party hat', d: () => [s('path', { d: 'M100 -10L68 52Q100 60 132 52Z', fill: '#e86fa8', stroke: '#c9487f', 'stroke-width': 3, 'stroke-linejoin': 'round' }), ...[[96, 20], [88, 36], [108, 36], [100, 46]].map(([x, y]) => s('circle', { cx: x, cy: y, r: 4, fill: '#fff' })), s('circle', { cx: 100, cy: -12, r: 9, fill: '#f3c13a' })] },
+    { n: 'a crown', d: () => [s('path', { d: 'M60 54L54 12L78 32L100 6L122 32L146 12L140 54Z', fill: '#f3c13a', stroke: '#d9a52f', 'stroke-width': 4, 'stroke-linejoin': 'round' }), s('circle', { cx: 78, cy: 42, r: 5, fill: '#e8594f' }), s('circle', { cx: 100, cy: 40, r: 5, fill: '#4f8fd6' }), s('circle', { cx: 122, cy: 42, r: 5, fill: '#8bc34a' })] },
+    { n: 'a cap', d: () => [s('path', { d: 'M56 52Q58 4 100 4Q142 4 144 52Z', fill: '#4f8fd6', stroke: '#3a6fb0', 'stroke-width': 3, 'stroke-linejoin': 'round' }), s('path', { d: 'M140 46Q178 44 184 58Q152 60 140 54Z', fill: '#3a6fb0' }), s('circle', { cx: 100, cy: 5, r: 6, fill: '#3a6fb0' })] },
+    { n: 'a top hat', d: () => [s('rect', { x: 72, y: -14, width: 56, height: 62, rx: 6, fill: INK }), s('rect', { x: 72, y: 28, width: 56, height: 12, fill: '#e8594f' }), s('ellipse', { cx: 100, cy: 48, rx: 54, ry: 9, fill: INK })] },
+    { n: 'a flower', d: () => [...Array.from({ length: 6 }, (_, i) => s('circle', { cx: 100 + Math.cos(i * 1.0472) * 15, cy: 30 + Math.sin(i * 1.0472) * 15, r: 10, fill: '#f7a6c2', stroke: '#e47aa0', 'stroke-width': 2 })), s('circle', { cx: 100, cy: 30, r: 9, fill: '#f3c13a' })] }
+  ];
+  const SKIN = [['peach', '#ffd9b5'], ['tan', '#e9b98f'], ['brown', '#a8744f'], ['green', '#a7dba0'], ['blue', '#9fd3f2'], ['pink', '#f7b7c6']].map(([n, c]) => ({ n, c, d: () => [] }));
+  const TABS = [{ id: 'eyes', e: '👀', list: EYES, vb: '36 36 128 128', say: 'Pick some eyes.' }, { id: 'nose', e: '👃', list: NOSES, vb: '60 82 80 80', say: 'Pick a nose.' }, { id: 'mouth', e: '👄', list: MOUTHS, vb: '50 108 100 100', say: 'Pick a mouth.' },
+    { id: 'hat', e: '🎩', list: HATS, vb: '30 -50 160 160', say: 'Pick a hat.' }, { id: 'colour', e: '🎨', list: SKIN, vb: '24 34 152 152', say: 'Pick a colour.' }];
+  const pickd = { eyes: 0, nose: 0, mouth: 0, hat: 1, colour: 0 };
+  const skin = () => SKIN[pickd.colour].c;
+  /* the head itself, with the chosen parts; sel overrides one part for the little previews */
+  function face(vb, over) {
+    const c = over?.colour != null ? SKIN[over.colour].c : skin(), g = k => over && over[k] != null ? over[k] : pickd[k];
+    return s('svg', { viewBox: vb, 'aria-hidden': 'true', class: 'fm-svg' },
+      s('circle', { cx: 28, cy: 114, r: 17, fill: c, stroke: shade(c, -.18), 'stroke-width': 3 }), s('circle', { cx: 172, cy: 114, r: 17, fill: c, stroke: shade(c, -.18), 'stroke-width': 3 }),
+      s('circle', { cx: 100, cy: 112, r: 74, fill: c, stroke: shade(c, -.18), 'stroke-width': 3 }),
+      s('circle', { cx: 52, cy: 130, r: 10, fill: 'rgba(240,120,140,.32)' }), s('circle', { cx: 148, cy: 130, r: 10, fill: 'rgba(240,120,140,.32)' }),
+      EYES[g('eyes')].d(c), NOSES[g('nose')].d(c), MOUTHS[g('mouth')].d(c), HATS[g('hat')].d(c));
+  }
+  const stage = h('div', { class: 'fm-face' }), tabsEl = h('div', { class: 'fm-tabs' }), optsEl = h('div', { class: 'fm-opts' });
+  const bRand = h('button', { class: 'pt-b', 'aria-label': 'Surprise me', onclick: () => { Sound.pop(); TABS.forEach(t => { pickd[t.id] = rnd(t.list.length); }); redraw(); UI.say('Ha ha, a new face!'); } }, emo('🎲'));
+  const bDone = h('button', { class: 'pt-b fm-done', 'aria-label': 'All done', onclick: () => hello() }, emo('👍'));
+  el.append(h('div', { class: 'fm' }, stage, h('div', { class: 'fm-ctl' }, tabsEl, optsEl, h('div', { class: 'pt' }, bRand, bDone))));
+  let tab = 0;
+  const tabBtns = TABS.map((t, i) => h('button', { class: 'fm-tab', 'aria-label': t.id === 'colour' ? 'Colour' : capFirst(t.id), onclick: () => { Sound.tap(); showTab(i); UI.say(TABS[i].say); } }, emo(t.e)));
+  tabsEl.append(...tabBtns);
+  function redraw() { stage.replaceChildren(face('0 -34 200 244')); showTab(tab, true); }
+  function showTab(i, keep) {
+    tab = i; tabBtns.forEach((b, k) => b.classList.toggle('on', k === i));
+    const t = TABS[i];
+    optsEl.replaceChildren(...t.list.map((o, k) => {
+      const b = h('button', { class: 'fm-opt' + (pickd[t.id] === k ? ' on' : ''), 'aria-label': o.n, onclick: () => { pickd[t.id] = k; Sound.pop(); UI.say(capFirst(o.n) + '!'); redraw(); fx(stage.firstChild, [{ transform: 'scale(.96)' }, { transform: 'scale(1.03)' }, { transform: 'none' }], 300); } },
+        face(t.vb, { [t.id]: k }));
+      return b;
+    }));
+    if (!keep && !calmNow()) [...optsEl.children].forEach((b, k) => fx(b, POP, 300, { delay: k * 40, fill: 'backwards' }));
+  }
+  async function hello() {
+    Sound.giggle(); cheer(stage, true);
+    fx(stage.firstChild, [{ transform: 'translateY(0)' }, { transform: 'translateY(-4%) rotate(-3deg)' }, { transform: 'translateY(0) rotate(3deg)' }, { transform: 'translateY(-3%)' }, { transform: 'none' }], 800);
+    UI.prompt('Hello!', `Hello${S.name ? ', ' + S.name : ''}! I am your new friend!`);
+  }
+  redraw();
+  UI.prompt('Make a face', 'Let’s make a funny face! Pick the eyes, the nose, the mouth and a hat.');
+});
+
+/* =====================================================================
+   Science and numbers: Weather Dress-up, Where Do I Live? and Count the Cakes.
+   ===================================================================== */
+
+/* =====================================================================
+   Weather Dress-up: look at the weather, then pick what to wear or take out.
+   ===================================================================== */
+game('science', 'Weather Dress-up', '🌦️', (el, ctx) => {
+  const t = (x, y, size, ch) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" dy=".35em">${ch}</text>`;
+  const ITEMS = {
+    hat: { n: 'sun hat', e: '👒', w: 'sunny', art: t(160, 56, 54, '👒') },
+    shades: { n: 'sunglasses', e: '🕶️', w: 'sunny', art: t(160, 92, 36, '🕶️') },
+    brolly: { n: 'umbrella', e: '☂️', w: 'rainy', art: t(160, 36, 92, '☂️') },
+    boots: { n: 'boots', e: '🥾', w: 'rainy', art: t(146, 190, 32, '🥾') + t(174, 190, 32, '🥾') },
+    scarf: { n: 'scarf', e: '🧣', w: 'snowy', art: t(160, 120, 46, '🧣') },
+    gloves: { n: 'gloves', e: '🧤', w: 'snowy', art: t(120, 148, 32, '🧤') + t(200, 148, 32, '🧤') },
+    kite: { n: 'kite', e: '🪁', w: 'windy', art: '<path d="M244 80Q236 120 202 148" stroke="#7d7592" stroke-width="2.2" fill="none" stroke-linecap="round"/>' + t(248, 56, 64, '🪁') },
+    jacket: { n: 'jacket', e: '🧥', w: 'windy', art: t(160, 142, 70, '🧥') }
+  };
+  const drops = (n, cls, mk) => Array.from({ length: n }, (_, i) => `<g class="${cls}" style="animation-delay:${(-i * 1.37 % 1.6).toFixed(2)}s">${mk(i)}</g>`).join('');
+  const WX = [
+    { n: 'sunny', sky: 'linear-gradient(180deg,#bfe6fb,#eaf7ff)', ground: '#9ed08a', items: ['hat', 'shades'],
+      art: `<g class="wx-spin"><g stroke="#f3c13a" stroke-width="5" stroke-linecap="round">${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `<path d="M${(262 + Math.cos(a) * 34).toFixed(1)} ${(46 + Math.sin(a) * 34).toFixed(1)}L${(262 + Math.cos(a) * 46).toFixed(1)} ${(46 + Math.sin(a) * 46).toFixed(1)}"/>`; }).join('')}</g></g><circle cx="262" cy="46" r="26" fill="#f7d049"/><circle cx="254" cy="40" r="6" fill="#fbe48a" opacity=".7"/>` },
+    { n: 'rainy', sky: 'linear-gradient(180deg,#a9b6c8,#ced6e0)', ground: '#86a98a',
+      art: `<g fill="#8995a8"><circle cx="70" cy="38" r="22"/><circle cx="98" cy="30" r="26"/><circle cx="126" cy="40" r="20"/><rect x="62" y="38" width="76" height="20" rx="10"/></g><g fill="#7e8aa0"><circle cx="220" cy="30" r="18"/><circle cx="244" cy="24" r="22"/><circle cx="268" cy="34" r="16"/><rect x="212" y="32" width="66" height="16" rx="8"/></g>` + drops(16, 'wx-rain', i => `<path d="M${14 + i * 19} 40v14" stroke="#5aa6dc" stroke-width="2.6" stroke-linecap="round"/>`) },
+    { n: 'snowy', sky: 'linear-gradient(180deg,#d6e2f0,#f2f6fb)', ground: '#fdfdff',
+      art: `<g fill="#c3d0e0"><circle cx="64" cy="34" r="20"/><circle cx="90" cy="28" r="24"/><circle cx="116" cy="36" r="18"/><rect x="56" y="34" width="72" height="18" rx="9"/></g>` + drops(18, 'wx-snow', i => `<circle cx="${12 + i * 17}" cy="30" r="${2.6 + (i % 3)}" fill="#fff" stroke="#c9d8ea" stroke-width="1"/>`) },
+    { n: 'windy', sky: 'linear-gradient(180deg,#cfe9f2,#eef8f6)', ground: '#a8d59a', items: ['kite', 'jacket'],
+      art: `<g fill="#fff"><circle cx="70" cy="40" r="18"/><circle cx="92" cy="34" r="22"/><circle cx="116" cy="42" r="16"/><rect x="62" y="40" width="64" height="16" rx="8"/></g>` + [[40, 'M0 0H60q12 0 12-10t-12-10'], [92, 'M0 0H80q14 0 14 11t-14 11'], [140, 'M0 0H50q10 0 10-8t-10-8']].map(([y, d], i) => `<g class="wx-wind" style="animation-delay:${-i * 1.1}s"><path d="${d}" transform="translate(0 ${y})" stroke="#8ec3d6" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('') }
+  ];
+  WX[0].items = ['hat', 'shades']; WX[1].items = ['brolly', 'boots']; WX[2].items = ['scarf', 'gloves'];
+  const kit = sceneKit(el, ctx, '0 0 320 210', WX[0].sky), trail = makeTrail(5), deck = makeDeck(WX);
+  el.append(trail.el);
+  let wx = null, answer = null, busy = false, misses = 0, rightBtn = null;
+  const ALL = Object.keys(ITEMS);
+  function newRound() {
+    wx = deck(); answer = pick(wx.items); busy = false; misses = 0;
+    kit.board.style.background = wx.sky;
+    kit.svg.innerHTML = `<rect x="-900" y="172" width="2120" height="600" fill="${wx.ground}"/>${wx.art}` +
+      (wx.n === 'rainy' ? '<ellipse cx="60" cy="196" rx="26" ry="5" fill="#9fcdee" opacity=".8"/><ellipse cx="262" cy="199" rx="20" ry="4" fill="#9fcdee" opacity=".8"/>' : '') +
+      `<g id="wx-kid"><rect x="140" y="152" width="16" height="34" rx="7" fill="#4f6fa0"/><rect x="164" y="152" width="16" height="34" rx="7" fill="#4f6fa0"/><ellipse cx="146" cy="188" rx="13" ry="6" fill="#3b3550"/><ellipse cx="174" cy="188" rx="13" ry="6" fill="#3b3550"/><path d="M136 124L120 148M184 124L200 148" stroke="#f3c9a1" stroke-width="9" stroke-linecap="round"/><rect x="134" y="114" width="52" height="46" rx="15" fill="#e8594f"/>${t(160, 90, 64, '🧒')}</g><g id="wx-worn"></g>`;
+    const list = shuffle([answer, ...sample(ALL.filter(k => ITEMS[k].w !== wx.n), S.choices - 1)]).map(k => ({ label: ITEMS[k].n, node: emo(ITEMS[k].e), k, right: k === answer }));
+    setChoices(kit, list, pick1); rightBtn = list.find(o => o.right)?.el;
+    UI.prompt(`It is ${wx.n}!`, `Look, it is ${wx.n}! What shall we put on, or take with us?`);
+  }
+  async function pick1(o, b) {
+    if (busy) return;
+    const it = ITEMS[o.k];
+    if (it.w !== wx.n) { wobble(b); Sound.soft(); misses++; if (misses >= 2) rightBtn?.classList.add('hint'); UI.say(`The ${it.n} is for a ${it.w} day. What do we need when it is ${wx.n}?`); return; }
+    busy = true; b.classList.add('yes'); rightBtn?.classList.remove('hint');
+    const g = s('g'); g.innerHTML = it.art; kit.svg.querySelector('#wx-worn').append(g); fx(g, [{ opacity: 0 }, { opacity: 1 }], 400);
+    Sound.chime(); cheer(b, true);
+    const full = trail.add();
+    await UI.say(`${praise()} The ${it.n} is just right for a ${wx.n} day!`); if (!ctx.alive) return;
+    await ctx.wait(calmNow() ? 500 : 900); if (!ctx.alive) return;
+    if (full) finale(ctx, { again: () => { trail.reset(); newRound(); } }); else newRound();
+  }
+  newRound();
+});
+
+/* =====================================================================
+   Where Do I Live?: match each animal to its home.
+   ===================================================================== */
+game('science', 'Where Do I Live?', '🏞️', (el, ctx) => {
+  const HOMES = [
+    { id: 'farm', n: 'farm', e: '🌾', in: 'on the farm', ani: [['🐮', 'cow'], ['🐷', 'pig'], ['🐑', 'sheep'], ['🐔', 'hen'], ['🐴', 'horse']] },
+    { id: 'sea', n: 'sea', e: '🌊', in: 'in the sea', ani: [['🐳', 'whale'], ['🐠', 'fish'], ['🐙', 'octopus'], ['🦈', 'shark'], ['🐬', 'dolphin'], ['🦀', 'crab']] },
+    { id: 'jungle', n: 'jungle', e: '🌴', in: 'in the jungle', ani: [['🐒', 'monkey'], ['🦜', 'parrot'], ['🐍', 'snake'], ['🐯', 'tiger'], ['🐘', 'elephant']] },
+    { id: 'desert', n: 'desert', e: '🏜️', in: 'in the desert', ani: [['🐪', 'camel'], ['🦂', 'scorpion'], ['🦎', 'lizard']] },
+    { id: 'forest', n: 'forest', e: '🌲', in: 'in the forest', ani: [['🦊', 'fox'], ['🦌', 'deer'], ['🐻', 'bear'], ['🦉', 'owl'], ['🐿️', 'squirrel'], ['🦔', 'hedgehog']] }
+  ];
+  const POOL = HOMES.flatMap(hm => hm.ani.map(a => ({ e: a[0], n: a[1], hm }))), deck = makeDeck(POOL);
+  quiz(el, ctx, {
+    showClass: 'show-wd',
+    round(show) {
+      const a = deck(), others = sample(HOMES.filter(x => x !== a.hm), Math.max(1, S.choices - 1));
+      show.append(emo(a.e, 'wd-an'));
+      return {
+        prompt: [`Where does the ${a.n} live?`, `Where does the ${a.n} live?`],
+        options: shuffle([a.hm, ...others]).map(hm => ({ value: hm.id, node: h('span', { class: 'wd-h' }, emo(hm.e), h('b', { text: capFirst(hm.n) })), label: hm.n, hm })),
+        answer: a.hm.id,
+        right: () => `${praise()} The ${a.n} lives ${a.hm.in}!`,
+        wrong: o => `The ${a.n} does not live ${o.hm.in}. Where does it live?`
+      };
+    }
+  });
+});
+
+/* =====================================================================
+   Count the Cakes: put exactly the right number of cakes on the plate.
+   ===================================================================== */
+game('numbers', 'Count the Cakes', '🧁', (el, ctx) => {
+  const FOLK = [['🐻', 'bear'], ['🐶', 'puppy'], ['🐱', 'kitten'], ['🐰', 'bunny'], ['🐼', 'panda'], ['🦊', 'fox'], ['🐯', 'tiger'], ['🐸', 'frog'], ['🐷', 'piggy'], ['🐵', 'monkey']];
+  const CAKES = ['🧁', '🍰', '🎂'];
+  const trail = makeTrail(5), folk = makeDeck(FOLK);
+  const who = h('div', { class: 'cc-who emo', 'aria-hidden': 'true' }), num = h('div', { class: 'cc-num' }), word = h('div', { class: 'cc-word' });
+  const bubble = h('div', { class: 'cc-bubble' }, num, word);
+  const plate = h('div', { class: 'cc-plate', 'aria-label': 'The plate' });
+  const bAdd = h('button', { class: 'cc-add', 'aria-label': 'Add a cake', onclick: () => add() }, h('span', { class: 'emo', text: '🧁', 'aria-hidden': 'true' }), h('i', { text: '+', 'aria-hidden': 'true' }));
+  const bServe = h('button', { class: 'cc-serve', 'aria-label': 'Serve the cakes', onclick: () => serve() }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M5 12.5l5 5L19 7', stroke: '#fff', 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })));
+  el.append(h('div', { class: 'cc' }, h('div', { class: 'cc-top' }, who, bubble), h('div', { class: 'cc-mid' }, plate, h('div', { class: 'cc-ctl' }, bAdd, bServe))), trail.el);
+  const maxN = Math.min(10, Math.max(2, S.upto || 10)), deckN = makeDeck(Array.from({ length: maxN }, (_, i) => i + 1));
+  let n = 1, who1 = null, cakes = [], busy = false, misses = 0, kind = CAKES[0];
+  const size = () => plate.style.setProperty('--k', cakes.length <= 6 ? 1.45 : 1);   // few cakes are drawn big, many are drawn small
+  function newRound() {
+    n = deckN(); who1 = folk(); kind = pick(CAKES); cakes = []; busy = false; misses = 0;
+    plate.replaceChildren(); size(); who.textContent = who1[0]; num.textContent = n; word.textContent = capFirst(NUMW[n]); bAdd.firstChild.textContent = kind;
+    bAdd.classList.remove('hint'); bServe.classList.remove('hint');
+    if (!calmNow()) fx(bubble, POP, 400);
+    UI.prompt(`${capFirst(NUMW[n])} cake${n > 1 ? 's' : ''}, please`, `The ${who1[1]} would like ${NUMW[n]} cake${n > 1 ? 's' : ''}, please! Tap the cake to put one on the plate.`);
+  }
+  function add() {
+    if (busy) return;
+    if (cakes.length >= 10) { UI.say('The plate is full!'); wobble(plate); return; }
+    Sound.pop(); const c = h('button', { class: 'cc-cake emo', 'aria-label': 'A cake. Tap to take it off.', text: kind, onclick: () => take(c) });
+    cakes.push(c); plate.append(c); size(); fx(c, POP, 300); UI.say(NUMW[cakes.length]);
+    bAdd.classList.remove('hint');
+  }
+  function take(c) {
+    if (busy || !cakes.includes(c)) return;
+    cakes.splice(cakes.indexOf(c), 1); size(); Sound.soft(); fx(c, [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(.3)', opacity: 0 }], 200, { fill: 'forwards' }); ctx.timeout(() => c.remove(), 200);
+    UI.say(cakes.length ? NUMW[cakes.length] : 'No cakes.');
+  }
+  /* counting them out loud, one at a time, then the verdict */
+  async function serve() {
+    if (busy) return;
+    if (!cakes.length) { Sound.soft(); wobble(bAdd); UI.say('The plate is empty! Tap the cake to put one on.'); bAdd.classList.add('hint'); return; }
+    busy = true; const have = cakes.length;
+    for (let i = 0; i < have; i++) { const c = cakes[i]; c.classList.add('cnt'); Sound.tap(); await Promise.all([UI.say(NUMW[i + 1]), ctx.wait(420)]); if (!ctx.alive) return; c.classList.remove('cnt'); }
+    if (have === n) {
+      Sound.chime(); cheer(who, true); fx(who, [{ transform: 'translateY(0)' }, { transform: 'translateY(-12%)' }, { transform: 'none' }], 500);
+      const full = trail.add(); await UI.say(`${praise()} ${capFirst(NUMW[n])} cake${n > 1 ? 's' : ''}! Thank you!`); if (!ctx.alive) return;
+      await ctx.wait(500); if (!ctx.alive) return;
+      if (full) finale(ctx, { again: () => { trail.reset(); newRound(); } }); else newRound();
+      return;
+    }
+    busy = false; Sound.soft(); misses++; wobble(plate);
+    if (have < n) { if (misses >= 2) bAdd.classList.add('hint'); UI.say(`You have ${NUMW[have]}. The ${who1[1]} wants ${NUMW[n]}. Can you add some more?`); }
+    else { if (misses >= 2) cakes.slice(n).forEach(c => c.classList.add('hint')); UI.say(`You have ${NUMW[have]}. The ${who1[1]} only wants ${NUMW[n]}. Tap a cake to take it off.`); }
+  }
+  newRound();
 });
 
 /* ---------- door art ---------- */
