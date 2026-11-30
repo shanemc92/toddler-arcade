@@ -830,21 +830,34 @@ const plural2 = w => /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|x|ch|sh
 /* Pointer position inside an element, in its own CSS pixels. */
 const localXY = (el, e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 /* A canvas that fills its parent at device resolution. onSize(w, h) runs on every resize. */
-function fillCanvas(ctx, parent, onSize, cls = '', opts) {
+function fillCanvas(ctx, parent, onSize, cls = '', opts, exact = false) {
   const cv = h('canvas', { class: cls }), g = cv.getContext('2d', opts);
   parent.append(cv);
   let W = 0, H = 0, first = true;
   const size = () => {
     const r = parent.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), hh = Math.max(1, Math.round(r.height));
     if (w === W && hh === H) return;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    W = w; H = hh; cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); cv.style.width = w + 'px'; cv.style.height = hh + 'px';
+    const dpr = Math.min(exact ? 3 : 2, window.devicePixelRatio || 1);
+    W = w; H = hh;
+    if (exact) { const pw = Math.ceil(w * dpr), ph = Math.ceil(hh * dpr); cv.width = pw; cv.height = ph; cv.style.width = (pw / dpr) + 'px'; cv.style.height = (ph / dpr) + 'px'; }
+    else { cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); cv.style.width = w + 'px'; cv.style.height = hh + 'px'; }
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (!first) onSize(W, H);   // the caller draws the first frame itself, once it holds the returned object
   };
   const ro = new ResizeObserver(size); ro.observe(parent); ctx.onDestroy(() => ro.disconnect());
   size(); first = false;
   return { cv, g, get W() { return W; }, get H() { return H; } };
+}
+/* A polygon cut down to a rectangle, so a shape can be kept inside an area without canvas clipping. */
+function clipRect(poly, x0, y0, x1, y1) {
+  const edges = [[p => p[0] >= x0, (a, b) => [x0, a[1] + (b[1] - a[1]) * (x0 - a[0]) / (b[0] - a[0])]], [p => p[0] <= x1, (a, b) => [x1, a[1] + (b[1] - a[1]) * (x1 - a[0]) / (b[0] - a[0])]],
+    [p => p[1] >= y0, (a, b) => [a[0] + (b[0] - a[0]) * (y0 - a[1]) / (b[1] - a[1]), y0]], [p => p[1] <= y1, (a, b) => [a[0] + (b[0] - a[0]) * (y1 - a[1]) / (b[1] - a[1]), y1]]];
+  for (const [inside, cross] of edges) {
+    const out = [];
+    poly.forEach((cur, i) => { const prev = poly[(i + poly.length - 1) % poly.length], ci = inside(cur), pi = inside(prev); if (ci) { if (!pi) out.push(cross(prev, cur)); out.push(cur); } else if (pi) out.push(cross(prev, cur)); });
+    poly = out; if (!poly.length) break;
+  }
+  return poly;
 }
 /* A rounded-rectangle path (the built-in one is missing on older iPads). */
 function rrect(g, x, y, w, h, r) {
@@ -3009,7 +3022,7 @@ game('action', 'Ghost Catcher', '👻', (el, ctx) => {
   const GOAL = 5;
   const box = h('div', { class: 'play-box night' }), trail = makeTrail(GOAL);
   el.append(box, trail.el);
-  const C = fillCanvas(ctx, box, () => {}), g = C.g;
+  const C = fillCanvas(ctx, box, () => {}, '', undefined, true), g = C.g;
   const TINTS = [['#ffffff', '#cfc8f0'], ['#e4fbef', '#b5e8cd'], ['#ffe7ef', '#f3b9cd'], ['#eee6ff', '#c9b9f0'], ['#e3f3ff', '#b3d6f2']];
   const STARS = Array.from({ length: 30 }, () => [Math.random(), Math.random() * .5, .6 + Math.random() * 1.4, Math.random() * TAU]);
   let ghosts = [], sparks = [], twinkles = [], caught = 0, t = 0, spawnIn = .6, shake = 0, glow = 0, done = false, lastBoo = -9, warble = 0;
@@ -3135,16 +3148,21 @@ game('action', 'Ghost Catcher', '👻', (el, ctx) => {
     g.fillStyle = '#fff';
     for (const p of twinkles) { g.globalAlpha = Math.min(1, p.life * 1.6); star4(p.x, p.y, p.r); }
     g.globalAlpha = 1;
+    /* a ghost being pulled into the trap goes behind its mouth, so nothing needs clipping */
+    for (const o of ghosts) if (o.st === 'trap') drawGhost(o, l);
     /* the ghost trap, bottom right */
     g.save(); g.translate(l.tx + Math.sin(t * 60) * shake * 5, l.ty); const ts = l.ts;
     const lg = g.createLinearGradient(0, -ts * .9, 0, -ts * .1); lg.addColorStop(0, 'rgba(120,255,170,0)'); lg.addColorStop(1, `rgba(120,255,170,${.25 + glow * .4})`);
     g.fillStyle = lg; g.beginPath(); g.moveTo(-ts * .45, -ts * .12); g.lineTo(-ts * .8, -ts * .95); g.lineTo(ts * .8, -ts * .95); g.lineTo(ts * .45, -ts * .12); g.fill();
     g.fillStyle = '#f4c542'; rrect(g, -ts * .5, -ts * .15, ts, ts * .55, ts * .08); g.fill();
-    g.fillStyle = '#3b3550'; g.save(); rrect(g, -ts * .5, -ts * .15, ts, ts * .55, ts * .08); g.clip(); for (let i = -4; i < 6; i++) { g.beginPath(); g.moveTo(i * ts * .22, ts * .4); g.lineTo(i * ts * .22 + ts * .11, ts * .4); g.lineTo(i * ts * .22 + ts * .27, ts * .08); g.lineTo(i * ts * .22 + ts * .16, ts * .08); g.fill(); } g.restore();
+    g.fillStyle = '#3b3550';
+    for (let i = -4; i < 6; i++) {
+      const p = clipRect([[i * ts * .22, ts * .4], [i * ts * .22 + ts * .11, ts * .4], [i * ts * .22 + ts * .27, ts * .08], [i * ts * .22 + ts * .16, ts * .08]], -ts * .49, -ts * .15, ts * .49, ts * .39);
+      if (p.length > 2) { g.beginPath(); p.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); }
+    }
     g.fillStyle = '#1d3b2e'; g.beginPath(); g.ellipse(0, -ts * .15, ts * .5, ts * .13, 0, 0, TAU); g.fill();
     g.fillStyle = `rgba(110,255,160,${.45 + glow * .5 + .1 * Math.sin(t * 4)})`; g.beginPath(); g.ellipse(0, -ts * .15, ts * .4, ts * .09, 0, 0, TAU); g.fill();
     g.restore();
-    for (const o of ghosts) if (o.st === 'trap') { g.save(); g.beginPath(); g.rect(0, 0, W, l.ty - l.ts * .12); g.clip(); drawGhost(o, l); g.restore(); }
     /* the ghost gadget, bottom left */
     const gs = l.gs; g.save(); g.translate(l.gx, l.gy);
     g.fillStyle = '#4a5878'; rrect(g, -gs * .5, -gs * .22, gs * 1.2, gs * .44, gs * .12); g.fill();
@@ -4777,7 +4795,7 @@ game('action', 'Shoo, Burglars!', ICO.burglar, (el, app) => {
   // size really changes: resizing clears it, which would flash.
   function resize(){
     const bw=Math.max(1,box.clientWidth),bh=Math.max(1,box.clientHeight);
-    dpr=Math.min(window.devicePixelRatio||1,2);
+    dpr=Math.min(window.devicePixelRatio||1,3);
     scale=Math.min(bw/W,bh/H);
     const pic=Math.max(1,Math.floor(W*scale*dpr));            // the 16:9 picture, in whole device pixels
     sx=pic/W;
@@ -5672,16 +5690,14 @@ game('action', 'Shoo, Burglars!', ICO.burglar, (el, app) => {
         const d=TRAPS[k],sel=G.sel===k,x=22+i*gap,y=TRAY_Y+4-(sel?12:0);
         const sh=G.cardShake&&G.cardShake.k===k?Math.sin(G.cardShake.t*70)*6:0;
         ctx.save();ctx.translate(sh,0);
-        if(sel){ctx.save();ctx.shadowColor='#efbd45';ctx.shadowBlur=26*sx;rr(x,y,cw,chh,16,'#fcefc8',false);ctx.restore();}
+        if(sel){for(let k=3;k>=1;k--)rr(x-k*5,y-k*5,cw+k*10,chh+k*10,16+k*5,'rgba(239,189,69,.14)',false);rr(x,y,cw,chh,16,'#fcefc8',false);}
         else rr(x,y+4,cw,chh,16,'rgba(59,53,80,.10)',false);
         ctx.lineWidth = sel?5:3;ctx.strokeStyle=sel?'#efbd45':LINE;rr(x,y,cw,chh,16,sel?'#fff9e6':'#ffffff');
-        ctx.save();rrPath(x,y,cw,chh,16);ctx.clip();
         ctx.save();ctx.translate(x+cw/2,y+80);ctx.scale(ICON_S[k],ICON_S[k]);drawTrapIcon(k,null);ctx.restore();
-        ctx.restore();
         rr(x+12,y+chh-27,cw-24,22,11,'#fcefc8',false);drawCookie(x+28,y+chh-16,8,0);txt(String(d.cost),x+cw/2+10,y+chh-16,18,'#7a4416','center',false);
         const cd=G.cds[k],cdm=cdFor(k);
         if(G.cookies<d.cost){ctx.fillStyle='rgba(251,245,234,.72)';rrPath(x,y,cw,chh,16);ctx.fill();}
-        if(cd>0){ctx.save();rrPath(x,y,cw,chh,16);ctx.clip();ctx.fillStyle='rgba(59,53,80,.38)';ctx.fillRect(x,y,cw,chh*cd/cdm);ctx.restore();}
+        if(cd>0){const hh=Math.max(2,chh*cd/cdm);rr(x,y,cw,hh,Math.min(16,hh/2),'rgba(59,53,80,.38)',false);}
         ctx.restore();
         btns.push({x:x-4,y:TRAY_Y-16,w:cw+8,h:H-TRAY_Y+16,fn:()=>selectCard(k)});
       });
