@@ -76,24 +76,28 @@ html:not(.calm) .play-b{animation:breathe 2.6s ease-in-out infinite}
 html:not(.calm) .logo i{animation:hop 4.8s ease-in-out infinite;animation-delay:calc(var(--k)*.12s)}
 @keyframes hop{0%,12%,100%{transform:none}6%{transform:translateY(-.12em)}}
 
-/* ---------- home: eight doors ---------- */
+/* ---------- home: every game on one scrolling page, grouped by section ---------- */
 .home-top{display:flex;align-items:center;gap:12px;padding:14px 14px 0}
 .home-top .logo{flex:1;font-size:clamp(28px,6.4vw,52px)}
 .gear-w{display:flex;flex-direction:column;align-items:center;gap:2px}
 .gear-w small{font-size:11px;color:var(--soft);font-weight:700;letter-spacing:.02em}
 .round.gear{width:52px;height:52px;--c:var(--soft)}
 .round.gear svg{width:28px;height:28px}
-.doors{flex:1;min-height:0;display:grid;gap:clamp(12px,2.4vmin,22px);padding:clamp(12px,3vmin,26px);grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr)}
-@media (min-aspect-ratio:7/4){.doors{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}}
-@media (min-aspect-ratio:21/10) and (max-height:520px){.doors{grid-template-columns:repeat(8,1fr);grid-template-rows:1fr}}
-.door{--c:var(--coral);--c2:var(--coral2);border:0;border-radius:calc(var(--r) + 6px);background:var(--c2);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 45%,transparent),var(--lift);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4%;padding:6%;min-height:0;transition:transform .15s}
-.door:active{transform:translateY(4px) scale(.99)}
-.door .art{flex:1;min-height:0;width:100%;position:relative}
-.door .art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.door b{font-size:clamp(20px,4.4vmin,34px);font-weight:900;color:var(--ink)}
+@media (max-height:520px){.home-top{padding-top:8px}.home-top .logo{font-size:clamp(24px,6vh,34px)}}
+.menu{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+  padding:0 clamp(12px,3vw,26px) clamp(20px,5vh,40px)}
+.cat{--c:var(--coral);--c2:var(--coral2);width:calc(var(--cols,2)*var(--cell,110px) + (var(--cols,2) - 1)*var(--gap,12px));margin:0 auto 6px}
+.cat-h{position:sticky;top:0;z-index:2;margin:0;padding:10px 0 10px;background:var(--paper);display:flex}
+.cat-h::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--paper),transparent);pointer-events:none}
+.cat-pill{border:0;border-radius:999px;background:var(--c2);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--c) 45%,transparent),0 3px 0 rgba(59,53,80,.08);
+  display:flex;align-items:center;gap:12px;padding:5px clamp(16px,2.4vw,24px) 5px 12px;max-width:100%;transition:transform .12s}
+.cat-pill:active{transform:translateY(2px)}
+.cat-art{position:relative;flex:0 0 auto;width:clamp(54px,9vmin,72px);aspect-ratio:3/2}
+.cat-art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cat-pill b{font-size:clamp(19px,3.4vmin,28px);font-weight:900;color:var(--ink);line-height:1.1;text-align:left}
+.cat-tiles{display:grid;grid-template-columns:repeat(var(--cols,2),var(--cell,110px));gap:var(--gap,12px);padding:4px 0 10px}
 
-/* ---------- section: game tiles ---------- */
+/* ---------- game tiles ---------- */
 .tiles-w{flex:1;min-height:0;display:grid;place-items:center;padding:6px 14px 18px}
 .tiles{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;align-content:center}
 .tile{width:var(--cell);height:var(--cell);border:0;border-radius:var(--r);background:var(--card);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent),var(--lift);
@@ -829,15 +833,20 @@ function onDrag(ctx, el, { down, move, up }) {
 const plural2 = w => /[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|x|ch|sh)$/.test(w) ? w + 'es' : w + 's';
 /* Pointer position inside an element, in its own CSS pixels. */
 const localXY = (el, e) => { const r = el.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+/* Firefox on Android draws 2D canvases on the GPU, and on some phones that garbles single frames (a card's picture jumps or
+   fills wrongly for a moment). A canvas made with willReadFrequently is drawn on the CPU instead, which cannot do that, so
+   Firefox on Android gets those, at no more than 2x. ?canvas=soft or ?canvas=gpu in the address overrides the guess. */
+const SOFT_CANVAS = /[?&]canvas=soft\b/.test(location.search) || (!/[?&]canvas=gpu\b/.test(location.search) && /Android/.test(navigator.userAgent) && /Firefox\//.test(navigator.userAgent));
+const canvasOpts = o => SOFT_CANVAS ? { ...o, willReadFrequently: true } : o;
 /* A canvas that fills its parent at device resolution. onSize(w, h) runs on every resize. */
 function fillCanvas(ctx, parent, onSize, cls = '', opts, exact = false) {
-  const cv = h('canvas', { class: cls }), g = cv.getContext('2d', opts);
+  const cv = h('canvas', { class: cls }), g = cv.getContext('2d', canvasOpts(opts));
   parent.append(cv);
   let W = 0, H = 0, first = true;
   const size = () => {
     const r = parent.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), hh = Math.max(1, Math.round(r.height));
     if (w === W && hh === H) return;
-    const dpr = Math.min(exact ? 3 : 2, window.devicePixelRatio || 1);
+    const dpr = Math.min(exact && !SOFT_CANVAS ? 3 : 2, window.devicePixelRatio || 1);
     W = w; H = hh;
     if (exact) { const pw = Math.ceil(w * dpr), ph = Math.ceil(hh * dpr); cv.width = pw; cv.height = ph; cv.style.width = (pw / dpr) + 'px'; cv.style.height = (ph / dpr) + 'px'; }
     else { cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr); cv.style.width = w + 'px'; cv.style.height = hh + 'px'; }
@@ -3356,6 +3365,7 @@ game('action', 'Race Car', '🚗', (el, ctx) => {
    ===================================================================== */
 const app = $('#app');
 let cur = null, shown = null, started = false;
+let homeScroll = 0, homeFocus = '';   // where the home page was scrolled to, and the section of the game last opened from it
 
 /* Press and hold: the ring fills, and only a full hold counts. When the gate is off, a plain tap works. */
 function holdable(btn, ms, onDone, gated = () => true) {
@@ -4785,7 +4795,7 @@ game('action', 'Shoo, Burglars!', ICO.burglar, (el, app) => {
   const cv=h('canvas',{'aria-label':'Shoo, Burglars! game'});
   const rotEl=h('div',{class:'shoo-rot'},h('div',{class:'ph'}),h('div',{text:'Turn me sideways!'}));
   box.append(cv,rotEl);el.append(box);
-  const ctx=cv.getContext('2d');
+  const ctx=cv.getContext('2d',canvasOpts());
   let scale=1,dpr=1,sx=1,offX=0,offY=0,VX0=0,VY0=0,VX1=W,VY1=H,T=0,portrait=false,ready=false;
 
   // The canvas fills the whole box, so there are no dark bars: when the box is wider or taller than 16:9 the
@@ -4795,7 +4805,7 @@ game('action', 'Shoo, Burglars!', ICO.burglar, (el, app) => {
   // size really changes: resizing clears it, which would flash.
   function resize(){
     const bw=Math.max(1,box.clientWidth),bh=Math.max(1,box.clientHeight);
-    dpr=Math.min(window.devicePixelRatio||1,3);
+    dpr=Math.min(window.devicePixelRatio||1,SOFT_CANVAS?2:3);
     scale=Math.min(bw/W,bh/H);
     const pic=Math.max(1,Math.floor(W*scale*dpr));            // the 16:9 picture, in whole device pixels
     sx=pic/W;
@@ -5885,39 +5895,53 @@ function showSplash() {
   app.replaceChildren(h('section', { class: 'screen enter' }, h('div', { class: 'splash' }, logo(), play,
     h('p', { class: 'tip', text: 'Turn the sound up. Grown-ups: press and hold the cog on the next screen for settings.' }))));
 }
-function showHome() {
-  teardown(); setTheme(null); shown = 'home';
+/* The home page: every game, grouped under its section, on one page that scrolls. Tiles are sized to the width, so a phone
+   gets three across and a tablet or desktop gets five or six. A section's name stays pinned at the top while its games scroll past. */
+function showHome(focusSec) {
+  teardown(); setTheme(null); shown = focusSec || 'home';
+  cur = makeCtx();
   const gear = h('button', { class: 'round gear hold', 'aria-label': 'Settings for grown-ups (press and hold)' }, icon('gear'));
   holdable(gear, 2000, openSettings);
-  const doors = SECTIONS.map(sec => {
-    const d = h('button', { class: 'door', 'aria-label': sec.name, onclick: () => { Sound.tap(); go(sec.id); } }, h('span', { class: 'art' }, DOOR_ART[sec.id]()), h('b', { text: sec.name }));
-    d.style.setProperty('--c', sec.c); d.style.setProperty('--c2', sec.c2);
-    return d;
+  const cats = SECTIONS.map(sec => {
+    const pill = h('button', { class: 'cat-pill', onclick: () => { Sound.tap(); Voice.say(sec.say); } }, h('span', { class: 'cat-art' }, DOOR_ART[sec.id]()), h('b', { text: sec.name }));
+    const el = h('section', { class: 'cat', 'data-sec': sec.id, 'aria-label': sec.name }, h('h2', { class: 'cat-h' }, pill),
+      h('div', { class: 'cat-tiles' }, GAMES.filter(g => g.sec === sec.id).map(g =>
+        h('button', { class: 'tile', 'aria-label': g.title, onclick: () => { Sound.tap(); go(g.slug); } }, tileIcon(g.ic), h('b', { text: g.title })))));
+    el.style.setProperty('--c', sec.c); el.style.setProperty('--c2', sec.c2);
+    return el;
   });
+  const menu = h('nav', { class: 'menu', 'aria-label': 'Games' }, cats);
   app.replaceChildren(h('section', { class: 'screen enter' },
-    h('header', { class: 'home-top' }, logo(), h('div', { class: 'gear-w' }, gear, h('small', { text: 'hold' }))),
-    h('nav', { class: 'doors', 'aria-label': 'Sections' }, doors)));
+    h('header', { class: 'home-top' }, logo(), h('div', { class: 'gear-w' }, gear, h('small', { text: 'hold' }))), menu));
   UI.cap = null; UI.last = '';
+  const fit = () => {
+    const cs = getComputedStyle(menu), W = menu.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = menu.clientHeight;
+    if (W <= 0 || H <= 0) return;
+    /* The column count whose tile size is nearest the size we would like, with a penalty for each section that would leave one lonely tile on its last row. */
+    const gap = Math.round(clamp(Math.min(W, H) * .03, 10, 20)), want = clamp(Math.min(W, H) * .27, 104, 168), most = Math.max(2, Math.floor((W + gap) / (108 + gap)));
+    let best = null;
+    for (let cols = 2; cols <= most; cols++) {
+      const cell = Math.min(190, (W - gap * (cols - 1)) / cols);
+      const lone = SECTIONS.filter(sec => { const n = GAMES.filter(g => g.sec === sec.id).length; return n > cols && n % cols === 1; }).length;
+      const score = Math.abs(Math.log(cell / want)) + .15 * lone;
+      if (!best || score < best.score) best = { cols, cell, score };
+    }
+    menu.style.setProperty('--cols', best.cols); menu.style.setProperty('--gap', gap + 'px'); menu.style.setProperty('--cell', Math.floor(best.cell) + 'px');
+  };
+  fit();
+  const ro = new ResizeObserver(fit); ro.observe(menu); cur.onDestroy(() => ro.disconnect());
+  /* Back from a game lands where we were. Arriving cold (a link to a game or section) scrolls that section into view instead. */
+  const want = focusSec || (homeScroll > 0 ? '' : homeFocus), at = want && menu.querySelector(`[data-sec="${want}"]`);
+  if (at) menu.scrollTop = at.getBoundingClientRect().top - menu.getBoundingClientRect().top + menu.scrollTop - 4; else menu.scrollTop = homeScroll;
+  homeScroll = menu.scrollTop;
+  menu.addEventListener('scroll', () => { homeScroll = menu.scrollTop; }, { passive: true });
   if (started) Voice.say('What shall we play?');
-}
-function showSection(sec) {
-  teardown(); setTheme(sec); shown = sec.id;
-  cur = makeCtx();
-  const back = h('button', { class: 'round', 'aria-label': 'Home', onclick: () => { Sound.tap(); up(''); } }, icon('home'));
-  const cap = h('div', { class: 'cap', 'aria-live': 'polite' });
-  const rep = h('button', { class: 'round', 'aria-label': 'Say it again', onclick: () => { Sound.tap(); UI.repeat(); } }, icon('speaker'));
-  const tiles = h('div', { class: 'tiles' }, GAMES.filter(g => g.sec === sec.id).map(g =>
-    h('button', { class: 'tile', 'aria-label': g.title, onclick: () => { Sound.tap(); go(g.slug); } }, tileIcon(g.ic), h('b', { text: g.title }))));
-  app.replaceChildren(h('section', { class: 'screen enter' }, h('header', { class: 'bar' }, back, cap, rep), h('div', { class: 'tiles-w' }, tiles)));
-  UI.cap = cap;
-  fitGrid(cur, tiles, { max: 240, min: 92 });
-  UI.prompt(sec.name, sec.say + ' Pick a game.');
 }
 function showGame(g) {
   teardown();
-  const sec = SECTIONS.find(x => x.id === g.sec); setTheme(sec); shown = g.slug;
+  const sec = SECTIONS.find(x => x.id === g.sec); setTheme(sec); shown = g.slug; homeFocus = g.sec;
   const homeB = h('button', { class: 'round hold', 'aria-label': S.lock ? 'Back (press and hold)' : 'Back' }, icon('home'));
-  holdable(homeB, 1000, () => { Sound.tap(); up(g.sec); }, () => S.lock);
+  holdable(homeB, 1000, () => { Sound.tap(); up(''); }, () => S.lock);
   const cap = h('div', { class: 'cap', 'aria-live': 'polite' });
   const rep = h('button', { class: 'round', 'aria-label': 'Say it again', onclick: () => { Sound.tap(); UI.repeat(); } }, icon('speaker'));
   const stage = h('div', { class: 'stage' });
@@ -5936,7 +5960,7 @@ function route(force) {
   if (!started) { if (shown !== 'splash') showSplash(); return; }
   if (!force && k === shown) return;
   const sec = SECTIONS.find(x => x.id === k), g = GAMES.find(x => x.slug === k);
-  if (sec) showSection(sec); else if (g) showGame(g); else showHome();
+  if (g) showGame(g); else showHome(sec && sec.id);
 }
 function go(k) {
   try { history.pushState({ from: keyOf() }, '', '#' + k); } catch { location.hash = k; return; }
