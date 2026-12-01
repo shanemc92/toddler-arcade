@@ -5060,7 +5060,7 @@ game('action', 'Shoo, Burglars!', ICO.burglar, (el, ctx) => {
   const TRAPS = {
     marbles: { name: 'Marbles', say: 'Marbles! They will slip on them.', fx: 'spin' },
     banana: { name: 'Banana skin', say: 'A banana skin! Whoops!', fx: 'spin' },
-    cars: { name: 'Toy cars', say: 'Toy cars! Beep beep!', fx: 'spin' },
+    cars: { name: 'Toy car', say: 'A toy car! Beep beep!', fx: 'spin' },
     ice: { name: 'Slippery ice', say: 'Slippery ice! Wheee!', fx: 'spin' },
     paint: { name: 'Paint can', say: 'A paint can! Bonk!', fx: 'drop' },
     water: { name: 'Water bucket', say: 'A bucket of water! Splash!', fx: 'drop' },
@@ -5104,13 +5104,11 @@ game('action', 'Shoo, Burglars!', ICO.burglar, (el, ctx) => {
         g.fillStyle = 'rgba(255,255,255,.8)'; g.beginPath(); g.arc(mx * u - r * .3, my * u - r * .32, r * .3, 0, TAU); g.fill();
       }
     } else if (type === 'banana') {
-      shadow(0, u * .2, u * .42, u * .08);
-      g.save(); g.rotate(-.5); drawEmoji(g, '🍌', u * .66, -u * .12, 0); g.restore();
-      g.save(); g.rotate(.7); drawEmoji(g, '🍌', u * .5, u * .2, -u * .04); g.restore();
+      shadow(0, u * .24, u * .36, u * .08);
+      g.save(); g.rotate(-.25); drawEmoji(g, '🍌', u * .88, 0, -u * .02); g.restore();
     } else if (type === 'cars') {
-      shadow(0, u * .22, u * .44, u * .09);
-      g.save(); g.rotate(.35); drawEmoji(g, '🚗', u * .56, -u * .16, -u * .04); g.restore();
-      g.save(); g.rotate(-.5); drawEmoji(g, '🚙', u * .5, u * .2, u * .02); g.restore();
+      shadow(0, u * .27, u * .4, u * .09);
+      g.save(); g.rotate(.12); drawEmoji(g, '🚗', u * .88, 0, 0); g.restore();
     } else if (type === 'ice') {
       shadow(0, u * .06, u * .52, u * .26);
       g.fillStyle = 'rgba(196,232,252,.97)'; g.strokeStyle = '#8fc8ef'; g.lineWidth = lw;
