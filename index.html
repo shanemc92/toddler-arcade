@@ -25,7 +25,7 @@
 <style>
 :root{
   --paper:#fbf5ea; --paper2:#f3eadb; --ink:#3b3550; --soft:#7d7592; --card:#fff; --line:#e7dcc8;
-  --coral:#ef8b7f; --coral2:#fde3de; --blue:#6ea7da; --blue2:#ddedfa; --sun:#efbd45; --sun2:#fcefc8; --sage:#86c08f; --sage2:#e0f1e2; --lilac:#b49ddc; --lilac2:#ece5f8; --rose:#e88db4; --rose2:#fbe0ec; --teal:#5fbfbf; --teal2:#d8f1f0; --peach:#f2a35e; --peach2:#fde6d0;
+  --coral:#ef8b7f; --coral2:#fde3de; --blue:#6ea7da; --blue2:#ddedfa; --sun:#efbd45; --sun2:#fcefc8; --sage:#86c08f; --sage2:#e0f1e2; --lilac:#b49ddc; --lilac2:#ece5f8; --rose:#e88db4; --rose2:#fbe0ec; --teal:#5fbfbf; --teal2:#d8f1f0; --peach:#f2a35e; --peach2:#fde6d0; --sky:#78c3e6; --sky2:#d9f0fa;
   --c:var(--coral); --c2:var(--coral2);
   --ui:"Nunito","Quicksand","Varela Round","SF Pro Rounded",ui-rounded,"Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;
   --abc:"Andika","Century Gothic","Comic Neue","Comic Sans MS",ui-rounded,"Segoe UI",system-ui,sans-serif;
@@ -566,6 +566,42 @@ html:not(.calm) .tt-go.on{animation:breathe 1.6s ease-in-out infinite}
 .bp-modes{padding-top:8px}
 .pt-b i.bub{background:radial-gradient(circle at 35% 30%,#fff 0 11%,rgba(159,211,242,.55) 13%,rgba(129,190,235,.95) 100%);box-shadow:inset 0 0 0 2px rgba(110,167,218,.9)}
 .pt-b b.abc{font-size:20px;font-weight:800;color:var(--ink);line-height:1}
+/* Feelings: faces, and the games about them */
+.fe-big svg,.fe-face svg{width:100%;height:100%;display:block;overflow:visible}
+.show-fe .fe-big{width:min(26vh,44vw);height:min(26vh,44vw)}
+.show-fe .fe-big.sm{width:min(15vh,24vw);height:min(15vh,24vw)}
+.fe-sc{display:grid;place-items:center;gap:.4em;text-align:center}
+.fe-sc p{margin:0;max-width:30em;font-size:clamp(14px,2.6vh,21px);font-weight:800;line-height:1.25;color:var(--ink)}
+.fe-row{display:flex;align-items:center;justify-content:center;gap:.12em;font-size:min(13vh,21vw)}
+.fe-row .emo{line-height:1.2}
+.fe-row .face{width:min(14vh,22vw);height:min(14vh,22vw);margin-left:.2em;flex:0 0 auto;overflow:visible}
+.fe-card{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:var(--paper);padding:16px;overflow:auto}
+.fe-card-in{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.fe-face{width:min(34vh,56vw);height:min(34vh,56vw);flex:0 0 auto}
+.fe-side{display:flex;flex-direction:column;align-items:center;gap:14px}
+.fe-card h2{margin:0;font-size:clamp(26px,5.5vmin,42px);font-weight:900}
+.fe-ideas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.fe-idea{width:clamp(66px,13vmin,92px);height:clamp(66px,13vmin,92px);border-radius:50%;border:0;background:var(--card);box-shadow:var(--lift);display:grid;place-items:center;padding:0;font-size:clamp(32px,6.4vmin,46px);line-height:1;transition:transform .12s}
+.fe-idea:active{transform:translateY(3px) scale(.97)}
+.fe-idea svg{width:62%;height:62%}
+@media (orientation:landscape) and (max-height:560px){.fe-card-in{flex-direction:row;gap:28px}.fe-face{width:min(62vh,38vw);height:min(62vh,38vw)}}
+.bb.play-box{background:linear-gradient(180deg,#e0f1fb,#f5ecfa)}
+.bb-modes,.jar-bar{padding-top:8px}
+.jarbox{background:linear-gradient(180deg,#e6e0f5,#f7eef3)}
+.pt-b.jar-shake{font-size:26px}
+.cl-f{fill:var(--cc)}
+.cl-s{fill:var(--cs);stroke:var(--cs)}
+.gc{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.gc-sky{flex:1;min-height:0;width:100%;position:relative;border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#c9cfe4,#ebe5f4);box-shadow:var(--lift);display:grid;place-items:center}
+.gc-cloud{grid-area:1/1;width:min(86%,64vh);aspect-ratio:200/140;border:0;background:none;padding:0;transform-origin:50% 62%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.gc-in{width:100%;height:100%}
+.gc-in svg{width:100%;height:100%;overflow:visible;display:block}
+.gc-sun{grid-area:1/1;font-size:min(34vh,52vw);opacity:0;transition:opacity .7s}
+.gc-sun.on{opacity:1}
+.gc-btns{flex:0 0 auto;display:flex;gap:22px;justify-content:center}
+.gc-b{width:clamp(76px,15vmin,110px);height:clamp(76px,15vmin,110px);border-radius:50%;border:0;background:var(--card);box-shadow:var(--lift);display:grid;place-items:center;padding:0;font-size:clamp(38px,8vmin,60px);line-height:1;transition:transform .12s}
+.gc-b:active{transform:translateY(4px) scale(.96)}
+html.calm .gc-cloud{transition-duration:.12s}
 </style>
 </head>
 <body>
@@ -1077,13 +1113,14 @@ function makeCtx() {
 }
 
 /* =====================================================================
-   The eight sections and the games in them.
+   The nine sections and the games in them.
    ===================================================================== */
 const SECTIONS = [
   { id: 'letters', name: 'Letters', say: 'Letters!', c: 'var(--coral)', c2: 'var(--coral2)' },
   { id: 'numbers', name: 'Numbers', say: 'Numbers!', c: 'var(--blue)', c2: 'var(--blue2)' },
   { id: 'colours', name: 'Colours & shapes', say: 'Colours and shapes!', c: 'var(--sun)', c2: 'var(--sun2)' },
   { id: 'play', name: 'Play', say: 'Let’s play!', c: 'var(--sage)', c2: 'var(--sage2)' },
+  { id: 'feelings', name: 'Feelings', say: 'Feelings!', c: 'var(--sky)', c2: 'var(--sky2)' },
   { id: 'music', name: 'Music & sounds', say: 'Music and sounds!', c: 'var(--lilac)', c2: 'var(--lilac2)' },
   { id: 'action', name: 'Action', say: 'Action!', c: 'var(--rose)', c2: 'var(--rose2)' },
   { id: 'science', name: 'Science', say: 'Science!', c: 'var(--teal)', c2: 'var(--teal2)' },
@@ -6641,9 +6678,519 @@ game('numbers', 'Count the Cakes', '🧁', (el, ctx) => {
 });
 
 /* ---------- door art ---------- */
+/* =====================================================================
+   Feelings: faces to know, and what to do about them.
+   Each feeling is a face drawn here, so it looks the same on every device, and it keeps its own colour in every game (yellow is
+   happy, blue is sad, red is angry, purple is scared). Nothing is ever wrong: a tap that misses just gets the answer said again.
+   ===================================================================== */
+const FEEL = {
+  happy: { n: 'happy', col: '#f8d25a', ln: '#d9a52a' },
+  sad: { n: 'sad', col: '#93bfe9', ln: '#5f93c8' },
+  angry: { n: 'angry', col: '#ee8173', ln: '#cf5548' },
+  scared: { n: 'scared', col: '#b9a3e4', ln: '#8d72c4' },
+  surprised: { n: 'surprised', col: '#f7b564', ln: '#dc8a38' },
+  sleepy: { n: 'sleepy', col: '#98d4cf', ln: '#5db0aa' },
+  excited: { n: 'excited', col: '#f291bd', ln: '#d86a9d' },
+  silly: { n: 'silly', col: '#c3df76', ln: '#93b546' },
+  calm: { n: 'calm', col: '#a9d8b4', ln: '#6fb07d' },
+  loved: { n: 'loved', col: '#f6a8b3', ln: '#dc6f83' },
+  worried: { n: 'worried', col: '#dccaa2', ln: '#b4a06c' }
+};
+for (const [id, f] of Object.entries(FEEL)) f.id = id;
+const FACE_INK = '#3b3550', FACE_MOUTH = '#7a3b4f';
+/* One face, drawn in a 100 by 100 box. With head = false only the eyes, brows and mouth are drawn (the Grumpy Cloud wears them). */
+function faceG(id, head = true) {
+  const f = FEEL[id];
+  const ln = (d, o) => s('path', { d, fill: 'none', stroke: FACE_INK, 'stroke-width': 4.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...o });
+  const dot = (x, y, rx = 5.2, ry = 6.6) => [s('ellipse', { cx: x, cy: y, rx, ry, fill: FACE_INK }), s('circle', { cx: x - rx * .32, cy: y - ry * .34, r: rx * .36, fill: '#fff' })];
+  const wide = (x, y, px = 0, py = 0) => [s('circle', { cx: x, cy: y, r: 10.5, fill: '#fff', stroke: FACE_INK, 'stroke-width': 3 }), s('circle', { cx: x + px, cy: y + py, r: 4.2, fill: FACE_INK })];
+  const mouth = (d, ...inside) => [s('path', { d, fill: FACE_MOUTH }), ...inside, s('path', { d, fill: 'none', stroke: FACE_INK, 'stroke-width': 4, 'stroke-linejoin': 'round' })];
+  const cheeks = (a = .4, y = 61) => [23, 77].map(x => s('ellipse', { cx: x, cy: y, rx: 7, ry: 4.6, fill: '#ec6f7a', opacity: a }));
+  const drop = (x, y) => s('path', { d: `M${x} ${y} q-6.5 9 0 13.5 q6.5 -4.5 0 -13.5z`, fill: '#bfe6ff', stroke: '#6fb1e6', 'stroke-width': 1.8, 'stroke-linejoin': 'round' });
+  const heart = (x, y, k = 1, c = '#e63c60') => s('path', { d: `M${x} ${y + 8 * k} C${x - 14 * k} ${y - 2 * k} ${x - 8 * k} ${y - 12 * k} ${x} ${y - 5 * k} C${x + 8 * k} ${y - 12 * k} ${x + 14 * k} ${y - 2 * k} ${x} ${y + 8 * k}Z`, fill: c });
+  const star = (x, y, k = 1) => s('path', { d: `M${x} ${y - 9 * k} l${2.6 * k} ${6.4 * k} ${6.4 * k} ${2.6 * k} ${-6.4 * k} ${2.6 * k} ${-2.6 * k} ${6.4 * k} ${-2.6 * k} ${-6.4 * k} ${-6.4 * k} ${-2.6 * k} ${6.4 * k} ${-2.6 * k}z`, fill: '#ffd54a', stroke: '#e0a100', 'stroke-width': 1.2, 'stroke-linejoin': 'round' });
+  const tongue = (cx, cy, rx, ry) => s('ellipse', { cx, cy, rx, ry, fill: '#f0828e' });
+  const A = [];
+  if (head) A.push(s('circle', { cx: 50, cy: 50, r: 45, fill: f.col, stroke: f.ln, 'stroke-width': 3.5 }));
+  switch (id) {
+    case 'happy': A.push(dot(35, 43), dot(65, 43), cheeks(), mouth('M31 57 Q50 87 69 57Z', tongue(50, 68.5, 8, 3.6))); break;
+    case 'sad': A.push(dot(35, 46), dot(65, 46), ln('M25 38 L42 31'), ln('M75 38 L58 31'), ln('M37 73 Q50 62 63 73'), drop(29, 56)); break;
+    case 'angry': A.push(dot(36, 49, 4.8, 5.8), dot(64, 49, 4.8, 5.8), ln('M23 33 L45 44', { 'stroke-width': 5.6 }), ln('M77 33 L55 44', { 'stroke-width': 5.6 }), ln('M36 74 Q50 62 64 74')); break;
+    case 'scared': A.push(wide(35, 44, 0, 1.5), wide(65, 44, 0, 1.5), ln('M24 28 L43 22'), ln('M76 28 L57 22'), mouth('M38 67 Q50 58 62 67 Q50 84 38 67Z'), head && drop(81, 27)); break;
+    case 'surprised': A.push(wide(35, 44), wide(65, 44), ln('M25 29 Q35 20 45 28'), ln('M55 28 Q65 20 75 29'), s('ellipse', { cx: 50, cy: 70, rx: 7.5, ry: 10, fill: FACE_MOUTH, stroke: FACE_INK, 'stroke-width': 3.6 })); break;
+    case 'sleepy': A.push(ln('M26 45 Q35 53 44 45'), ln('M56 45 Q65 53 74 45'), s('ellipse', { cx: 50, cy: 68, rx: 4.6, ry: 5.8, fill: FACE_MOUTH }), cheeks(.3, 58),
+      ln('M58 25 h9 l-9 9.5 h9', { 'stroke-width': 3.4 }), ln('M72 17.5 h5.5 l-5.5 6 h5.5', { 'stroke-width': 3 })); break;
+    case 'excited': A.push(dot(35, 43, 5.6, 7.4), dot(65, 43, 5.6, 7.4), ln('M26 31 Q35 24 44 30', { 'stroke-width': 3.8 }), ln('M56 30 Q65 24 74 31', { 'stroke-width': 3.8 }), cheeks(.35, 57),
+      mouth('M27 57 Q50 95 73 57Z', tongue(50, 72, 9.5, 4.4)), head && star(11, 15, .95), head && star(90, 17, .7)); break;
+    case 'silly': A.push(dot(35, 43, 6, 7.6), ln('M56 47 Q65 39 74 47'), ln('M26 30 Q35 24 44 29', { 'stroke-width': 3.8 }), ln('M30 60 Q50 74 70 60'),
+      s('path', { d: 'M43 65.5 v9.5 a7 7 0 0 0 14 0 v-9.5', fill: '#f0828e', stroke: FACE_INK, 'stroke-width': 3.2, 'stroke-linejoin': 'round' }), ln('M50 69 v6', { stroke: '#c9505f', 'stroke-width': 2.2 })); break;
+    case 'calm': A.push(ln('M26 47 Q35 39 44 47'), ln('M56 47 Q65 39 74 47'), ln('M39 62 Q50 70 61 62'), cheeks(.3, 58)); break;
+    case 'loved': A.push(heart(35, 44), heart(65, 44), ln('M36 63 Q50 77 64 63'), cheeks(.45, 61), head && heart(9, 15, .6, '#f06a86'), head && heart(91, 12, .5, '#f06a86')); break;
+    case 'worried': A.push(dot(36, 47), dot(64, 47), ln('M25 37 Q33 28 43 32'), ln('M75 37 Q67 28 57 32'), ln('M36 70 q4.5 -5 9 0 t9 0 t9 0'), head && drop(80, 28)); break;
+  }
+  return s('g', null, A);
+}
+const feelA = id => /^[aeiou]/.test(FEEL[id].n) ? 'an' : 'a';   // "a happy face", "an angry face"
+const faceSvg = (id, label) => s('svg', { viewBox: '0 0 100 100', class: 'face', ...(label ? { role: 'img', 'aria-label': FEEL[id].n + ' face' } : { 'aria-hidden': 'true' }) }, faceG(id));
+/* A phone fits few faces, so the set grows with the "answers to pick from" setting. */
+const feelPool = () => S.choices >= 4 ? Object.keys(FEEL) : S.choices === 3 ? ['happy', 'sad', 'angry', 'scared', 'surprised', 'sleepy', 'excited', 'silly'] : ['happy', 'sad', 'angry', 'scared', 'surprised', 'sleepy'];
+/* Faces that are easy to mix up are not put side by side (unless there is no choice). */
+const FEEL_NEAR = [['sad', 'worried'], ['worried', 'scared'], ['scared', 'surprised'], ['surprised', 'excited'], ['excited', 'happy'], ['excited', 'silly'], ['happy', 'silly'], ['happy', 'calm'], ['happy', 'loved'], ['calm', 'sleepy']];
+const feelNear = (a, b) => FEEL_NEAR.some(([x, y]) => (x === a && y === b) || (x === b && y === a));
+function otherFeels(id, pool, k) {
+  const far = pool.filter(x => x !== id && !feelNear(id, x)), close = pool.filter(x => x !== id && feelNear(id, x));
+  return [...sample(far, k), ...sample(close, Math.max(0, k - far.length))].slice(0, k);
+}
+const FEEL_SAY = {
+  happy: 'You feel happy! That is lovely. Can you tell a grown-up what made you happy?',
+  sad: 'You feel sad. It is okay to feel sad. Everybody feels sad sometimes.',
+  angry: 'You feel angry. It is okay to feel angry. Angry is a big feeling, and it can come out in safe ways.',
+  scared: 'You feel scared. It is okay to feel scared. A grown-up can help you feel safe.',
+  surprised: 'You feel surprised! Wow! Something new happened.',
+  sleepy: 'You feel sleepy. Your body is tired and needs a rest.',
+  excited: 'You feel excited! Your body is full of wiggles.',
+  silly: 'You feel silly! Time for a giggle.',
+  calm: 'You feel calm. Nice and peaceful.',
+  loved: 'You feel loved. You are very, very special.',
+  worried: 'You feel worried. It is okay to feel worried. A grown-up can help.'
+};
+/* Things that help, and what to do when one is picked. f is the feeling it helps most (for "that helps when we feel...") */
+const pillowSvg = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('path', { d: 'M14 26 Q50 14 86 26 Q94 50 86 74 Q50 86 14 74 Q6 50 14 26Z', fill: '#bcd9f3', stroke: '#7ea9d2', 'stroke-width': 4, 'stroke-linejoin': 'round' }),
+  s('path', { d: 'M26 38 Q50 31 74 38', fill: 'none', stroke: '#fff', 'stroke-width': 4, 'stroke-linecap': 'round', opacity: .85 }), [[14, 26], [86, 26], [14, 74], [86, 74]].map(([x, y]) => s('circle', { cx: x, cy: y, r: 3.2, fill: '#7ea9d2' })));
+const HELP = {
+  cuddle: { e: '🤗', n: 'a cuddle', f: 'sad', say: 'Here comes a big, big cuddle. Squeeze, squeeze!', fx: ['💗', '🤗'] },
+  teddy: { e: '🧸', n: 'a teddy hug', f: 'scared', say: 'Hold your teddy tight. Teddy is right here with you.', fx: ['🧸', '💗'] },
+  hand: { e: '🤝', n: 'holding a hand', f: 'scared', say: 'Hold a hand tight. You are not on your own.', fx: ['💗'] },
+  tell: { e: '🗣️', n: 'telling a grown-up', f: 'worried', say: 'Tell a grown-up how you feel. They want to help.', fx: ['💬', '💗'] },
+  breathe: { e: '🌬️', n: 'slow breaths', f: 'angry', say: 'Let’s take three slow breaths.', fx: ['💨'] },
+  pillow: { svg: pillowSvg, n: 'squeezing a pillow', f: 'angry', say: 'Squeeze a pillow as tight as you can. Squeeze, squeeze, squeeze!', fx: ['💥'] },
+  stomp: { e: '👣', n: 'stomping your feet', f: 'angry', say: 'Stomp, stomp, stomp! Let the big feeling out!', fx: ['💥'] },
+  count: { e: '🔢', n: 'counting to ten', f: 'angry', say: 'Count slowly to ten. One, two, three, four, five, six, seven, eight, nine, ten.', fx: ['🔢'] },
+  rest: { e: '🛏️', n: 'a rest', f: 'sleepy', say: 'Time for a little rest. Close your eyes and breathe slowly.', fx: ['💤'] },
+  story: { e: '📖', n: 'a quiet story', f: 'sleepy', say: 'Let’s share a quiet story together.', fx: ['📖', '💤'] },
+  dance: { e: '💃', n: 'jumping and wiggling', f: 'excited', say: 'Jump and wiggle! Shake it all out!', fx: ['🎵', '✨'] },
+  love: { e: '💗', n: 'saying I love you', f: 'loved', say: 'Say it out loud: I love you!', fx: ['💗', '💕'] }
+};
+const helpIcon = k => HELP[k].svg ? HELP[k].svg() : emo(HELP[k].e);
+const FEEL_IDEAS = { happy: ['tell', 'dance'], sad: ['cuddle', 'teddy', 'tell'], angry: ['breathe', 'stomp', 'tell'], scared: ['cuddle', 'hand', 'tell'], surprised: ['tell', 'breathe'], sleepy: ['rest', 'cuddle', 'story'],
+  excited: ['dance', 'breathe'], silly: ['dance', 'cuddle'], calm: ['breathe', 'story'], loved: ['love', 'cuddle'], worried: ['tell', 'breathe', 'cuddle'] };
+
+/* A few small pictures drift up from something. Calm mode skips them. */
+function feelBits(from, list, n = 6) {
+  if (calmNow() || !from || !from.getBoundingClientRect) return;
+  const r = from.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  for (let i = 0; i < n; i++) {
+    const f = h('span', { class: 'floaty emo', text: pick(list), 'aria-hidden': 'true' });
+    f.style.left = cx + 'px'; f.style.top = cy + 'px'; document.body.append(f);
+    const a = -Math.PI / 2 + (Math.random() - .5) * 2.2, d = 60 + Math.random() * 110;
+    f.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { opacity: 1, offset: .2 }, { transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d}px)) scale(1)`, opacity: 0 }],
+      { duration: 1300 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)' }).finished.then(() => f.remove(), () => f.remove());
+  }
+}
+/* Slow breaths with a picture: it swells while we breathe in and shrinks while we breathe out. Resolves true when all are done,
+   false if the game was left or on() went false first. These are slow on purpose, so calm mode does not shorten them. */
+async function breatheWith(ctx, el, count = 3, on = () => true, { inMs = 3800, outMs = 4800, big = 1.28 } = {}) {
+  for (let i = 0; i < count; i++) {
+    if (!ctx.alive || !on()) return false;
+    UI.say(i === 0 ? 'Breathe in, nice and slow.' : 'In.');
+    Sound.tone(196, inMs / 1000, 'sine', .04, { slide: 98, attack: inMs / 1000 * .85 });
+    el.animate([{ transform: 'scale(1)' }, { transform: `scale(${big})` }], { duration: inMs, easing: 'ease-in-out', fill: 'forwards' });
+    await ctx.wait(inMs);
+    if (!ctx.alive || !on()) return false;
+    UI.say(i === 0 ? 'Now breathe out, slowly.' : 'Out.');
+    Sound.tone(294, outMs / 1000, 'sine', .04, { slide: -98, attack: .2 });
+    el.animate([{ transform: `scale(${big})` }, { transform: 'scale(1)' }], { duration: outMs, easing: 'ease-in-out', fill: 'forwards' });
+    await ctx.wait(outMs);
+  }
+  el.getAnimations().forEach(a => a.cancel());
+  return ctx.alive && on();
+}
+
+/* ---------- Feeling Faces: find the face that feels sad ---------- */
+ICO.faces = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('g', { transform: 'translate(2 8) scale(.64)' }, faceG('happy')), s('g', { transform: 'translate(36 34) scale(.64)' }, faceG('sad')));
+game('feelings', 'Feeling Faces', ICO.faces, (el, ctx) => {
+  const pool = feelPool(), next = makeDeck(pool);
+  let n = 0;
+  quiz(el, ctx, {
+    round() {
+      const id = next(), f = FEEL[id], ids = [id, ...otherFeels(id, pool, Math.max(1, S.choices - 1))];
+      return {
+        prompt: [`Find the ${f.n} face`, `Can you find the ${f.n} face?`],
+        options: shuffle(ids).map(x => ({ value: x, node: faceSvg(x), label: FEEL[x].n + ' face', fe: FEEL[x] })),
+        answer: id,
+        right: () => ++n % 2 ? [`${praise()} That face feels ${f.n}.`, `Can you make ${feelA(id)} ${f.n} face?`, { gap: 2600 }] : `${praise()} That face feels ${f.n}.`,
+        wrong: o => `That face feels ${o.fe.n}. Can you find the face that feels ${f.n}?`
+      };
+    }
+  });
+});
+
+/* ---------- How Do I Feel?: pick the face that is most like you, and try something that helps ---------- */
+ICO.loved = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, faceG('loved'));
+game('feelings', 'How Do I Feel?', ICO.loved, (el, ctx) => {
+  const pool = feelPool(), opts = h('div', { class: 'opts' }), area = h('div', { class: 'q-area' }, opts);
+  el.append(h('div', { class: 'quiz' }, area));
+  opts.append(...pool.map(id => h('button', { class: 'opt', 'aria-label': FEEL[id].n, onclick: () => choose(id) }, faceSvg(id))));
+  const refit = fitGrid(ctx, opts); refit();
+  if (!calmNow()) [...opts.children].forEach((b, i) => fx(b, POP, 360, { delay: i * 50, fill: 'backwards' }));
+  let card = null, token = 0;
+  const close = () => { token++; if (card) { card.remove(); card = null; } };
+  const CALMER = { sad: 'calm', angry: 'calm', scared: 'calm', worried: 'calm', excited: 'happy', surprised: 'happy' };
+  function choose(id) {
+    if (card) return;
+    const f = FEEL[id], my = ++token, on = () => my === token && !!card, ideas = FEEL_IDEAS[id];
+    let busy = false, now = id;
+    const faceW = h('div', { class: 'fe-face' }, faceSvg(id, true)), head = h('h2', { text: `I feel ${f.n}` });
+    const morph = to => { now = to; faceW.replaceChildren(faceSvg(to, true)); fx(faceW, POP, 420); };
+    async function idea(k) {
+      if (busy || !on()) return;
+      busy = true; const hp = HELP[k];
+      Sound.tap(); feelBits(faceW, hp.fx);
+      if (k === 'breathe') { if (!await breatheWith(ctx, faceW, 3, on)) { busy = false; return; } }
+      else {
+        if (k === 'stomp') [0, 1, 2].forEach(i => ctx.timeout(() => { Sound.kick(); faceW.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(8px) scale(1.06)' }, { transform: 'translateY(0)' }], { duration: 300 }); }, 500 + i * 650));
+        else if (k === 'dance') faceW.animate([{ transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(-14px) rotate(-8deg)' }, { transform: 'translateY(0) rotate(0)' }, { transform: 'translateY(-14px) rotate(8deg)' }, { transform: 'translateY(0) rotate(0)' }], { duration: 1500, iterations: 2 });
+        else faceW.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 900 });
+        await UI.say(hp.say);
+        if (k === 'stomp') await ctx.wait(1500);
+        if (!on()) { busy = false; return; }
+      }
+      if (CALMER[now] && CALMER[id] && now === id) { morph(CALMER[id]); head.textContent = 'That helped'; Sound.chime(); UI.say('That helped. You feel a bit better.'); }
+      busy = false;
+    }
+    const idBtns = ideas.map(k => h('button', { class: 'fe-idea', 'aria-label': HELP[k].n, onclick: () => idea(k) }, helpIcon(k)));
+    const again = h('button', { class: 'big-btn', onclick: () => { Sound.tap(); close(); UI.prompt('How do you feel?', 'Tap another face.'); } }, icon('again'), 'Again');
+    card = h('div', { class: 'fe-card' }, h('div', { class: 'fe-card-in' }, faceW, h('div', { class: 'fe-side' }, head, h('div', { class: 'fe-ideas' }, idBtns), again)));
+    UI.stage.append(card);
+    fx(faceW, POP, 520); Sound.tap();
+    UI.prompt(`I feel ${f.n}`, `${FEEL_SAY[id]} Tap one to try it.`);
+  }
+  ctx.onDestroy(close);
+  UI.prompt('How do you feel?', 'How do you feel today? Tap the face that is most like you.');
+});
+
+/* ---------- What Happened?: how would they feel? ---------- */
+ICO.surprised = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, faceG('surprised'));
+/* [who, what, the feeling, what happened, the name to ask about] */
+const SCENES = [
+  ['🐰', '🛝', 'happy', 'The bunny is playing on the slide.', 'the bunny'], ['🐶', '🦴', 'happy', 'The puppy got a big, tasty bone.', 'the puppy'], ['🐥', '☀️', 'happy', 'The chick is playing in the sunshine.', 'the chick'],
+  ['🐻', '🎈', 'sad', 'The bear’s balloon floated away.', 'the bear'], ['🦊', '🍦', 'sad', 'The fox dropped his ice cream.', 'the fox'], ['🐱', '🧸', 'sad', 'The kitten lost her teddy.', 'the kitten'], ['🐰', '👋', 'sad', 'The bunny’s friend had to go home.', 'the bunny'],
+  ['🐷', '🧸', 'angry', 'Someone grabbed the piggy’s toy.', 'the piggy'], ['🐯', '🧱', 'angry', 'Someone knocked down the tiger’s tower.', 'the tiger'], ['🐵', '🍌', 'angry', 'Someone took the monkey’s banana.', 'the monkey'],
+  ['🐰', '⛈️', 'scared', 'There is a big, loud thunderstorm.', 'the bunny'], ['🐱', '🐕', 'scared', 'A big dog barked right at the kitten.', 'the kitten'], ['🐻', '🌑', 'scared', 'It is dark, and the bear hears a funny noise.', 'the bear'],
+  ['🐸', '🎁', 'surprised', 'The frog opened a box, and a toy jumped out!', 'the frog'], ['🐼', '🎉', 'surprised', 'Everybody jumped out and shouted “Surprise!”', 'the panda'],
+  ['🐻', '🛏️', 'sleepy', 'It is bedtime, and the bear has played all day.', 'the bear'], ['🐥', '🌙', 'sleepy', 'The duckling is yawning and rubbing her eyes.', 'the duckling'],
+  ['🦁', '🎂', 'excited', 'The lion is going to a birthday party!', 'the lion'], ['🐘', '🏖️', 'excited', 'The elephant is going to the beach today!', 'the elephant'], ['🐸', '🚌', 'excited', 'The frog is going on a trip on the big bus!', 'the frog'],
+  ['🐵', '🤪', 'silly', 'The monkey is pulling funny faces and giggling.', 'the monkey'],
+  ['🐱', '📖', 'calm', 'The kitten is snuggled up, listening to a quiet story.', 'the kitten'], ['🐢', '🌊', 'calm', 'The turtle is floating slowly in the warm water.', 'the turtle'],
+  ['🐰', '🤗', 'loved', 'The bunny got a big cuddle and a kiss goodnight.', 'the bunny'], ['🐻', '❤️', 'loved', 'All the bear’s friends said “We love you!”', 'the bear'],
+  ['🐥', '🏫', 'worried', 'It is the duckling’s first day at a new school.', 'the duckling'], ['🐷', '🌧️', 'worried', 'The piggy’s friend has not come back yet, and it is getting late.', 'the piggy']
+];
+game('feelings', 'What Happened?', ICO.surprised, (el, ctx) => {
+  const pool = feelPool(), next = makeDeck(SCENES.filter(c => pool.includes(c[2])));
+  let row = null;
+  quiz(el, ctx, {
+    showClass: 'show-fe',
+    round(show) {
+      const [who, what, id, line, nm] = next(), f = FEEL[id], ids = [id, ...otherFeels(id, pool, Math.max(1, S.choices - 1))];
+      row = h('div', { class: 'fe-row' }, emo(who), emo(what));
+      show.append(h('div', { class: 'fe-sc' }, row, h('p', { text: line })));
+      return {
+        prompt: [`How does ${nm} feel?`, `${line} How does ${nm} feel?`],
+        options: shuffle(ids).map(x => ({ value: x, node: faceSvg(x), label: FEEL[x].n + ' face', fe: FEEL[x] })),
+        answer: id,
+        right: () => `${praise()} ${capFirst(nm)} feels ${f.n}.`,
+        wrong: () => `Have another look. ${line} How does ${nm} feel?`
+      };
+    },
+    onRight(o) { if (row) { const fc = faceSvg(o.value); row.append(fc); fx(fc, POP, 500); } }
+  });
+});
+
+/* ---------- What Helps?: something to do about a feeling ---------- */
+ICO.worried = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('g', { transform: 'translate(0 8) scale(.86)' }, faceG('sad')), s('path', { d: 'M78 6 C64 -4 62 16 78 28 C94 16 92 -4 78 6Z', fill: '#e8567a' }));
+const HELPS = {
+  sad: { yes: ['cuddle', 'teddy', 'tell', 'hand'], no: ['stomp', 'dance', 'count'] },
+  angry: { yes: ['breathe', 'pillow', 'stomp', 'count'], no: ['rest', 'story', 'hand'] },
+  scared: { yes: ['cuddle', 'hand', 'tell', 'teddy'], no: ['stomp', 'dance', 'count'] },
+  sleepy: { yes: ['rest', 'cuddle', 'story', 'teddy'], no: ['stomp', 'dance', 'count'] },
+  excited: { yes: ['dance', 'breathe'], no: ['rest', 'story', 'teddy'] },
+  worried: { yes: ['tell', 'breathe', 'cuddle', 'hand'], no: ['stomp', 'dance', 'count'] }
+};
+game('feelings', 'What Helps?', ICO.worried, (el, ctx) => {
+  const ids = S.choices >= 4 ? ['sad', 'angry', 'scared', 'sleepy', 'excited', 'worried'] : S.choices === 3 ? ['sad', 'angry', 'scared', 'sleepy', 'excited'] : ['sad', 'angry', 'scared', 'sleepy'], next = makeDeck(ids);
+  let face = null, hold = null;
+  quiz(el, ctx, {
+    showClass: 'show-fe',
+    round(show) {
+      const id = next(), f = FEEL[id], H = HELPS[id], right = pick(H.yes), picks = [right, ...sample(H.no, Math.max(1, S.choices - 1))];
+      hold = h('div', { class: 'fe-big' }, faceSvg(id, true)); show.append(hold);
+      return {
+        prompt: [`Feeling ${f.n}. What can help?`, `When we feel ${f.n}, what can help?`],
+        options: shuffle(picks).map(k => ({ value: k, node: helpIcon(k), label: HELP[k].n, hp: HELP[k] })),
+        answer: right,
+        right: () => `${praise()} ${capFirst(HELP[right].n)} can help when we feel ${f.n}.`,
+        wrong: o => `${capFirst(o.hp.n)} can help when we feel ${FEEL[o.hp.f].n}. What can help when we feel ${f.n}?`
+      };
+    },
+    onRight() { if (hold) { hold.replaceChildren(faceSvg('calm', true)); fx(hold, POP, 520); } }
+  });
+});
+
+/* ---------- Kind Friends: how can we help? ---------- */
+const KIND = {
+  hug: { e: '🤗', n: 'a hug', say: w => `give ${w} a hug` },
+  share: { e: '🧸', n: 'share your toys', say: w => `share with ${w}` },
+  play: { e: '👋', n: 'ask to play', say: w => `ask ${w} to play` },
+  look: { e: '🔍', n: 'help look', say: w => `help ${w} look for it` },
+  build: { e: '🧱', n: 'build it again', say: w => `help ${w} build it again` },
+  hand: { e: '🤝', n: 'hold a hand', say: w => `hold ${w}’s hand` },
+  ask: { e: '💬', n: 'ask if they are okay', say: w => `ask ${w} if they are okay` }
+};
+/* [who, how they feel, what happened, the name to ask about, the kind thing to do] */
+const KIND_SCENES = [
+  ['🐰', 'sad', 'The bunny is crying.', 'the bunny', 'hug'], ['🐨', 'sad', 'The koala is feeling sad today.', 'the koala', 'hug'],
+  ['🐻', 'sad', 'The bear fell over and hurt his knee.', 'the bear', 'ask'], ['🐹', 'sad', 'The hamster bumped her head.', 'the hamster', 'ask'],
+  ['🐱', 'sad', 'The kitten has no toys to play with.', 'the kitten', 'share'], ['🐸', 'sad', 'The frog has nothing to play with.', 'the frog', 'share'],
+  ['🐶', 'sad', 'The puppy is all on his own. Nobody is playing with him.', 'the puppy', 'play'], ['🐷', 'sad', 'The piggy’s tower fell down.', 'the piggy', 'build'],
+  ['🐥', 'worried', 'The chick cannot find her ball.', 'the chick', 'look'], ['🦊', 'scared', 'The fox is scared of the dark.', 'the fox', 'hand']
+];
+ICO.kind = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('g', { transform: 'translate(0 20) scale(.6)' }, faceG('happy')), s('g', { transform: 'translate(40 20) scale(.6)' }, faceG('loved')),
+  s('path', { d: 'M50 12 C38 4 34 20 50 30 C66 20 62 4 50 12Z', fill: '#e8567a' }));
+game('feelings', 'Kind Friends', ICO.kind, (el, ctx) => {
+  const next = makeDeck(KIND_SCENES);
+  let fc = null;
+  quiz(el, ctx, {
+    showClass: 'show-fe',
+    round(show) {
+      const [who, feel, line, nm, act] = next(), others = sample(Object.keys(KIND).filter(k => k !== act), Math.max(1, S.choices - 1));
+      fc = h('div', { class: 'fe-big sm' }, faceSvg(feel, true));
+      show.append(h('div', { class: 'fe-sc' }, h('div', { class: 'fe-row' }, emo(who), fc), h('p', { text: line })));
+      return {
+        prompt: [`How can we help ${nm}?`, `${line} How can we help ${nm}?`],
+        options: shuffle([act, ...others]).map(k => ({ value: k, node: emo(KIND[k].e), label: KIND[k].n })),
+        answer: act,
+        right: () => `${praise()} A kind friend can ${KIND[act].say(nm)}.`,
+        wrong: () => `That is kind, but ${nm} needs something else. ${line} How can we help?`
+      };
+    },
+    onRight() { if (fc) { fc.replaceChildren(faceSvg('happy', true)); fx(fc, POP, 520); } }
+  });
+});
+
+/* ---------- Balloon Breaths: five slow breaths, with a balloon or with a flower and a candle ---------- */
+ICO.balloon = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('path', { d: 'M50 77 q-8 5 0 11 q8 5 0 10', fill: 'none', stroke: '#9b93ad', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+  s('ellipse', { cx: 50, cy: 38, rx: 28, ry: 33, fill: '#ef8b7f' }), s('path', { d: 'M44 69 h12 l-6 9z', fill: '#e07468' }), s('ellipse', { cx: 40, cy: 26, rx: 6, ry: 10, fill: '#fff', opacity: .55, transform: 'rotate(-20 40 26)' }));
+game('feelings', 'Balloon Breaths', ICO.balloon, (el, ctx) => {
+  const box = h('div', { class: 'play-box bb' }), bar = h('div', { class: 'pt bb-modes' }), trail = makeTrail(5);
+  el.append(box, bar, trail.el);
+  const C = fillCanvas(ctx, box, () => {}), g = C.g;
+  const IN = 4000, OUT = 5000, HUES = [350, 205, 45, 140, 280];   // ms to breathe in and out, and a colour for each balloon
+  let mode = 'balloon', phase = 'intro', pt = 0, breaths = 0, t = 0, over = false;
+  const ease = k => .5 - .5 * Math.cos(Math.PI * clamp(k, 0, 1));
+  const MODES = [['balloon', 'Balloon', emo('🎈'), 'The balloon. Breathe in to fill it up.'], ['flower', 'Flower and candle', emo('🌸'), 'Smell the flower, then blow out the candle.']];
+  const btns = MODES.map(([m, lab, ic, say]) => h('button', { class: 'pt-b' + (m === mode ? ' on' : ''), 'aria-label': lab, 'aria-pressed': m === mode ? 'true' : 'false', onclick: e => {
+    Sound.tap(); if (m === mode) return;
+    mode = m; btns.forEach(b => { const on = b === e.currentTarget; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); UI.say(say);
+  } }, ic));
+  bar.append(...btns);
+  function begin(p) {
+    phase = p; pt = 0;
+    const fl = mode === 'flower', first = breaths === 0;
+    if (p === 'in') {
+      UI.prompt(fl ? 'Smell the flower' : 'Breathe in', first ? (fl ? 'Smell the flower. Breathe in, nice and slow.' : 'Breathe in, nice and slow.') : (fl ? 'Smell the flower.' : 'In.'));
+      Sound.tone(196, IN / 1000, 'sine', .04, { slide: 98, attack: IN / 1000 * .85 });
+    } else {
+      UI.prompt(fl ? 'Blow the candle' : 'Breathe out', first ? (fl ? 'Now blow the candle. Breathe out, slowly.' : 'Now breathe out, slowly.') : (fl ? 'Blow the candle.' : 'Out.'));
+      Sound.tone(294, OUT / 1000, 'sine', .04, { slide: -98, attack: .2 });
+    }
+  }
+  function balloon(W, H, u, e) {
+    const hue = HUES[breaths % HUES.length], r = u * (.14 + .17 * e), cx = W / 2 + Math.sin(t * .9) * u * .012, cy = H * .48 - e * u * .02, bot = cy + r * 1.2;
+    g.strokeStyle = 'rgba(120,110,150,.7)'; g.lineWidth = Math.max(2, u * .007); g.lineCap = 'round'; g.beginPath(); g.moveTo(cx, bot + r * .12);
+    for (let i = 1; i <= 8; i++) g.lineTo(cx + Math.sin(t * 1.5 + i * .8) * u * .006 * i, bot + r * .12 + i * u * .05);
+    g.stroke();
+    const gr = g.createRadialGradient(cx - r * .35, cy - r * .45, r * .1, cx, cy, r * 1.3);
+    gr.addColorStop(0, `hsl(${hue},85%,84%)`); gr.addColorStop(1, `hsl(${hue},72%,62%)`);
+    g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, r, r * 1.2, 0, 0, TAU); g.fill();
+    g.fillStyle = `hsl(${hue},68%,56%)`; g.beginPath(); g.moveTo(cx - r * .1, bot - 1); g.lineTo(cx + r * .1, bot - 1); g.lineTo(cx, bot + r * .16); g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.ellipse(cx - r * .4, cy - r * .5, r * .17, r * .3, -.5, 0, TAU); g.fill();
+  }
+  function flowerCandle(W, H, u, e) {
+    const fx0 = W * .3, fy0 = H * .5, R = u * (.15 + .05 * e);
+    g.strokeStyle = '#7fbf86'; g.lineWidth = Math.max(4, u * .02); g.lineCap = 'round'; g.beginPath(); g.moveTo(fx0, fy0 + R * .4); g.quadraticCurveTo(fx0 + R * .25, fy0 + (H - fy0) * .55, fx0 - R * .1, H + 6); g.stroke();
+    g.fillStyle = '#86c08f'; g.beginPath(); g.ellipse(fx0 + R * .42, fy0 + (H - fy0) * .5, R * .34, R * .14, -.5, 0, TAU); g.fill();
+    for (let i = 0; i < 6; i++) { const a = i / 6 * TAU + t * .05; g.fillStyle = i % 2 ? '#f5a3c5' : '#f48fb6'; g.beginPath(); g.arc(fx0 + Math.cos(a) * R * .56, fy0 + Math.sin(a) * R * .56, R * .38, 0, TAU); g.fill(); }
+    g.fillStyle = '#f6c945'; g.beginPath(); g.arc(fx0, fy0, R * .32, 0, TAU); g.fill();
+    if (phase === 'in' && !calmNow()) for (let i = 0; i < 6; i++) { const k = (pt / IN * 1.2 + i / 6) % 1, a = i * 1.7 + 1; g.fillStyle = `rgba(244,143,182,${.55 * Math.sin(k * Math.PI)})`; g.beginPath(); g.arc(fx0 + Math.cos(a) * R * (2 - 1.3 * k), fy0 + Math.sin(a) * R * (2 - 1.3 * k) * .8, Math.max(2, u * .012), 0, TAU); g.fill(); }
+    const cx2 = W * .73, base = H * .86, cw = u * .1, ch = u * .34, top = base - ch;
+    g.fillStyle = '#fdf3dc'; rrect(g, cx2 - cw / 2, top, cw, ch, cw * .18); g.fill();
+    g.fillStyle = '#f3c9b0'; g.fillRect(cx2 - cw / 2, top + ch * .3, cw, ch * .09); g.fillRect(cx2 - cw / 2, top + ch * .6, cw, ch * .09);
+    g.strokeStyle = '#6f5a49'; g.lineWidth = Math.max(2, u * .008); g.beginPath(); g.moveTo(cx2, top); g.lineTo(cx2, top - u * .02); g.stroke();
+    const fs = phase === 'in' ? .25 + .75 * ease(pt / 800) : phase === 'out' ? 1 - .75 * ease(pt / OUT) : phase === 'rest' ? .25 : 1;
+    const lean = phase === 'out' ? -.6 * Math.min(1, pt / 500) : 0, fh = u * .13, fw = u * .045;
+    g.save(); g.translate(cx2, top - u * .02); g.rotate(lean + Math.sin(t * 13) * .05); g.scale(fs, fs);
+    g.fillStyle = '#ffb347'; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-fw * 1.2, -fh * .3, -fw * .7, -fh * .8, 0, -fh); g.bezierCurveTo(fw * .7, -fh * .8, fw * 1.2, -fh * .3, 0, 0); g.fill();
+    g.fillStyle = '#ffe27a'; g.beginPath(); g.moveTo(0, 0); g.bezierCurveTo(-fw * .6, -fh * .2, -fw * .3, -fh * .5, 0, -fh * .65); g.bezierCurveTo(fw * .3, -fh * .5, fw * .6, -fh * .2, 0, 0); g.fill();
+    g.restore();
+    if (phase === 'out') {   // a soft puff of air from the left, and a little smoke when the flame is nearly out
+      for (let i = 0; i < 3; i++) { const k = (pt / 1500 + i / 3) % 1; g.strokeStyle = `rgba(120,160,200,${.5 * Math.sin(k * Math.PI)})`; g.lineWidth = Math.max(2, u * .01); g.lineCap = 'round'; g.beginPath(); const x = W * .46 + k * (cx2 - W * .46 - cw * .8), y = top - fh * .3 + (i - 1) * u * .035; g.moveTo(x, y); g.lineTo(x + u * .06, y); g.stroke(); }
+      if (pt / OUT > .8) { g.strokeStyle = `rgba(150,150,170,${.45 * (1 - (pt / OUT - .8) / .2)})`; g.lineWidth = Math.max(2, u * .008); g.beginPath(); g.moveTo(cx2, top - u * .03); g.bezierCurveTo(cx2 + u * .03, top - u * .08, cx2 - u * .03, top - u * .11, cx2 + u * .02, top - u * .16); g.stroke(); }
+    }
+  }
+  ctx.loop(dt => {
+    t += dt / 1000; pt += dt;
+    if (!over) {
+      if (phase === 'intro') { if (pt > 3800) begin('in'); }
+      else if (phase === 'in' && pt >= IN) begin('out');
+      else if (phase === 'out' && pt >= OUT) {
+        breaths++;
+        if (trail.add()) { over = true; phase = 'rest'; ctx.timeout(() => finale(ctx, { text: 'Well done. Five slow breaths. You are calm.', again: () => { trail.reset(); breaths = 0; over = false; begin('in'); } }), 900); }
+        else begin('in');
+      }
+    }
+    const W = C.W, H = C.H, u = Math.min(W, H), e = phase === 'in' ? ease(pt / IN) : phase === 'out' ? 1 - ease(pt / OUT) : 0;
+    g.clearRect(0, 0, W, H);
+    if (mode === 'balloon') balloon(W, H, u, e); else flowerCandle(W, H, u, e);
+  });
+  UI.prompt('Let’s breathe', 'Let’s breathe together. Put a hand on your tummy.');
+});
+
+/* ---------- Grumpy Cloud: a big angry feeling that stomps and roars can get out, then one slow breath ---------- */
+const hexMix = (a, b, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - k) + parseInt(b.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+/* the cloud, in a 200 by 140 box; its colours come from --cc and --cs so they can fade */
+function cloudSvg(faceId) {
+  const parts = cls => [[56, 88, 36], [100, 62, 48], [148, 86, 40]].map(([x, y, r]) => s('circle', { cx: x, cy: y, r, class: cls })).concat(s('rect', { x: 56, y: 84, width: 92, height: 44, rx: 22, class: cls }));
+  const feat = s('g', { transform: 'translate(63.5 47.5) scale(.9)' }, faceG(faceId, false));
+  return { svg: s('svg', { viewBox: '0 0 200 140', 'aria-hidden': 'true' }, s('g', { class: 'cl-s', 'stroke-width': 9, 'stroke-linejoin': 'round' }, parts('cl-s')), s('g', null, parts('cl-f')), feat), feat };
+}
+ICO.cloud = () => { const c = cloudSvg('angry'); c.svg.style.cssText = '--cc:#9aa0bb;--cs:#767c99'; return c.svg; };
+game('feelings', 'Grumpy Cloud', ICO.cloud, (el, ctx) => {
+  const NEED = 10, trail = makeTrail(3);
+  const sky = h('div', { class: 'gc-sky' }), inner = h('div', { class: 'gc-in' }), cloudB = h('button', { class: 'gc-cloud', 'aria-label': 'The grumpy cloud', onclick: () => hit(1) }, inner);
+  const sun = h('div', { class: 'gc-sun emo', text: '☀️', 'aria-hidden': 'true' });
+  const stompB = h('button', { class: 'gc-b', 'aria-label': 'Stomp', onclick: () => hit(1) }, emo('👣')), roarB = h('button', { class: 'gc-b', 'aria-label': 'Roar', onclick: () => hit(2) }, emo('🦁'));
+  el.append(h('div', { class: 'gc' }, sky, h('div', { class: 'gc-btns' }, stompB, roarB)), trail.el);
+  sky.append(sun, cloudB);
+  const cl = cloudSvg('angry'); inner.append(cl.svg);
+  let e = 0, locked = false, said = 0;
+  const paint = () => {
+    const k = e / NEED;
+    cloudB.style.setProperty('--cc', hexMix('#8e94b0', '#f6f6fc', k)); cloudB.style.setProperty('--cs', hexMix('#6b7190', '#dcdcec', k));
+    cloudB.style.transform = `scale(${1 - .6 * k})`;
+  };
+  function shake(n) {
+    if (calmNow()) return;
+    inner.animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: `translate(${-n}px,${n * .5}px) rotate(-2deg)` }, { transform: `translate(${n}px,${-n * .3}px) rotate(2deg)` }, { transform: 'translate(0,0) rotate(0)' }], { duration: 320 });
+  }
+  function fresh() {
+    e = 0; locked = false; said = 0; cl.feat.replaceChildren(faceG('angry', false)); cloudB.getAnimations().forEach(a => a.cancel()); sun.classList.remove('on'); paint();
+  }
+  async function clear() {
+    locked = true;
+    cl.feat.replaceChildren(faceG('calm', false)); Sound.chime(); UI.say('Poof! The grumpy cloud is gone.');
+    cloudB.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 500, fill: 'forwards' }); sun.classList.add('on');
+    await ctx.wait(1900); if (!ctx.alive) return;
+    if (!await breatheWith(ctx, sun, 1, () => true, { big: 1.22 })) return;
+    await UI.say('That is better. Lovely and calm.'); if (!ctx.alive) return;
+    roundWon(ctx, trail, () => { fresh(); UI.prompt('Grumpy cloud!', 'Oh no, another grumpy cloud! Stomp, stomp, stomp!'); });
+  }
+  function hit(v) {
+    if (locked) return;
+    e = Math.min(NEED, e + v); paint();
+    if (v === 2) { Sound.tone(120, .8, 'sawtooth', .08, { slide: -50, attack: .06 }); Sound.noise(.6, .12, 500); } else Sound.kick();
+    shake(v === 2 ? 14 : 8); feelBits(cloudB, ['💨'], v === 2 ? 4 : 2);
+    if (e >= NEED) clear();
+    else if (e >= 6 && said < 2) { said = 2; UI.say('Roar like a lion!'); }
+    else if (e >= 3 && said < 1) { said = 1; UI.say('Stomp it out!'); }
+  }
+  fresh();
+  UI.prompt('Grumpy cloud!', 'Oh no, a grumpy cloud! Big angry feelings can come out. Stomp, stomp, stomp!');
+});
+
+/* ---------- Calm Jar: shake it, then watch the glitter float down while you breathe slowly ---------- */
+ICO.jar = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('rect', { x: 30, y: 8, width: 40, height: 12, rx: 4, fill: '#e8a0b4' }), s('rect', { x: 22, y: 18, width: 56, height: 76, rx: 14, fill: '#e3f1fb', stroke: '#8fb9d6', 'stroke-width': 4 }),
+  [[38, 70, '#ef8b7f'], [56, 80, '#efbd45'], [48, 60, '#b49ddc'], [64, 68, '#86c08f'], [40, 84, '#6ea7da'], [58, 54, '#f08ab8']].map(([x, y, c]) => s('circle', { cx: x, cy: y, r: 3.6, fill: c })));
+game('feelings', 'Calm Jar', ICO.jar, (el, ctx) => {
+  const PAL = [['Rainbow glitter', ['#ef6f6c', '#f6b94a', '#f3e15b', '#7fd08e', '#5bb7e8', '#a78be0', '#f08ab8']], ['Blue glitter', ['#9fe3f5', '#5bb7e8', '#c8f0ff', '#7a9be8', '#ffffff']],
+    ['Pink glitter', ['#f08ab8', '#c39be8', '#ffd0e6', '#ffffff', '#a77bd8']], ['Gold glitter', ['#ffd54a', '#ffe99a', '#fff6cf', '#f6b94a', '#ffffff']]];
+  const box = h('div', { class: 'play-box jarbox' }), bar = h('div', { class: 'pt jar-bar' });
+  el.append(box, bar);
+  let J = null, t = 0, flow = 0, still = 0, stirred = false, pal = 0, lastX = 0, lastY = 0, lastT = 0, swishT = 0, told = false;
+  const C = fillCanvas(ctx, box, () => place()), g = C.g, P = [];
+  const N = 230;
+  function place() {
+    const W = C.W, H = C.H, jw = Math.min(W * .8, H * .6), bh = H * .8, old = J;
+    J = { x: (W - jw) / 2, y: H * .15, w: jw, h: bh, pad: Math.max(8, jw * .05) };
+    if (old) for (const p of P) { p.x = J.x + (p.x - old.x) / old.w * J.w; p.y = J.y + (p.y - old.y) / old.h * J.h; }
+  }
+  place();
+  const floor = () => J.y + J.h - J.pad;
+  for (let i = 0; i < N; i++) {
+    const r = 2 + Math.random() * 3.2;
+    P.push({ x: J.x + J.pad + Math.random() * (J.w - 2 * J.pad), y: floor() - r - Math.random() * 14, vx: 0, vy: 0, r, ph: Math.random() * TAU, k: 2.3 - r * .2 + Math.random() * .3, col: '', star: Math.random() < .3 });
+  }
+  const recolour = () => P.forEach(p => { p.col = pick(PAL[pal][1]); });
+  recolour();
+  function shake() {
+    for (const p of P) { const v = 300 + Math.random() * 700, a = Math.random() * Math.PI; p.vx += Math.cos(a) * v * .55 * (Math.random() < .5 ? 1 : -1); p.vy -= Math.sin(a) * v + 60; }
+    flow = 1; still = 0; stirred = true; Sound.rustle();
+  }
+  function stir(x, y, vx, vy) {
+    const R = J.w * .32;
+    for (const p of P) { const d = Math.hypot(p.x - x, p.y - y); if (d < R) { const f = 1 - d / R; p.vx += vx * f * .5 + (Math.random() - .5) * 40 * f; p.vy += vy * f * .5 + (Math.random() - .5) * 40 * f; } }
+    flow = Math.min(1, flow + .06); still = 0; stirred = true;
+  }
+  onDrag(ctx, C.cv, {
+    down: e => { [lastX, lastY] = localXY(C.cv, e); lastT = performance.now(); },
+    move: e => {
+      const [x, y] = localXY(C.cv, e), now = performance.now(), dt = Math.max(8, now - lastT) / 1000;
+      const vx = clamp((x - lastX) / dt, -900, 900), vy = clamp((y - lastY) / dt, -900, 900);
+      if (Math.hypot(vx, vy) > 60) { stir(x, y, vx, vy); if (now - swishT > 260) { swishT = now; Sound.noise(.14, .025, 1700); } }
+      lastX = x; lastY = y; lastT = now;
+    }
+  });
+  const btns = [...PAL.map(([lab, cols], i) => h('button', { class: 'pt-b' + (i ? '' : ' on'), 'aria-label': lab, onclick: e => {
+    Sound.tap(); pal = i; recolour(); btns.forEach(b => b.classList.toggle('on', b === e.currentTarget));
+  } }, h('i', { class: i ? '' : 'rb', style: i ? `background:linear-gradient(135deg,${cols[0]},${cols[1]})` : null }))),
+  h('button', { class: 'pt-b jar-shake', 'aria-label': 'Shake the jar', onclick: () => { shake(); if (!told) { told = true; UI.say('Shake, shake, shake! Now watch it fall.'); } } }, emo('🌀'))];
+  bar.append(...btns);
+  ctx.loop(dt => {
+    const d = Math.min(dt, 50) / 1000; t += d; flow = Math.max(0, flow - d * .22);
+    const cx = J.x + J.w / 2, cy = J.y + J.h * .55, L = J.x + J.pad, Rt = J.x + J.w - J.pad, T = J.y + J.pad, B = floor();
+    let moving = 0;
+    for (const p of P) {
+      const dx = p.x - cx, dy = p.y - cy, dist = Math.hypot(dx, dy) + 20, sw = flow * 130 * (.6 + .4 * Math.sin(p.ph + t));
+      p.vx += -dy / dist * sw * d * 2.2 + (Math.random() - .5) * flow * 700 * d; p.vy += dx / dist * sw * d * 2.2 + (Math.random() - .5) * flow * 700 * d + 62 * d;
+      const dr = Math.exp(-p.k * d); p.vx *= dr; p.vy *= dr;
+      p.x += p.vx * d; p.y += p.vy * d;
+      if (p.x < L + p.r) { p.x = L + p.r; p.vx = Math.abs(p.vx) * .4; } else if (p.x > Rt - p.r) { p.x = Rt - p.r; p.vx = -Math.abs(p.vx) * .4; }
+      if (p.y > B - p.r) { p.y = B - p.r; p.vy = 0; p.vx *= .6; } else if (p.y < T + p.r) { p.y = T + p.r; p.vy = Math.abs(p.vy) * .3; }
+      if (p.y < B - p.r - 3) moving++;
+    }
+    if (stirred) { if (moving < N * .04 && flow < .05) { still += d; if (still > .9) { stirred = false; Sound.chime(); UI.prompt('All settled', 'All settled. Lovely and calm. Shake it again?'); } } else still = 0; }
+    const W = C.W, H = C.H;
+    g.clearRect(0, 0, W, H);
+    const rad = J.w * .16;
+    g.fillStyle = '#e8a0b4'; rrect(g, J.x + J.w * .12, J.y - H * .075, J.w * .76, H * .095, 10); g.fill();
+    g.fillStyle = '#d98ba1'; g.fillRect(J.x + J.w * .12, J.y - H * .075 + H * .06, J.w * .76, 3);
+    const gr = g.createLinearGradient(0, J.y, 0, J.y + J.h); gr.addColorStop(0, '#f3faff'); gr.addColorStop(1, '#d4eaf8');
+    g.fillStyle = gr; rrect(g, J.x, J.y, J.w, J.h, rad); g.fill();
+    for (const p of P) {
+      g.globalAlpha = .6 + .4 * (.5 + .5 * Math.sin(t * 2.6 + p.ph)); g.fillStyle = p.col; g.beginPath();
+      if (p.star) { const q = p.r * 1.5; g.moveTo(p.x, p.y - q); g.lineTo(p.x + q * .45, p.y); g.lineTo(p.x, p.y + q); g.lineTo(p.x - q * .45, p.y); g.closePath(); } else g.arc(p.x, p.y, p.r, 0, TAU);
+      g.fill();
+    }
+    g.globalAlpha = 1;
+    g.fillStyle = 'rgba(255,255,255,.4)'; rrect(g, J.x + J.w * .07, J.y + J.h * .08, J.w * .07, J.h * .62, J.w * .035); g.fill();
+    g.strokeStyle = 'rgba(112,165,200,.95)'; g.lineWidth = 5; rrect(g, J.x, J.y, J.w, J.h, rad); g.stroke();
+  });
+  UI.prompt('Calm jar', 'This is a calm jar. Shake it, then watch the glitter float down. Breathe slowly while it settles.');
+});
+
 const DOOR_ART = {
   science: ICO.science,
   build: ICO.build,
+  feelings: () => s('svg', { viewBox: '0 0 150 100', 'aria-hidden': 'true' }, [['sad', 4], ['happy', 50], ['angry', 96]].map(([id, x]) => s('g', { transform: `translate(${x} 25) scale(.5)` }, faceG(id)))),
   letters: () => s('svg', { viewBox: '0 0 150 100', 'aria-hidden': 'true' }, s('text', { x: 75, y: 76, 'font-size': 70, 'text-anchor': 'middle', 'font-family': ABC_FONT, 'font-weight': 700 },
     s('tspan', { fill: '#d86b5e' }, 'A'), s('tspan', { fill: '#5b8fc2' }, 'b'), s('tspan', { fill: '#d9a52f' }, 'c'))),
   numbers: () => s('svg', { viewBox: '0 0 150 100', 'aria-hidden': 'true' }, s('text', { x: 75, y: 76, 'font-size': 70, 'text-anchor': 'middle', 'font-family': ABC_FONT, 'font-weight': 700 },
