@@ -203,6 +203,8 @@ html.calm *{scroll-behavior:auto!important}
 .bs-big{font-size:calc(var(--cell)*.8)}
 .bs-small{font-size:calc(var(--cell)*.3)}
 .show-moo .moo{position:relative;background:#fff;border-radius:28px;padding:.25em .7em;font-size:min(9vh,11vw);font-weight:900;color:var(--ink);box-shadow:var(--lift)}
+.show-moo .moo-pic{font-size:min(22vh,34vw);line-height:1.1}
+.opt.snd{font-size:calc(var(--cell)*.2);font-weight:900;line-height:1.1;padding:.15em;text-align:center;overflow-wrap:anywhere;color:var(--ink)}
 .show-moo .moo::after{content:"";position:absolute;left:50%;bottom:-18px;margin-left:-14px;border:14px solid transparent;border-top:18px solid #fff;border-bottom:0}
 .pat{flex-wrap:wrap;gap:min(1.6vmin,12px);padding:1vmin}
 .pitem,.pslot{width:min(14vw,16vh);height:min(14vw,16vh);display:grid;place-items:center;font-size:min(10.5vw,12vh);border-radius:18px;background:var(--card);box-shadow:var(--lift)}
@@ -447,7 +449,9 @@ html:not(.calm) .tt-go.on{animation:breathe 1.6s ease-in-out infinite}
 .tt-go svg{width:52%;height:52%}
 /* Play a Tune */
 .pn{flex:1;min-height:0;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:1.2vh}
-.pn-top{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;--b:clamp(48px,13vw,64px)}
+.pn-top{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;--b:clamp(40px,min(13vw,11vh),64px)}
+.pn-sep{flex-basis:100%;height:0}
+.pn-rec.on{box-shadow:0 0 0 4px #e8594f,var(--lift)}
 .pn-top .xy-song{width:var(--b);height:var(--b);font-size:calc(var(--b)*.5)}
 .pn-top .xy-song svg{width:55%;height:55%;display:block}
 .pn-prog{flex:0 0 auto;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:14px}
@@ -497,6 +501,7 @@ html:not(.calm) .tt-go.on{animation:breathe 1.6s ease-in-out infinite}
 .td-in{position:absolute;left:8%;right:8%;top:-8%;height:20%;z-index:1;display:flex;gap:1px;justify-content:center;align-items:center;font-size:calc(var(--bx)*.19);pointer-events:none}
 .td-lab{width:56%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:calc(var(--bx)*.34);margin-bottom:9%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
 .td-box.hint{animation:hint 1.4s ease-in-out infinite}
+.td-boxes.n4{gap:1.8vmin;--bx:clamp(66px,min(21vw,18vh),150px)}
 /* Face Maker */
 .fm{flex:1;min-height:0;width:100%;max-width:1000px;display:flex;flex-direction:column;align-items:center;gap:1.4vh}
 .fm-face{position:relative;flex:1;min-height:0;width:100%}
@@ -604,11 +609,26 @@ html:not(.calm) .tt-go.on{animation:breathe 1.6s ease-in-out infinite}
 html.calm .gc-cloud{transition-duration:.12s}
 /* Stunt Track */
 .pt-b.st-p{background:#fff1de}
-.pt-b.st-p svg{width:40px;height:40px}
+.pt-b.st-p svg{width:78%;height:78%}
+.st-bars{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;max-width:100%}
+.st-bars .pt{padding-top:6px}
+.st-pieces{gap:4px}
+.st-pieces .pt-b{width:clamp(40px,10.4vw,52px);height:clamp(40px,10.4vw,52px)}
+@media (max-width:360px){.st-pieces{max-width:190px}}
+.st-tricks{position:absolute;left:0;right:0;top:8px;display:flex;gap:6px;justify-content:center;pointer-events:none;z-index:2;--s:clamp(30px,8.5vw,42px)}
+.st-trk{width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,255,255,.5);display:grid;place-items:center;font-size:calc(var(--s)*.56);filter:grayscale(1);opacity:.55;transition:opacity .3s}
+.st-trk.on{background:#fff;filter:none;opacity:1;box-shadow:0 0 0 3px #ffc23d,0 3px 8px rgba(0,0,0,.18)}
+@media (orientation:landscape){.st-tricks{top:auto;bottom:8px}}
+@media (max-height:520px){.st-bars{flex-direction:row;flex-wrap:wrap;justify-content:center;column-gap:10px}.st-bars .pt{padding-top:4px;gap:5px}.st-pieces .pt-b,.st-bars .pt-b{width:40px;height:40px}.st-bars .pt-b.st-go{width:48px;height:48px}.st-tricks{--s:26px;gap:4px}}
+.st-pop{position:absolute;left:50%;top:20%;transform:translate(-50%,0);opacity:0;font-weight:900;font-style:italic;font-size:min(12vw,68px);letter-spacing:.02em;color:#ffd23f;-webkit-text-stroke:3px #c2410c;paint-order:stroke fill;text-shadow:0 5px 0 #c2410c;pointer-events:none;z-index:3;white-space:nowrap}
 .pt-b.st-go{width:66px;height:66px}
 .pt-b.st-go svg{width:36px;height:36px}
 /* Floor Is Lava */
 .play-box.lava{background:#dc4a1a}
+.fe-row.s4{font-size:min(10vh,15vw)}
+.fe-arrow{font-size:.45em}
+.fe-try{flex:0 0 auto}
+.fe-num{font-size:1.1em;font-weight:900;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -954,11 +974,11 @@ function quiz(el, ctx, cfg) {
   const opts = h('div', { class: 'opts' }), area = h('div', { class: 'q-area' }, opts);
   const trail = h('div', { class: 'trail', 'aria-hidden': 'true' }, Array.from({ length: goal }, () => h('i')));
   el.append(h('div', { class: 'quiz' }, show, area, trail));
-  let step = 0, lock = false, misses = 0, round = null;
+  let step = 0, lock = false, misses = 0, round = null, level = 0, rno = 0;   // level goes up each time a sticker is earned
   const refit = fitGrid(ctx, opts, cfg.grid);
   const next = () => {
     show.replaceChildren();
-    round = cfg.round(show);
+    round = cfg.round(show, { step, level, n: rno++ });
     show.hidden = !show.childNodes.length;
     misses = 0; lock = false;
     opts.replaceChildren(...round.options.map(o => {
@@ -978,8 +998,9 @@ function quiz(el, ctx, cfg) {
       if (cfg.onRight) cfg.onRight(o, round);
       await UI.say(typeof round.right === 'function' ? round.right(o) : (round.right || praise()));
       if (!ctx.alive) return;
+      if (round.after) { await round.after(o, b); if (!ctx.alive) return; }   // something to do together before the next one
       await ctx.wait(calmNow() ? 300 : 500);
-      if (step >= goal) finale(ctx, { again: () => { step = 0; [...trail.children].forEach(i => i.classList.remove('on')); next(); } });
+      if (step >= goal) finale(ctx, { again: () => { step = 0; level++; [...trail.children].forEach(i => i.classList.remove('on')); next(); } });
       else next();
     } else {
       wobble(b); Sound.soft(); misses++;
@@ -990,6 +1011,9 @@ function quiz(el, ctx, cfg) {
   next();
   return { next };
 }
+
+/* One more answer to pick from once a sticker has been earned (up to four, which fits a phone). */
+const moreOpts = info => clamp(S.choices + (info && info.level > 0 ? 1 : 0), 2, 4);
 
 /* The sticker at the end of a set. "Again" is the only button, so the next step is obvious. */
 function finale(ctx, { again, text }) {
@@ -1195,6 +1219,7 @@ function shapeSvg(key, fill, stroke = 'rgba(59,53,80,.25)', sw = 3) {
 const navBtn = (n, fn, label, cls = '') => h('button', { class: 'nav-b ' + cls, 'aria-label': label, onclick: () => { Sound.tap(); fn(); } }, icon(n));
 const art = w => ['grapes', 'juice', 'milk', 'pizza'].includes(w) ? w : (/^[aeiou]/.test(w) && !/^u[nst]i|^uni/.test(w) ? 'an ' : 'a ') + w;
 const capFirst = t => t.charAt(0).toUpperCase() + t.slice(1);
+const aAn = w => (/^[aeiou]/i.test(w) ? 'an ' : 'a ') + w;   // "an apple", "a pear"
 /* Swipe left or right on an element. */
 function swipe(ctx, el, onLeft, onRight) {
   let x0 = null, y0 = 0;
@@ -3006,8 +3031,21 @@ game('music', 'Who Says Moo?', '🐮', (el, ctx) => {
   const deck = makeDeck(POOL);
   quiz(el, ctx, {
     showClass: 'show-moo',
-    round(show) {
-      const t = deck(), others = sample(POOL.filter(x => x !== t && !!x[3] === !!t[3]), S.choices - 1), who = t[3] ? 'What' : 'Who';   // things are only mixed with things
+    round(show, info) {
+      const t = deck(), thing = !!t[3], who = thing ? 'What' : 'Who', k = moreOpts(info) - 1;
+      /* now and then it is the other way round: a picture, and which sound does it make? */
+      if (['who', 'who', 'sound', 'who', 'sound'][info.n % 5] === 'sound') {
+        const others = sample(POOL.filter(x => x !== t && !!x[3] === thing && x[2] !== t[2]), k);
+        show.append(emo(t[0], 'moo-pic'));
+        return {
+          prompt: [`What does the ${t[1]} say?`, `What does the ${t[1]} say?`],
+          options: shuffle([t, ...others]).map(x => ({ value: x[1], node: h('span', { text: x[2] }), cls: 'snd', label: x[2], x })),
+          answer: t[1],
+          right: () => `${praise()} The ${t[1]} says ${t[2]}!`,
+          wrong: o => `${capFirst(o.x[2])} is the sound ${aAn(o.x[1])} makes. What does the ${t[1]} say?`
+        };
+      }
+      const others = sample(POOL.filter(x => x !== t && !!x[3] === thing), k);   // things are only mixed with things
       show.append(h('div', { class: 'moo', text: capFirst(t[2]) + '!' }));
       return {
         prompt: [`${who} says ${t[2]}?`, `${who} says ${t[2]}?`],
@@ -6190,19 +6228,41 @@ game('build', 'Bridge Builder', ICO.bridge, (el, ctx) => {
    ===================================================================== */
 const ST_PIECE = {
   flat: { n: 'a flat piece', dx: 2, dy: 0 }, up: { n: 'a ramp up', dx: 2, dy: -1 }, down: { n: 'a ramp down', dx: 2, dy: 1 },
-  jump: { n: 'a big jump', dx: 1.5, dy: -1 }, boost: { n: 'a boost', dx: 2, dy: 0 }, gap: { n: 'a gap', dx: 1.5, dy: 0 }
+  jump: { n: 'a big jump', dx: 1.5, dy: -1 }, boost: { n: 'a boost', dx: 2, dy: 0 }, gap: { n: 'a gap', dx: 1.5, dy: 0 },
+  loop: { n: 'a loop-the-loop', dx: 3.4, dy: 0 }, fire: { n: 'a ring of fire', dx: 2, dy: 0 }
 };
-const ST_ORDER = ['flat', 'down', 'up', 'jump', 'boost', 'gap'];
+const ST_ORDER = ['flat', 'down', 'up', 'jump', 'boost', 'loop', 'fire', 'gap'];
+/* Hot Wheels style cars: the flags say what extra to draw (flames, a wing, a siren, big wheels, a rocket nose) */
 const ST_CARS = [
   { n: 'a car', e: '🚗', col: '#e8594f', r: .38, rw: .17, L: 1, bh: .3, cab: [-.28, .26, .3], w: [-.3, .3] },
+  { n: 'a racing car', e: '🏎️', col: '#e53935', r: .36, rw: .16, L: 1.3, bh: .22, cab: [-.12, .34, .2], w: [-.4, .4], spoiler: true, stripe: '#ffffff' },
+  { n: 'a hot rod', e: '🔥', col: '#fbc02d', r: .38, rw: .17, L: 1.2, bh: .3, cab: [-.05, .42, .28], w: [-.36, .38], flames: true },
+  { n: 'a monster truck', e: '🚙', col: '#43a047', r: .5, rw: .32, L: 1.35, bh: .3, cab: [-.05, .5, .28], w: [-.44, .44], monster: true, lift: .18 },
+  { n: 'a police car', e: '🚓', col: '#f4f6fa', r: .38, rw: .17, L: 1.1, bh: .3, cab: [-.22, .34, .28], w: [-.34, .34], siren: true, stripe: '#2c4a8c' },
+  { n: 'a rocket car', e: '🚀', col: '#7e57c2', r: .36, rw: .15, L: 1.5, bh: .24, cab: [-.1, .38, .2], w: [-.5, .5], rocket: true },
   { n: 'a pickup truck', e: '🛻', col: '#4f8fd6', r: .4, rw: .19, L: 1.2, bh: .32, cab: [.1, .56, .3], w: [-.34, .36], bed: true },
   { n: 'a bus', e: '🚌', col: '#f3c13a', r: .46, rw: .17, L: 1.6, bh: .62, cab: null, w: [-.52, .52], bus: true },
   { n: 'a fire engine', e: '🚒', col: '#e0412f', r: .44, rw: .18, L: 1.5, bh: .44, cab: [.3, .74, .3], w: [-.5, .5], fire: true }
+];
+/* the places change colour as well as shape: a sunny day, a sunset, a night with stars, and a snowy morning */
+const ST_THEMES = [
+  { sky: ['#cfe9fb', '#f6f0e4'], sun: '#ffe27a', glow: '255,236,150', hill: ['#cfe3d4', '#b9d8c2'], water: '#5ea6e0', wf: '96,170,230', rock: '#b98a5a', rock2: '#a07445', grass: '#86c08f', grass2: '#6fae79', cloud: 'rgba(255,255,255,.8)', deco: '🎈' },
+  { sky: ['#ff9f6b', '#ffe6c2'], sun: '#ff7043', glow: '255,140,80', hill: ['#e3a98d', '#cf8f7a'], water: '#7d8fd6', wf: '120,140,214', rock: '#b4603f', rock2: '#9a4d31', grass: '#d4a94a', grass2: '#bd9234', cloud: 'rgba(255,214,190,.85)', deco: '🦅' },
+  { sky: ['#1f3470', '#5b74b4'], sun: '#f7f3d6', glow: '200,215,255', hill: ['#394f86', '#2c4075'], water: '#2f69b5', wf: '58,118,200', rock: '#5a4a72', rock2: '#47385c', grass: '#4d9078', grass2: '#3d7b66', cloud: 'rgba(190,205,255,.28)', deco: '🛸', night: true },
+  { sky: ['#d9efff', '#ffffff'], sun: '#fff1a8', glow: '255,245,190', hill: ['#e9f3fb', '#d6e6f3'], water: '#86c9e8', wf: '136,204,236', rock: '#bccbe0', rock2: '#a9bbd4', grass: '#ffffff', grass2: '#e3edf7', cloud: 'rgba(255,255,255,.95)', deco: '🪂' }
+];
+/* the tricks to collect: each one lights a badge, and all six make a stunt star */
+const ST_TRICKS = [
+  { k: 'turbo', e: '⚡', pop: 'TURBO!', say: 'Turbo boost!' }, { k: 'loop', e: '🔄', pop: 'LOOP!', say: 'Loop the loop!' }, { k: 'fire', e: '🔥', pop: 'FIRE!', say: 'Through the ring of fire!' },
+  { k: 'air', e: '🚀', pop: 'BIG AIR!', say: '' }, { k: 'finish', e: '🏁', pop: 'MADE IT!', say: '' }, { k: 'splash', e: '💦', pop: 'SPLASH!', say: '' }
 ];
 function stIcon(k) {
   const road = d => [s('path', { d, fill: 'none', stroke: '#c9620f', 'stroke-width': 19, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }), s('path', { d, fill: 'none', stroke: '#f39a3b', 'stroke-width': 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })];
   const P = { flat: 'M12 56 H88', up: 'M12 74 L88 38', down: 'M12 38 L88 74', jump: 'M12 76 Q56 78 88 30', boost: 'M12 56 H88' }, a = [];
   if (k === 'gap') a.push(...road('M12 54 H36'), ...road('M64 54 H88'), s('path', { d: 'M50 62 q-8 12 0 17 q8 -5 0 -17z', fill: '#6fb7ee', stroke: '#3f8fd0', 'stroke-width': 3, 'stroke-linejoin': 'round' }));
+  else if (k === 'loop') a.push(...road('M8 74 H92'), s('circle', { cx: 50, cy: 47, r: 25, fill: 'none', stroke: '#c9620f', 'stroke-width': 10 }), s('circle', { cx: 50, cy: 47, r: 25, fill: 'none', stroke: '#f39a3b', 'stroke-width': 5.5 }));
+  else if (k === 'fire') a.push(...road('M8 76 H92'), s('ellipse', { cx: 50, cy: 50, rx: 14, ry: 26, fill: 'none', stroke: '#e8591f', 'stroke-width': 9 }), s('ellipse', { cx: 50, cy: 50, rx: 14, ry: 26, fill: 'none', stroke: '#ffc23d', 'stroke-width': 4 }),
+    s('path', { d: 'M36 40 q-9 -8 -3 -16 q2 8 8 8z M64 40 q9 -8 3 -16 q-2 8 -8 8z M50 22 q-6 -8 0 -15 q6 7 0 15z', fill: '#ff8a1f', stroke: '#ffd54a', 'stroke-width': 1.5, 'stroke-linejoin': 'round' }));
   else a.push(...road(P[k]));
   if (k === 'boost') for (const x of [36, 58]) a.push(s('path', { d: `M${x} 46 l12 10 l-12 10`, fill: 'none', stroke: '#ffe45e', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
   return s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, a);
@@ -6215,22 +6275,37 @@ ICO.stunt = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' },
   s('path', { d: 'M0 80 q12 -8 25 0 t25 0 t25 0 t25 0 V100 H0z', fill: '#6fb7ee' }),
   [[66, 66, 4], [78, 56, 3], [88, 68, 3.5], [74, 74, 3]].map(([x, y, r]) => s('circle', { cx: x, cy: y, r, fill: '#a9d6f7' })));
 /* a toy vehicle drawn about the middle of its wheel ball, u pixels to a block */
-function stDraw(g, v, u, wheel, t) {
-  const yc = (v.r - v.rw) * u, bot = yc + .03 * u, top = bot - v.bh * u, L = v.L * u, c = v.col;
+function stDraw(g, v, u, wheel, t, fl = 0) {
+  const yc = (v.r - v.rw) * u, bot = yc + .03 * u - (v.lift || 0) * u, top = bot - v.bh * u, L = v.L * u, c = v.col;
+  /* the flame out of the back (turbo, a loop, a rocket) is behind everything else */
+  if (fl > 0) {
+    const my = (top + bot) / 2, ln = (v.rocket ? .8 : .5) * u * (.8 + .25 * Math.sin(t * 45)) * fl;
+    g.fillStyle = '#ff7a1a'; g.beginPath(); g.moveTo(-L / 2 + .04 * u, my - .1 * u); g.lineTo(-L / 2 - ln, my); g.lineTo(-L / 2 + .04 * u, my + .1 * u); g.closePath(); g.fill();
+    g.fillStyle = '#ffe45e'; g.beginPath(); g.moveTo(-L / 2 + .04 * u, my - .05 * u); g.lineTo(-L / 2 - ln * .6, my); g.lineTo(-L / 2 + .04 * u, my + .05 * u); g.closePath(); g.fill();
+  }
+  if (v.rocket) { g.fillStyle = shade(c, -.28); g.beginPath(); g.moveTo(-L / 2 + .02 * u, top + .02 * u); g.lineTo(-L / 2 - .14 * u, top - .34 * u); g.lineTo(-L / 2 + .36 * u, top + .02 * u); g.closePath(); g.fill(); }
   g.fillStyle = c; rrect(g, -L / 2, top, L, bot - top, .1 * u); g.fill();
+  if (v.rocket) { g.fillStyle = shade(c, .25); g.beginPath(); g.moveTo(L / 2 - .02 * u, top); g.lineTo(L / 2 + .44 * u, (top + bot) / 2 + .02 * u); g.lineTo(L / 2 - .02 * u, bot); g.closePath(); g.fill(); }
   g.fillStyle = shade(c, -.22); g.fillRect(-L / 2 + .05 * u, bot - .09 * u, L - .1 * u, .06 * u);
+  if (v.stripe) { g.fillStyle = v.stripe; g.fillRect(-L / 2 + .06 * u, top + (bot - top) * .38, L - .12 * u, Math.max(2, .06 * u)); }
   if (v.cab) { const [a, b, hh] = v.cab; g.fillStyle = c; rrect(g, a * u, top - hh * u, (b - a) * u, hh * u + .08 * u, .12 * u); g.fill(); g.fillStyle = '#d8eefb'; rrect(g, (a + .06) * u, top - (hh - .06) * u, (b - a - .12) * u, (hh - .1) * u, .05 * u); g.fill(); }
-  if (v.bed) { g.fillStyle = shade(c, -.3); rrect(g, (-L / 2 + .04) * u, top - .08 * u, (L * .52) * u, .1 * u, .03 * u); g.fill(); }
+  if (v.bed) { g.fillStyle = shade(c, -.3); rrect(g, -L / 2 + .04 * u, top - .08 * u, L * .52, .1 * u, .03 * u); g.fill(); }
   if (v.bus) { g.fillStyle = '#d8eefb'; for (let k = 0; k < 4; k++) { rrect(g, (-.7 + k * .35) * u, top + .08 * u, .27 * u, .25 * u, .05 * u); g.fill(); } g.fillStyle = shade(c, -.15); g.fillRect(-L / 2 + .04 * u, top + .38 * u, L - .08 * u, .05 * u); }
   if (v.fire) {
-    g.fillStyle = '#fff'; g.fillRect((-L / 2 + .06) * u, top + .19 * u, L * .5 * u, .05 * u);
+    g.fillStyle = '#fff'; g.fillRect(-L / 2 + .06 * u, top + .19 * u, L * .5, .05 * u);
     g.strokeStyle = '#c8cdd8'; g.lineWidth = Math.max(2, u * .045); g.beginPath(); g.moveTo(-.7 * u, top - .06 * u); g.lineTo(.18 * u, top - .06 * u); g.stroke();
     for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo((-.66 + k * .2) * u, top - .06 * u); g.lineTo((-.66 + k * .2) * u, top + .01 * u); g.stroke(); }
     g.fillStyle = Math.sin(t * 14) > 0 ? '#ffe45e' : '#ff8a7a'; g.beginPath(); g.arc(.52 * u, top - .35 * u, .06 * u, 0, TAU); g.fill();
   }
+  if (v.flames) {   // painted flames licking back along the side
+    for (let k = 0; k < 3; k++) { const x0 = L / 2 - .08 * u - k * .26 * u, y0 = top + (bot - top) * .62; g.fillStyle = '#e53935'; g.beginPath(); g.moveTo(x0, y0 - .12 * u); g.quadraticCurveTo(x0 - .12 * u, y0 - .02 * u, x0 - .3 * u, y0 + .02 * u); g.quadraticCurveTo(x0 - .1 * u, y0 + .08 * u, x0, y0 + .1 * u); g.closePath(); g.fill(); g.fillStyle = '#fff3a0'; g.beginPath(); g.moveTo(x0 - .02 * u, y0 - .05 * u); g.quadraticCurveTo(x0 - .1 * u, y0, x0 - .2 * u, y0 + .02 * u); g.quadraticCurveTo(x0 - .08 * u, y0 + .05 * u, x0 - .02 * u, y0 + .06 * u); g.closePath(); g.fill(); }
+  }
+  if (v.spoiler) { g.fillStyle = shade(c, -.3); g.fillRect(-L / 2 + .06 * u, top - .15 * u, .04 * u, .16 * u); g.fillRect(-L / 2 - .04 * u, top - .18 * u, .3 * u, .06 * u); }
+  if (v.siren && v.cab) { const [a, b, hh] = v.cab, on = Math.sin(t * 12) > 0, sx = (a + b) / 2 * u, sy = top - hh * u - .02 * u; g.fillStyle = on ? '#ff3d3d' : '#3d6bff'; rrect(g, sx - .12 * u, sy - .07 * u, .24 * u, .09 * u, .03 * u); g.fill(); g.fillStyle = on ? 'rgba(255,61,61,.28)' : 'rgba(61,107,255,.28)'; g.beginPath(); g.arc(sx, sy - .03 * u, .24 * u, 0, TAU); g.fill(); }
   g.fillStyle = '#fff6c9'; g.beginPath(); g.arc((L / 2 - .06 * u), top + (bot - top) * .42, .05 * u, 0, TAU); g.fill();
   for (const wx of v.w) {
     g.save(); g.translate(wx * u, yc); g.rotate(wheel); g.fillStyle = '#4a4560'; g.beginPath(); g.arc(0, 0, v.rw * u, 0, TAU); g.fill();
+    if (v.monster) { g.fillStyle = '#2f2b40'; for (let k = 0; k < 10; k++) { g.save(); g.rotate(k * TAU / 10); g.fillRect(-.035 * u, -v.rw * u - .035 * u, .07 * u, .07 * u); g.restore(); } }
     g.fillStyle = '#d9d4e6'; g.fillRect(-.02 * u, -v.rw * u * .62, .04 * u, v.rw * u * 1.24); g.restore();
   }
 }
@@ -6245,12 +6320,33 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
   const bClear = h('button', { class: 'pt-b', 'aria-label': 'Sweep the track away', onclick: () => clearAll() }, emo('🧹'));
   const bScene = h('button', { class: 'pt-b', 'aria-label': 'Go somewhere new', onclick: () => newScene() }, emo('🏞️'));
   const bGo = h('button', { class: 'pt-b st-go', 'aria-label': 'Go', onclick: () => go() }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M7 4 L20 12 L7 20Z', fill: '#43a047', stroke: '#43a047', 'stroke-width': 2, 'stroke-linejoin': 'round' })));
-  el.append(box, h('div', { class: 'pt st-bar' }, ...pBtns, bCar, bUndo, bClear, bScene, bGo));
+  el.append(box, h('div', { class: 'st-bars' }, h('div', { class: 'pt st-bar st-pieces' }, ...pBtns), h('div', { class: 'pt st-bar' }, bCar, bUndo, bClear, bScene, bGo)));
   const C = fillCanvas(ctx, box, () => {}), g = C.g, world = Phys.World({ gy: 22 });
+  const badges = ST_TRICKS.map(tr => h('span', { class: 'st-trk emo', text: tr.e })), popEl = h('div', { class: 'st-pop', 'aria-hidden': 'true' });
+  const tricksEl = h('div', { class: 'st-tricks', role: 'img', 'aria-label': 'The stunt badges to collect' }, badges);
+  box.append(tricksEl, popEl);
+  const got = new Set(), critters = makeDeck(['duck', 'shark', 'dolphin', 'whale']), th = () => ST_THEMES[scene % ST_THEMES.length];
   const puffs = [], rings = [], bubbles = [], CLOUDS = [[.2, .2, .9], [.62, .3, 1.1], [.9, .13, .8]];
   let t = 0, sc = 40, WW = 10, WH = 8, lw = 0, lh = 0, scene = 0, veh = 0, Ly = null, kinds = [], segs = [], statics = [], road = [];
-  let car = null, mode = 'park', ang = 0, wheel = 0, airT = 0, stuck = 0, shoved = 0, flew = false, done = false, runT = 0, doneT = 0, sank = null, duck = null, timers = [];
+  let car = null, mode = 'park', ang = 0, wheel = 0, airT = 0, stuck = 0, shoved = 0, flew = false, done = false, runT = 0, doneT = 0, sank = null, duck = null, timers = [], turboT = 0, runTricks = new Set();
   const solid = pts => { const b = Phys.makeBody({ x: 0, y: 0, dynamic: false, fric: .7, shapes: [{ poly: pts }] }); b.x = b.off[0]; b.y = b.off[1]; Phys.xf(b); return world.add(b); };
+  function trick(k, speak) {
+    if (runTricks.has(k)) return; runTricks.add(k);
+    const i = ST_TRICKS.findIndex(x => x.k === k), tr = ST_TRICKS[i], fresh = !got.has(k);
+    popEl.textContent = tr.pop; popEl.getAnimations().forEach(a => a.cancel());
+    fx(popEl, [{ opacity: 0, transform: 'translate(-50%,12px) scale(.3) rotate(-8deg)' }, { opacity: 1, transform: 'translate(-50%,0) scale(1.18) rotate(-4deg)', offset: .3 }, { opacity: 1, transform: 'translate(-50%,0) scale(1) rotate(-4deg)', offset: .75 }, { opacity: 0, transform: 'translate(-50%,-16px) scale(1) rotate(-4deg)' }], 1300, { fill: 'both' });
+    if (fresh) {
+      got.add(k); badges[i].classList.add('on'); fx(badges[i], POP, 450); Sound.chime();
+      if (speak && tr.say) UI.say(tr.say);
+      if (got.size === ST_TRICKS.length) ctx.timeout(() => {
+        Sound.yay(); cheer(box, true); UI.say('You are a stunt star! Every single trick!');
+        ctx.timeout(() => { got.clear(); badges.forEach(b => b.classList.remove('on')); }, 3800);
+      }, 1500);
+    }
+  }
+  /* a loop keeps clear of the badge row, so it shrinks (or is refused) where there is little room above the track */
+  const loopR = y => Math.min(1.25, (y - (tricksEl.offsetTop < box.clientHeight / 2 ? Math.max(.5, (tricksEl.offsetTop + tricksEl.offsetHeight + 6) / sc) : .5) - .3) / 2);
+  function dropCar() { if (car && !car.scripted) world.remove(car); car = null; }
   function lay() {
     const W = C.W, H = C.H; sc = clamp(Math.min(H / 7.2, W / 12.5), 12, 70); WW = W / sc; WH = H / sc;
     if (Math.abs(WW - lw) > .001 || Math.abs(WH - lh) > .001) { lw = WW; lh = WH; build(); }
@@ -6272,8 +6368,8 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
     for (const b of road) world.remove(b); road = [];
     segs = []; const keep = []; let x = Ly.xS, y = Ly.yS;
     for (const it of kinds) {
-      const p = ST_PIECE[it.k]; if (x + p.dx > WW - .5 || y + p.dy > Ly.lowY || y + p.dy < .8) break;
-      segs.push({ k: it.k, x0: x, y0: y, x1: x + p.dx, y1: y + p.dy, born: it.born, hit: false }); keep.push(it); x += p.dx; y += p.dy;
+      const p = ST_PIECE[it.k], R = it.k === 'loop' ? loopR(y) : 0; if (x + p.dx > WW - .5 || y + p.dy > Ly.lowY || y + p.dy < .8 || (it.k === 'loop' && R < .8)) break;
+      segs.push({ k: it.k, x0: x, y0: y, x1: x + p.dx, y1: y + p.dy, born: it.born, hit: false, R, xc: x + .3 + R, xr: x + 1, burn: -9 }); keep.push(it); x += p.dx; y += p.dy;
     }
     kinds = keep;
     for (const sg of segs) if (sg.k !== 'gap') road.push(solid([[sg.x0, sg.y0], [sg.x1, sg.y1], [sg.x1, sg.y1 + T], [sg.x0, sg.y0 + T]]));
@@ -6282,7 +6378,7 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
   const surf = x => x < Ly.xs0 ? Ly.yT : Ly.yT + (x - Ly.xs0) * (Ly.yS - Ly.yT) / (Ly.xS - Ly.xs0);
   const parkPose = () => { const v = ST_CARS[veh], x = Ly.xs0 + .7; return { x, y: surf(x) - v.r * VS - .005, a: Math.atan2(Ly.yS - Ly.yT, Ly.xS - Ly.xs0) }; };
   function park() {
-    if (car) world.remove(car); car = null; mode = 'park'; airT = 0; stuck = 0; shoved = 0; flew = false; done = false; sank = null; duck = null; wheel = 0;
+    dropCar(); mode = 'park'; airT = 0; stuck = 0; shoved = 0; flew = false; done = false; sank = null; duck = null; wheel = 0;
     for (const sg of segs) sg.hit = false;
     ang = parkPose().a;
   }
@@ -6297,6 +6393,7 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
       UI.say(e.x + p.dx > WW - .5 ? 'The track is full. Press go!' : e.y + p.dy < .8 ? 'That is as high as it goes.' : 'That is as low as it goes.');
       return;
     }
+    if (k === 'loop' && loopR(e.y) < .8) { wobble(btn); Sound.soft(); UI.say('A loop needs more room above it. Try a ramp down first.'); return; }
     kinds.push({ k, born: t }); rebuildTrack();
     Sound.tone(340 + ST_ORDER.indexOf(k) * 60, .1, 'triangle', .12); Sound.noise(.05, .08, 700);
     UI.say(capFirst(p.n) + '.');
@@ -6308,7 +6405,7 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
   function go() {
     if (mode === 'run') return;
     if (mode !== 'park') resetRun();
-    mode = 'run'; runT = 0; done = false; const v = ST_CARS[veh], p = parkPose();
+    mode = 'run'; runT = 0; done = false; runTricks = new Set(); turboT = 0; const v = ST_CARS[veh], p = parkPose();
     car = world.add(Phys.makeBody({ x: p.x, y: p.y, fric: .6, rest: 0, ld: .02, ad: .5, shapes: [{ circle: [0, 0, v.r * VS] }], data: { car: true } }));
     car.vx = 1.4; car.vy = .5; Sound.tone(110, .6, 'sawtooth', .05, { slide: 110 }); UI.say('Beep beep! Off we go!');
   }
@@ -6325,51 +6422,90 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
   }
   const puff = (x, y, n, o = {}) => { for (let i = 0; i < n; i++) puffs.push({ x: x + (Math.random() - .5) * (o.sp ?? .5), y, vx: (Math.random() - .5) * (o.vx ?? 5), vy: -(o.up ?? 3) - Math.random() * (o.up2 ?? 6), life: .7 + Math.random() * .6, c: o.c || '160,210,250', r: o.r || 1 }); };
   function drive(d) {
+    if (car.scripted) return rideLoop(d);
+    const lp = segs.find(sg => sg.k === 'loop' && !sg.hit && car.x >= sg.xc - .15 && car.x <= sg.xc + .6 && car.y > sg.y0 - ST_CARS[veh].r * VS - .55 && car.y < sg.y0 + .3);
+    if (lp) return startLoop(lp);
     const gn = groundNormal();
     airT = gn ? 0 : airT + d;
     if (gn) {
       const tx = -gn[1], ty = gn[0], vt = car.vx * tx + car.vy * ty, bs = segs.find(sg => sg.k === 'boost' && car.x >= sg.x0 && car.x <= sg.x1);
       let a = 0;
-      if (bs) { if (vt < 12) a = 30; if (!bs.hit) { bs.hit = true; Sound.whoosh(); Sound.tone(420, .35, 'sawtooth', .04, { slide: 520 }); puff(car.x - .4, car.y + .2, calmNow() ? 3 : 9, { c: '255,200,80', vx: 3, up: .5, up2: 2 }); } }
+      if (bs) { if (vt < 12) a = 30; if (!bs.hit) { bs.hit = true; turboT = 1.1; trick('turbo', true); Sound.whoosh(); Sound.tone(420, .35, 'sawtooth', .04, { slide: 520 }); puff(car.x - .4, car.y + .2, calmNow() ? 3 : 9, { c: '255,200,80', vx: 3, up: .5, up2: 2 }); } }
       else if (vt < CRUISE) a = Math.min(15, (CRUISE - vt) * 8);
       car.vx += tx * a * d; car.vy += ty * a * d;
     }
   }
+  /* a loop: at the bottom of the ring the car leaves the physics and rides a circle at a steady speed, then rolls out the other side */
+  function startLoop(lp) {
+    const v = ST_CARS[veh], sp = Math.max(7.5, Math.hypot(car.vx, car.vy));
+    lp.hit = true; world.remove(car);
+    car = { scripted: true, lp, phi: 0, v: sp, x: lp.xc, y: lp.y0 - v.r * VS, vx: sp, vy: 0, skT: clamp(lp.R / (v.L * VS * .5 + .25), .55, 1), sk: 1 };
+    turboT = 2.2; Sound.whoosh(); Sound.tone(300, .9, 'sawtooth', .04, { slide: 700 });
+    puff(lp.xc - .3, lp.y0, calmNow() ? 3 : 8, { c: '255,200,80', vx: 3, up: .5, up2: 2 });
+  }
+  function rideLoop(d) {
+    const v = ST_CARS[veh], lp = car.lp;
+    car.sk = 1 + (car.skT - 1) * clamp(Math.min(car.phi, TAU - car.phi) / .7, 0, 1);
+    const Rr = Math.max(.25, lp.R - v.r * VS * car.sk);
+    car.phi += car.v / Rr * d; const ph = Math.min(car.phi, TAU);
+    car.x = lp.xc + Rr * Math.sin(ph); car.y = lp.y0 - lp.R + Rr * Math.cos(ph); car.vx = car.v * Math.cos(ph); car.vy = -car.v * Math.sin(ph); ang = -ph;
+    if (!calmNow() && Math.random() < d * 22) puff(car.x, car.y + .3, 1, { c: '255,190,70', sp: .1, vx: -1, up: .2, up2: .8, r: .7 });
+    if (car.phi < TAU) return;
+    const sp = car.v;
+    car = world.add(Phys.makeBody({ x: lp.xc + .02, y: lp.y0 - v.r * VS - .005, fric: .6, rest: 0, ld: .02, ad: .5, shapes: [{ circle: [0, 0, v.r * VS] }], data: { car: true } }));
+    car.vx = sp * .9; car.vy = 0; ang = 0; airT = 0; Sound.chime(); trick('loop', true);
+  }
+  function fireBurst(sg) {
+    sg.burn = t; turboT = Math.max(turboT, .7); trick('fire', true);
+    puff(sg.xr, sg.y0 - .8, calmNow() ? 8 : 28, { c: '255,150,40', sp: .5, vx: 6, up: 2, up2: 4, r: 1.3 });
+    Sound.noise(.45, .13, 900); Sound.tone(190, .45, 'sawtooth', .05, { slide: 220 });
+  }
   function watch(d) {
-    const v = ST_CARS[veh], gn = groundNormal(), sp = Math.hypot(car.vx, car.vy);
+    const v = ST_CARS[veh];
+    if (car.scripted) { wheel += car.v * d / v.rw; return; }
+    const gn = groundNormal(), sp = Math.hypot(car.vx, car.vy);
     wheel += car.vx * d / v.rw;
+    for (const sg of segs) if (sg.k === 'fire' && !sg.hit && car.x >= sg.xr - .05) { sg.hit = true; if (car.y > sg.y0 - 1.75 && car.y < sg.y0 + .35) fireBurst(sg); }
+    if (airT > .6) trick('air');
     const tgt = gn ? Math.atan2(gn[0], -gn[1]) : clamp(Math.atan2(car.vy, Math.max(car.vx, 1)) * .8, -.7, .7);
     ang += (tgt - ang) * Math.min(1, d * 9);
     if (!flew && airT > .45) { flew = true; Sound.tone(880, .6, 'sine', .04, { slide: -520 }); UI.say(pick(['Wheee!', 'Whoa!', 'Wow, we are flying!'])); }
     if (car.y > Ly.waterY + .12) return splash();
     if (!done && car.x > Ly.flag) return finish();
-    if (done && (car.x > WW + 1.5 || runT - doneT > 2.2)) { world.remove(car); car = null; mode = 'park'; return resetRun(); }
+    if (done && (car.x > WW + 1.5 || runT - doneT > 2.2)) { dropCar(); mode = 'park'; return resetRun(); }
     if (car.x < -1.5 || car.y < -9) return poof();
     stuck = runT > .8 && sp < .45 && gn ? stuck + d : 0;
     if (stuck > 1.3) { if (shoved < 1) { shoved++; stuck = 0; car.vx += 4; car.vy -= 1.5; } else poof(); }
   }
   function splash() {
-    const x = car.x; world.remove(car); car = null; mode = 'sink'; sank = { x, y: Ly.waterY - .05, t: 0, a: ang };
+    const x = car.x; dropCar(); mode = 'sink'; sank = { x, y: Ly.waterY - .05, t: 0, a: ang }; trick('splash');
     puff(x, Ly.waterY, calmNow() ? 14 : 34, { sp: .6, up: 3, up2: 7 }); rings.push({ x, t: 0 }, { x, t: -.15 });
     Sound.noise(.6, .17, 1000); Sound.noise(.4, .1, 380, .05); Sound.tone(240, .35, 'sine', .1, { slide: -130 });
     [.25, .43, .6].forEach(dl => Sound.tone(300 + Math.random() * 200, .14, 'sine', .06, { slide: 380, delay: dl }));
     UI.say(pick(SPLASH));
-    later(() => { duck = { x, t: 0 }; Sound.tone(560, .1, 'square', .035, { slide: -220 }); Sound.tone(540, .12, 'square', .035, { slide: -200, delay: .13 }); }, 900);
+    /* a friend pops up where the car went in: a duck, a shark who leaps, a dolphin who leaps or a whale who sprays */
+    later(() => {
+      const kind = critters(); duck = { x, t: 0, kind };
+      if (kind === 'duck') { Sound.tone(560, .1, 'square', .035, { slide: -220 }); Sound.tone(540, .12, 'square', .035, { slide: -200, delay: .13 }); }
+      else if (kind === 'shark') { Sound.whoosh(); Sound.tone(160, .25, 'sawtooth', .05, { slide: 120 }); [.55, .72].forEach(dl => Sound.tone(230, .07, 'square', .06, { delay: dl })); }
+      else if (kind === 'dolphin') [0, .14, .28].forEach(dl => Sound.tone(1500, .11, 'sine', .05, { slide: 800, delay: dl }));
+      else { Sound.tone(120, 1.1, 'sine', .08, { slide: -50 }); Sound.noise(.5, .06, 1200, .3); }
+    }, 900);
     later(() => resetRun(), 2400);
   }
   function finish() {
-    done = true; doneT = runT; Sound.yay(); cheer(box, true); UI.say(praise() + ' The car made it across!');
+    done = true; doneT = runT; Sound.yay(); cheer(box, true); UI.say(praise() + ' The car made it across!'); trick('finish');
     puff(Ly.flag, Ly.yB - 1.4, calmNow() ? 6 : 18, { c: '255,214,90', sp: 1.2, up: 1, up2: 4, r: 1.2 });
   }
   function poof() {
-    puff(car.x, car.y, 8, { c: '255,255,255', up: 1, up2: 2 }); world.remove(car); car = null; mode = 'sink'; Sound.soft(); UI.say('Oops! Let’s try again.');
+    puff(car.x, car.y, 8, { c: '255,255,255', up: 1, up2: 2 }); dropCar(); mode = 'sink'; Sound.soft(); UI.say('Oops! Let’s try again.');
     later(() => resetRun(), 900);
   }
   /* ---- drawing ---- */
   function cliff(x0, x1, top, bottom) {
-    const u = sc; g.fillStyle = '#b98a5a'; g.fillRect(x0 * u, top * u, (x1 - x0) * u, (bottom - top) * u);
-    g.fillStyle = '#a07445'; for (let k = 0; k < 7; k++) g.fillRect((x0 + (x1 - x0) * ((k * .37 + .1) % 1)) * u, (top + .6 + (k % 3) * .55) * u, u * .5, u * .14);
-    g.fillStyle = '#86c08f'; g.fillRect(x0 * u, top * u, (x1 - x0) * u, u * .2); g.fillStyle = '#6fae79'; g.fillRect(x0 * u, (top + .17) * u, (x1 - x0) * u, u * .05);
+    const u = sc, T = th(); g.fillStyle = T.rock; g.fillRect(x0 * u, top * u, (x1 - x0) * u, (bottom - top) * u);
+    g.fillStyle = T.rock2; for (let k = 0; k < 7; k++) g.fillRect((x0 + (x1 - x0) * ((k * .37 + .1) % 1)) * u, (top + .6 + (k % 3) * .55) * u, u * .5, u * .14);
+    g.fillStyle = T.grass; g.fillRect(x0 * u, top * u, (x1 - x0) * u, u * .2); g.fillStyle = T.grass2; g.fillRect(x0 * u, (top + .17) * u, (x1 - x0) * u, u * .05);
   }
   const groundAt = x => x >= Ly.xB ? Ly.yB : Ly.isl && x >= Ly.ix0 && x <= Ly.ix1 ? Ly.yI : Ly.waterY + .3;
   function roadSeg(sg) {
@@ -6384,6 +6520,24 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
       for (let i = 0; i < 2; i++) { const f = .3 + i * .36, cx = x0 + (x1 - x0) * f, cy = y0 + (y1 - y0) * f + th * .5; g.save(); g.translate(cx, cy); g.rotate(a); g.fillStyle = `rgba(255,236,90,${pulse})`; g.beginPath(); g.moveTo(-.09 * u, -.08 * u); g.lineTo(.1 * u, 0); g.lineTo(-.09 * u, .08 * u); g.closePath(); g.fill(); g.restore(); }
     }
     g.fillStyle = '#4f8fd6'; g.fillRect(x1 - .06 * u, y1 - .02 * u, .12 * u, th + .06 * u);   // the blue clip where two pieces join
+    if (sg.k === 'loop') {
+      const cx = sg.xc * u, cy = (sg.y0 - sg.R) * u, R = sg.R * u;
+      g.lineCap = 'butt'; g.lineWidth = th; g.strokeStyle = '#e8801e'; g.beginPath(); g.arc(cx, cy, R + th / 2, 0, TAU); g.stroke();
+      g.lineWidth = Math.max(2, u * .06); g.strokeStyle = '#ffb457'; g.beginPath(); g.arc(cx, cy, R + 1, 0, TAU); g.stroke();
+      g.lineWidth = Math.max(2, u * .04); g.strokeStyle = '#b8570c'; g.beginPath(); g.arc(cx, cy, R + th, 0, TAU); g.stroke();
+      g.fillStyle = '#4f8fd6'; g.fillRect(cx - .06 * u, cy - R - th - .03 * u, .12 * u, th + .08 * u);
+    }
+    if (sg.k === 'fire') {
+      const cx = sg.xr * u, cy = (sg.y0 - .82) * u, rx = .26 * u, ry = .82 * u, burn = clamp(1 - (t - sg.burn) / .6, 0, 1);
+      g.lineWidth = u * .17; g.strokeStyle = '#c2410c'; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, TAU); g.stroke();
+      g.lineWidth = u * .1; g.strokeStyle = '#ff9a1f'; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, TAU); g.stroke();
+      g.lineWidth = u * .04; g.strokeStyle = '#ffe45e'; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, TAU); g.stroke();
+      for (let i = 0; i < 10; i++) {
+        const a = i / 10 * TAU + .3, ex = cx + Math.cos(a) * rx, ey = cy + Math.sin(a) * ry, fl = (.2 + .12 * Math.sin(t * 11 + i * 1.7) + burn * .28) * u, nx = Math.cos(a), ny = Math.sin(a);
+        g.fillStyle = '#ff7a1a'; g.beginPath(); g.moveTo(ex - ny * .07 * u, ey + nx * .07 * u); g.lineTo(ex + nx * fl * .55, ey + ny * fl); g.lineTo(ex + ny * .07 * u, ey - nx * .07 * u); g.closePath(); g.fill();
+        g.fillStyle = '#ffd54a'; g.beginPath(); g.moveTo(ex - ny * .035 * u, ey + nx * .035 * u); g.lineTo(ex + nx * fl * .3, ey + ny * fl * .55); g.lineTo(ex + ny * .035 * u, ey - nx * .035 * u); g.closePath(); g.fill();
+      }
+    }
     g.restore();
   }
   function warnSign(x, y) {
@@ -6394,17 +6548,18 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
   }
   function draw() {
     const W = C.W, H = C.H, u = sc, Y = Ly.waterY, v = ST_CARS[veh];
-    const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#cfe9fb'); bg.addColorStop(1, '#f6f0e4'); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-    g.fillStyle = 'rgba(255,255,255,.8)';
+    const T = th(), bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, T.sky[0]); bg.addColorStop(1, T.sky[1]); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    if (T.night) for (let i = 0; i < 34; i++) { g.fillStyle = `rgba(255,255,240,${(.35 + .45 * Math.sin(t * 1.7 + i * 2.1)).toFixed(2)})`; g.fillRect((i * .6180339 % 1) * W, (i * .7548777 % 1) * (Y * u * .62), 2 + i % 2, 2 + i % 2); }
+    g.fillStyle = T.cloud;
     for (const [cx, cy, z] of CLOUDS) { const x = ((cx * W + t * 5 * z) % (W + 200)) - 100, y = cy * H * .7; for (const [dx, dy, r] of [[0, 0, 26], [28, 6, 20], [-28, 8, 18], [8, -12, 20]]) { g.beginPath(); g.arc(x + dx * z, y + dy * z, r * z, 0, TAU); g.fill(); } }
-    { const sx = W * .14, sy = Math.max(u * 1.3, H * .1); const gl = g.createRadialGradient(sx, sy, u * .3, sx, sy, u * 2.4); gl.addColorStop(0, 'rgba(255,236,150,.8)'); gl.addColorStop(1, 'rgba(255,236,150,0)'); g.fillStyle = gl; g.beginPath(); g.arc(sx, sy, u * 2.4, 0, TAU); g.fill(); g.fillStyle = '#ffe27a'; g.beginPath(); g.arc(sx, sy, u * .7, 0, TAU); g.fill(); }
-    for (const [k, col, hh, ph] of [[1, '#cfe3d4', 3.2, .5], [2, '#b9d8c2', 2.1, 2.1]]) { g.fillStyle = col; g.beginPath(); g.moveTo(0, Y * u); for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, (Y - 1 - hh * (.55 + .45 * Math.sin(x / u * .38 * k + ph))) * u); g.lineTo(W, Y * u); g.closePath(); g.fill(); }
-    drawEmoji(g, '🎈', u * 1.5, ((t * 9 + W * .6) % (W + 160)) - 80, H * .22 + Math.sin(t * .8) * u * .15);
-    g.fillStyle = '#5ea6e0'; g.fillRect(0, Y * u, W, H - Y * u);
+    { const sx = W * .14, sy = Math.max(u * 1.3, H * .1); const gl = g.createRadialGradient(sx, sy, u * .3, sx, sy, u * 2.4); gl.addColorStop(0, `rgba(${T.glow},.8)`); gl.addColorStop(1, `rgba(${T.glow},0)`); g.fillStyle = gl; g.beginPath(); g.arc(sx, sy, u * 2.4, 0, TAU); g.fill(); g.fillStyle = T.sun; g.beginPath(); g.arc(sx, sy, u * .7, 0, TAU); g.fill(); }
+    for (const [k, col, hh, ph] of [[1, T.hill[0], 3.2, .5], [2, T.hill[1], 2.1, 2.1]]) { g.fillStyle = col; g.beginPath(); g.moveTo(0, Y * u); for (let x = 0; x <= W + 8; x += 8) g.lineTo(x, (Y - 1 - hh * (.55 + .45 * Math.sin(x / u * .38 * k + ph))) * u); g.lineTo(W, Y * u); g.closePath(); g.fill(); }
+    drawEmoji(g, T.deco, u * 1.5, ((t * 9 + W * .6) % (W + 160)) - 80, H * .22 + Math.sin(t * .8) * u * .15);
+    g.fillStyle = T.water; g.fillRect(0, Y * u, W, H - Y * u);
     /* the tower, the island and the bank */
-    g.fillStyle = '#b98a5a'; g.beginPath(); g.moveTo(-u, Ly.yT * u); g.lineTo(Ly.xs0 * u, Ly.yT * u); g.lineTo(Ly.xS * u, Ly.yS * u); g.lineTo(Ly.xS * u, H); g.lineTo(-u, H); g.closePath(); g.fill();
-    g.fillStyle = '#a07445'; for (let k = 0; k < 5; k++) g.fillRect((.2 + k * .55 % Math.max(.5, Ly.xs0 - .4)) * u, (Ly.yT + .7 + (k % 3) * .75) * u, u * .5, u * .14);
-    g.strokeStyle = '#86c08f'; g.lineWidth = u * .2; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-u, (Ly.yT + .1) * u); g.lineTo(Ly.xs0 * u, (Ly.yT + .1) * u); g.lineTo(Ly.xS * u, (Ly.yS + .1) * u); g.stroke();
+    g.fillStyle = T.rock; g.beginPath(); g.moveTo(-u, Ly.yT * u); g.lineTo(Ly.xs0 * u, Ly.yT * u); g.lineTo(Ly.xS * u, Ly.yS * u); g.lineTo(Ly.xS * u, H); g.lineTo(-u, H); g.closePath(); g.fill();
+    g.fillStyle = T.rock2; for (let k = 0; k < 5; k++) g.fillRect((.2 + k * .55 % Math.max(.5, Ly.xs0 - .4)) * u, (Ly.yT + .7 + (k % 3) * .75) * u, u * .5, u * .14);
+    g.strokeStyle = T.grass; g.lineWidth = u * .2; g.lineJoin = 'round'; g.beginPath(); g.moveTo(-u, (Ly.yT + .1) * u); g.lineTo(Ly.xs0 * u, (Ly.yT + .1) * u); g.lineTo(Ly.xS * u, (Ly.yS + .1) * u); g.stroke();
     cliff(Ly.xB, WW + .2, Ly.yB, WH + 1);
     if (Ly.isl) cliff(Ly.ix0, Ly.ix1, Ly.yI, WH + 1);
     /* posts under the track, then the pieces */
@@ -6428,11 +6583,15 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
       const fw = u * .95, fh = u * .55, cw = fw / 6; for (let i = 0; i < 6; i++) for (let j = 0; j < 3; j++) { g.fillStyle = (i + j) % 2 ? '#3b3550' : '#fff'; g.fillRect(fx + i * cw, top + j * fh / 3 + Math.sin(t * 5 + i * .9) * u * .04 * (i / 5), cw + .5, fh / 3 + .5); } }
     /* the car, parked or on its way, or sinking */
     if (mode === 'park') { const p = parkPose(); g.save(); g.translate(p.x * u, p.y * u); g.rotate(ang); stDraw(g, v, u * VS, wheel, t); g.restore(); }
-    else if (car) { g.save(); g.translate(car.x * u, car.y * u); g.rotate(ang); stDraw(g, v, u * VS, wheel, t); g.restore(); }
+    else if (car) { g.save(); g.translate(car.x * u, car.y * u); g.rotate(ang); if (car.scripted && car.sk < 1) { const rc = v.r * VS * u; g.translate(0, rc * car.sk); g.scale(car.sk, car.sk); g.translate(0, -rc); } stDraw(g, v, u * VS, wheel, t, turboT > 0 || car.scripted ? 1 : v.rocket ? .55 : 0); g.restore(); }
     if (sank) { g.save(); g.translate(sank.x * u, sank.y * u); g.rotate(sank.a + sank.t * .5); stDraw(g, v, u * VS, wheel, t); g.restore(); }
-    if (duck) { const bob = Math.sin(t * 5) * .05, k = clamp(duck.t / .25, 0, 1); drawEmoji(g, '🦆', u * 1.4 * (.4 + .6 * k), duck.x * u, (Y - .4 + bob + (1 - k) * .8) * u); }
+    if (duck) {
+      if (duck.kind === 'duck') { const bob = Math.sin(t * 5) * .05, k = clamp(duck.t / .25, 0, 1); drawEmoji(g, '🦆', u * 1.4 * (.4 + .6 * k), duck.x * u, (Y - .4 + bob + (1 - k) * .8) * u); }
+      else if (duck.kind === 'whale') { const p = clamp(duck.t / 1.6, 0, 1); drawEmoji(g, '🐳', u * 2.4, duck.x * u, (Y + .45 - Math.sin(p * Math.PI) * 1.25) * u); }
+      else { const sh = duck.kind === 'shark', p = clamp(duck.t / 1.4, 0, 1); g.save(); g.translate(duck.x * u, (Y + .2 - Math.sin(p * Math.PI) * (sh ? 1.9 : 2.7)) * u); g.rotate((p - .5) * (sh ? .8 : 1.1)); drawEmoji(g, sh ? '🦈' : '🐬', u * (sh ? 1.9 : 1.6), 0, 0); g.restore(); }
+    }
     /* the water in front */
-    g.fillStyle = 'rgba(96,170,230,.62)'; g.beginPath(); g.moveTo(0, Y * u);
+    g.fillStyle = `rgba(${T.wf},.62)`; g.beginPath(); g.moveTo(0, Y * u);
     for (let x = 0; x <= W + 6; x += 6) g.lineTo(x, Y * u + Math.sin(x * .045 + t * 2.4) * 3);
     g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
     g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2; g.beginPath(); for (let x = 0; x <= W + 6; x += 6) g[x ? 'lineTo' : 'moveTo'](x, Y * u + Math.sin(x * .045 + t * 2.4) * 3); g.stroke();
@@ -6442,12 +6601,17 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
     for (const p of puffs) { g.fillStyle = `rgba(${p.c},${Math.max(0, Math.min(1, p.life * 1.4))})`; g.beginPath(); g.arc(p.x * u, p.y * u, u * .1 * p.r * Math.max(0, .5 + p.life), 0, TAU); g.fill(); }
   }
   ctx.loop(dt => {
-    const d = Math.min(dt, 50) / 1000; t += d; lay();
+    const d = Math.min(dt, 50) / 1000; t += d; lay(); turboT = Math.max(0, turboT - d);
     if (mode === 'run' && car) { runT += d; drive(d); }
     world.update(d, 3);
     if (mode === 'run' && car) watch(d);
     if (sank) { sank.t += d; sank.y += Math.min(2.2, 1 + sank.t * 2) * d; if (Math.random() < d * 14) bubbles.push({ x: sank.x + (Math.random() - .5) * .5, y: sank.y, r: .05 + Math.random() * .07, vy: -.9 - Math.random() * .8, life: 1 }); if (sank.t > 1.1) sank = null; }
-    if (duck) duck.t += d;
+    if (duck) {
+      duck.t += d;
+      if (duck.kind !== 'duck' && duck.t > (duck.kind === 'whale' ? 1.6 : 1.4)) duck = null;
+      else if (duck.kind === 'whale' && duck.t > .45 && duck.t < 1.25 && Math.random() < d * 45) puff(duck.x, Ly.waterY - .85, 1, { c: '215,238,255', sp: .15, vx: 1.6, up: 4.5, up2: 2.5, r: 1.1 });
+    }
+    if (turboT > 0 && car && !car.scripted && !calmNow() && Math.random() < d * 30) puff(car.x - .5, car.y, 1, { c: '255,170,50', sp: .1, vx: -2, up: .2, up2: .6, r: .7 });
     for (const p of puffs) { p.x += p.vx * d; p.y += p.vy * d; p.vy += 14 * d; p.life -= d * 1.3; }
     for (let i = puffs.length - 1; i >= 0; i--) if (puffs[i].life <= 0) puffs.splice(i, 1);
     for (const r of rings) r.t += d; while (rings.length && rings[0].t > 1) rings.shift();
@@ -6457,7 +6621,7 @@ game('build', 'Stunt Track', ICO.stunt, (el, ctx) => {
   ctx.on(C.cv, 'pointerdown', e => { if (mode !== 'park') return; const [x, y] = localXY(C.cv, e), p = parkPose(); if (Math.hypot(x / sc - p.x, y / sc - p.y) < 1.5) go(); });
   /*ST-HOOK*/
   lay();
-  UI.prompt('Build a track', 'Tap the pieces to build a track for the car. Then press go! Will it jump the river, or go splash?');
+  UI.prompt('Build a track', 'Tap the pieces to build a track. Try a boost, a loop-the-loop and a ring of fire, then press go! Collect all six stunt badges.');
 });
 
 /* =====================================================================
@@ -6660,32 +6824,101 @@ game('music', 'Play a Tune', ICO.piano, (el, ctx) => {
     { e: '🐮', name: 'Old MacDonald', n: [0, 0, 0, 4, 5, 5, 4, 2, 2, 1, 1, 0] },
     { e: '🔔', name: 'Jingle Bells', n: [2, 2, 2, 2, 2, 2, 2, 4, 0, 1, 2] },
     { e: '🎂', name: 'Happy Birthday', n: [0, 0, 1, 0, 3, 2, 0, 0, 1, 0, 4, 3] },
-    { e: '🌞', name: 'Ode to Joy', n: [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1] }
+    { e: '🌞', name: 'Ode to Joy', n: [2, 2, 3, 4, 4, 3, 2, 1, 0, 0, 1, 2, 2, 1, 1] },
+    { e: '⭐', name: 'Twinkle Twinkle', n: [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0] },
+    { e: '🐑', name: 'Mary Had a Little Lamb', n: [2, 1, 0, 1, 2, 2, 2, 1, 1, 1, 2, 4, 4] },
+    { e: '🚣', name: 'Row, Row, Row Your Boat', n: [0, 0, 0, 1, 2, 2, 1, 2, 3, 4] },
+    { e: '😴', name: 'Frère Jacques', n: [0, 1, 2, 0, 0, 1, 2, 0, 2, 3, 4, 2, 3, 4] },
+    { e: '🌉', name: 'London Bridge', n: [4, 5, 4, 3, 2, 3, 4, 1, 2, 3, 2, 3, 4] },
+    { e: '🕷️', name: 'Incy Wincy Spider', n: [4, 0, 0, 0, 1, 2, 2, 2, 1, 0, 1, 2, 0] }
   ];
   const keys = NOTES.map((f, i) => h('button', { class: 'pn-key', style: `--bc:${COLS[i]}`, 'aria-label': 'Piano key ' + (i + 1) }));
   const board = h('div', { class: 'pn-keys' }, keys), prog = h('div', { class: 'pn-prog', 'aria-hidden': 'true' });
   const tBtns = TUNES.map(tn => h('button', { class: 'xy-song', 'aria-label': tn.name, onclick: () => start(tn) }, emo(tn.e)));
   const bListen = h('button', { class: 'xy-song', 'aria-label': 'Hear the tune', hidden: true, onclick: () => listen() }, icon('speaker'));
-  el.append(h('div', { class: 'pn' }, h('div', { class: 'pn-top' }, tBtns, bListen), prog, board));
-  let tune = null, at = 0, demoing = false, gen = 0, misses = 0;
+  const bFollow = h('button', { class: 'xy-song', 'aria-label': 'Copy me', onclick: () => startFollow() }, emo('🦜'));
+  const bRec = h('button', { class: 'xy-song pn-rec', 'aria-label': 'Record your own tune', onclick: () => toggleRec() }, emo('🔴'));
+  const bPlay = h('button', { class: 'xy-song', 'aria-label': 'Play your tune back', hidden: true, onclick: () => playBack() }, emo('▶️'));
+  el.append(h('div', { class: 'pn' }, h('div', { class: 'pn-top' }, tBtns, h('span', { class: 'pn-sep' }), bFollow, bRec, bPlay, bListen), prog, board));
+  /* free = just playing; tune = a song with the next key glowing; follow = copy me, a longer run of notes each time; rec = recording your own */
+  let mode = 'free', tune = null, at = 0, demoing = false, gen = 0, misses = 0, seq = [], fAt = 0, fMiss = 0, rec = [], recT = 0, saved = null;
   function light(i) { const b = keys[i]; b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit'); }
-  function hint() { keys.forEach(b => b.classList.remove('nexty')); if (tune && !demoing && at < tune.n.length) keys[tune.n[at]].classList.add('nexty'); dots(); }
-  function dots() { [...prog.children].forEach((d, i) => d.classList.toggle('on', i < at)); }
+  function hint() {
+    keys.forEach(b => b.classList.remove('nexty'));
+    if (mode === 'tune' && tune && !demoing && at < tune.n.length) keys[tune.n[at]].classList.add('nexty');
+    else if (mode === 'follow' && !demoing && fMiss >= 2 && fAt < seq.length) keys[seq[fAt]].classList.add('nexty');
+    dots();
+  }
+  function dots() { const k = mode === 'follow' ? fAt : at; [...prog.children].forEach((d, i) => d.classList.toggle('on', i < k)); }
+  function playNote(k) { Sound.init(); Sound.piano(NOTES[k]); light(k); }
+  /* back to just playing: stops a song, a copy-me game, a recording or a playback */
+  function reset() {
+    gen++; demoing = false; tune = null; at = 0; seq = []; fAt = 0; fMiss = 0;
+    if (mode === 'rec') endRec(false);
+    mode = 'free'; tBtns.forEach(b => b.classList.remove('on')); bFollow.classList.remove('on'); bListen.hidden = true; prog.replaceChildren(); hint();
+  }
   function start(tn) {
-    Sound.tap(); gen++; demoing = false; tune = tn; at = 0; misses = 0;
+    Sound.tap(); reset(); mode = 'tune'; tune = tn; misses = 0;
     tBtns.forEach((b, k) => b.classList.toggle('on', TUNES[k] === tn));
     prog.replaceChildren(...tn.n.map(() => h('i'))); bListen.hidden = false; hint();
     UI.prompt(tn.name, `Let’s play ${tn.name}! Press the glowing key.`);
   }
   async function finish() {
-    const done = tune; tune = null; tBtns.forEach(b => b.classList.remove('on')); bListen.hidden = true; hint();
+    const done = tune; reset();
     await ctx.wait(500); if (!ctx.alive) return;
     Sound.yay(); cheer(board, true);
-    UI.prompt('Play a tune!', `${praise()} You played ${done.name}!`);
+    UI.prompt('Play a tune!', `${praise()} You played ${done.name}! Pick another tune, or press the parrot to copy notes.`);
+  }
+  /* copy me: the piano plays one note, then two, then three... and you play them back */
+  function startFollow() {
+    Sound.tap(); reset(); mode = 'follow'; bFollow.classList.add('on');
+    UI.prompt('Copy me', 'Copy me! Listen to the piano, then play the same notes.');
+    followRound(true, 1300);
+  }
+  function followRound(grow, lead) {
+    if (grow) { let k; do k = rnd(NOTES.length); while (seq.length && k === seq[seq.length - 1]); seq.push(k); }
+    fAt = 0; fMiss = 0; demoing = true; const g = ++gen;
+    prog.replaceChildren(...seq.map(() => h('i'))); hint();
+    seq.forEach((k, j) => ctx.timeout(() => { if (g === gen) playNote(k); }, lead + j * 560));
+    ctx.timeout(() => { if (g !== gen) return; demoing = false; hint(); UI.say(seq.length === 1 ? 'Now you play!' : 'Your turn!'); }, lead + seq.length * 560 + 150);
+  }
+  async function followDone() {
+    const g = gen, n = seq.length; demoing = true; dots();
+    await ctx.wait(600); if (!ctx.alive || g !== gen) return;
+    if (n >= 8) {
+      Sound.yay(); cheer(board, true); UI.prompt('Copy me', `${praise()} You copied eight notes! Let’s start again.`);
+      await ctx.wait(2600); if (!ctx.alive || g !== gen) return;
+      seq = []; followRound(true, 700);
+    } else { Sound.chime(); UI.say(`${praise()} Now one more.`); followRound(true, 1500); }
+  }
+  /* record your own tune, then play it back */
+  function toggleRec() {
+    Sound.tap();
+    if (mode === 'rec') { endRec(true); return; }
+    reset(); mode = 'rec'; rec = []; bRec.classList.add('on');
+    UI.prompt('Record', 'Play your own tune! Press the red button again when you are done.');
+  }
+  function endRec(say) {
+    bRec.classList.remove('on'); mode = 'free';
+    if (rec.length) { saved = rec; bPlay.hidden = false; if (say) UI.prompt('Play a tune!', 'Lovely tune! Press play to hear it back.'); }
+    else if (say) UI.prompt('Play a tune!', 'Press the red button, then play some notes.');
+  }
+  function playBack() {
+    if (!saved || !saved.length) return;
+    Sound.tap(); reset(); demoing = true; const g = gen;
+    saved.forEach(([ms, k]) => ctx.timeout(() => { if (g === gen) playNote(k); }, 300 + ms));
+    ctx.timeout(() => { if (g === gen) demoing = false; }, 300 + saved[saved.length - 1][0] + 700);
   }
   function press(i) {
-    Sound.init(); Sound.piano(NOTES[i]); light(i);
-    if (!tune || demoing) return;
+    playNote(i);
+    if (mode === 'rec') { const now = performance.now(); if (!rec.length) recT = now; rec.push([now - recT, i]); if (rec.length >= 40) endRec(true); return; }
+    if (demoing) return;
+    if (mode === 'follow') {
+      if (i === seq[fAt]) { fMiss = 0; fAt++; if (fAt >= seq.length) followDone(); else hint(); }
+      else { fMiss++; Sound.soft(); if (fMiss === 3) { UI.say('Listen again.'); followRound(false, 700); } else hint(); }
+      return;
+    }
+    if (!tune) return;
     if (i === tune.n[at]) { misses = 0; at++; if (at >= tune.n.length) { dots(); finish(); } else hint(); }
     else if (++misses === 3) { misses = 0; UI.say('Press the glowing key.'); }
   }
@@ -6693,7 +6926,7 @@ game('music', 'Play a Tune', ICO.piano, (el, ctx) => {
   function listen() {
     if (!tune || demoing) return;
     Sound.tap(); const g = ++gen, tn = tune; demoing = true; at = 0; hint(); UI.say(`Listen to ${tn.name}.`);
-    tn.n.forEach((k, j) => ctx.timeout(() => { if (g !== gen) return; Sound.init(); Sound.piano(NOTES[k]); light(k); }, 900 + j * 430));
+    tn.n.forEach((k, j) => ctx.timeout(() => { if (g === gen) playNote(k); }, 900 + j * 430));
     ctx.timeout(() => { if (g !== gen) return; demoing = false; hint(); UI.say('Now you play! Press the glowing key.'); }, 900 + tn.n.length * 430 + 300);
   }
   /* sliding a finger along the keys plays each one it crosses */
@@ -6710,13 +6943,32 @@ game('music', 'Play a Tune', ICO.piano, (el, ctx) => {
   });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => ctx.on(board, ev, e => last.delete(e.pointerId)));
   ctx.on(window, 'keydown', e => { const i = '12345678'.indexOf(e.key); if (i >= 0 && !e.repeat) press(i); });
-  UI.prompt('Play a tune!', 'Play a tune! Pick a song, or just press the keys.');
+  UI.prompt('Play a tune!', 'Play a tune! Pick a song, press the parrot to copy notes, or just press the keys.');
 });
 
 /* =====================================================================
    Which Instrument?: hear it, then pick the one that is playing.
    ===================================================================== */
+/* Little pictures for the instruments that have no emoji */
+const INS_ART = {
+  xylophone: () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('rect', { x: 6, y: 58, width: 88, height: 6, rx: 3, fill: '#a8744f' }), s('rect', { x: 6, y: 36, width: 88, height: 6, rx: 3, fill: '#a8744f' }),
+    [['#e8594f', 60], ['#f39233', 52], ['#f3c13a', 44], ['#8bc34a', 36], ['#4f8fd6', 28]].map(([c, l], i) => s('rect', { x: 8 + i * 17, y: 82 - l, width: 14, height: l, rx: 4, fill: c, stroke: shade(c, -.22), 'stroke-width': 2 })),
+    s('path', { d: 'M22 10 L40 38', stroke: '#a8744f', 'stroke-width': 4, 'stroke-linecap': 'round' }), s('circle', { cx: 20, cy: 8, r: 6.5, fill: '#e8594f' })),
+  triangle: () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('path', { d: 'M50 18 L84 80 H16 Z', fill: 'none', stroke: '#9aa6b8', 'stroke-width': 8, 'stroke-linejoin': 'round' }), s('path', { d: 'M50 18 V6', stroke: '#7a6a55', 'stroke-width': 3 }),
+    s('path', { d: 'M76 22 L96 64', stroke: '#a8744f', 'stroke-width': 5, 'stroke-linecap': 'round' })),
+  cymbal: () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('rect', { x: 48, y: 50, width: 4, height: 44, fill: '#7a7a8a' }), s('ellipse', { cx: 50, cy: 60, rx: 42, ry: 12, fill: '#e7b73c', stroke: '#c4921f', 'stroke-width': 3 }),
+    s('ellipse', { cx: 50, cy: 56, rx: 14, ry: 5, fill: '#f6d36b' }), s('ellipse', { cx: 50, cy: 36, rx: 40, ry: 11, fill: '#f3c13a', stroke: '#c4921f', 'stroke-width': 3 }), s('ellipse', { cx: 50, cy: 33, rx: 13, ry: 4.5, fill: '#fbe08a' })),
+  tambourine: () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('circle', { cx: 50, cy: 50, r: 38, fill: '#f0d9b0', stroke: '#a8744f', 'stroke-width': 8 }), s('circle', { cx: 50, cy: 50, r: 27, fill: '#fbf0da' }),
+    Array.from({ length: 8 }, (_, i) => s('circle', { cx: 50 + Math.cos(i * Math.PI / 4) * 38, cy: 50 + Math.sin(i * Math.PI / 4) * 38, r: 6, fill: '#f3c13a', stroke: '#c4921f', 'stroke-width': 2 }))),
+  maracas: () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('g', { transform: 'rotate(-20 30 60)' }, s('rect', { x: 27, y: 52, width: 7, height: 40, rx: 3, fill: '#a8744f' }), s('ellipse', { cx: 30, cy: 36, rx: 15, ry: 21, fill: '#e8594f', stroke: '#b8403a', 'stroke-width': 3 }), s('circle', { cx: 25, cy: 29, r: 3, fill: '#fff', opacity: .7 })),
+    s('g', { transform: 'rotate(20 70 60)' }, s('rect', { x: 66, y: 52, width: 7, height: 40, rx: 3, fill: '#a8744f' }), s('ellipse', { cx: 70, cy: 36, rx: 15, ry: 21, fill: '#4f8fd6', stroke: '#3a6fb0', 'stroke-width': 3 }), s('circle', { cx: 65, cy: 29, r: 3, fill: '#fff', opacity: .7 }))),
+  harp: () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, Array.from({ length: 6 }, (_, i) => s('path', { d: `M${30 + i * 8} ${86 - i * 4} L${30 + i * 8} ${26 + i * 7}`, stroke: '#b9c4d4', 'stroke-width': 2.4 })),
+    s('path', { d: 'M24 90 H76 M26 90 Q18 40 32 16 Q54 8 78 24', fill: 'none', stroke: '#c9922f', 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })),
+  flute: () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('g', { transform: 'rotate(-35 50 50)' }, s('rect', { x: 4, y: 42, width: 92, height: 16, rx: 8, fill: '#c8d3e0', stroke: '#8d9bb0', 'stroke-width': 3 }), [20, 34, 48, 62, 76].map(x => s('circle', { cx: x, cy: 50, r: 3.4, fill: '#5b6b82' })))),
+  whistle: () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('path', { d: 'M12 38 H62 Q92 38 92 62 Q92 86 66 86 Q40 86 40 62 V56 H12Z', fill: '#e8594f', stroke: '#b8403a', 'stroke-width': 3, 'stroke-linejoin': 'round' }), s('circle', { cx: 66, cy: 62, r: 10, fill: '#fff' }), s('rect', { x: 16, y: 42, width: 42, height: 5, rx: 2.5, fill: '#f4a19a' }))
+};
 game('music', 'Which Instrument?', '🎺', (el, ctx) => {
+  const ding = () => { Sound.tone(3136, 1.4, 'sine', .07, { attack: .002 }); Sound.tone(5274, .8, 'sine', .025, { attack: .002 }); };
   const INST = [
     { id: 'piano', e: '🎹', n: 'piano', len: 1900, ev: [[0, 523.25], [380, 659.25], [760, 783.99], [1140, 659.25], [1520, 1046.5]].map(([ms, f]) => [ms, () => Sound.piano(f)]) },
     { id: 'drum', e: '🥁', n: 'drum', len: 1900, ev: [[0, () => Sound.kick()], [320, () => Sound.snare()], [640, () => Sound.kick()], [960, () => Sound.snare()], [1250, () => Sound.tom(230)], [1450, () => Sound.tom(170)], [1650, () => Sound.tom(120)]] },
@@ -6724,27 +6976,60 @@ game('music', 'Which Instrument?', '🎺', (el, ctx) => {
     { id: 'trumpet', e: '🎺', n: 'trumpet', len: 1900, ev: [[0, () => Sound.horn(392, .3, { cut: [700, 2800], v: .09 })], [420, () => Sound.horn(392, .3, { cut: [700, 2800], v: .09 })], [840, () => Sound.horn(523.25, .9, { cut: [700, 3000], v: .1, attack: .03 })]] },
     { id: 'violin', e: '🎻', n: 'violin', len: 2300, ev: [[0, () => Sound.horn(440, 1.05, { vib: 6, attack: .2, cut: [1400, 2400], v: .07 })], [1150, () => Sound.horn(523.25, 1.05, { vib: 6, attack: .2, cut: [1400, 2400], v: .07 })]] },
     { id: 'guitar', e: '🎸', n: 'guitar', len: 2000, ev: [[0, 164.81], [260, 196], [520, 246.94], [780, 329.63], [1040, 246.94], [1300, 196]].map(([ms, f]) => [ms, () => Sound.pluck(f, .32)]) },
-    { id: 'sax', e: '🎷', n: 'saxophone', len: 2300, ev: [[0, 330], [520, 392], [1040, 440], [1560, 392]].map(([ms, f]) => [ms, () => Sound.horn(f, .55, { cut: [500, 1700], v: .085, attack: .06, vib: 3 })]) }
+    { id: 'sax', e: '🎷', n: 'saxophone', len: 2300, ev: [[0, 330], [520, 392], [1040, 440], [1560, 392]].map(([ms, f]) => [ms, () => Sound.horn(f, .55, { cut: [500, 1700], v: .085, attack: .06, vib: 3 })]) },
+    { id: 'flute', art: INS_ART.flute, n: 'flute', len: 2300, ev: [[0, 784, .5], [550, 880, .5], [1100, 988, .5], [1650, 784, .55]].map(([ms, f, d]) => [ms, () => { Sound.tone(f, d, 'sine', .1, { attack: .09 }); Sound.tone(f * 2, d, 'sine', .018, { attack: .09 }); Sound.noise(d * .8, .012, 4500); }]) },
+    { id: 'harp', art: INS_ART.harp, n: 'harp', len: 2300, ev: [261.63, 329.63, 392, 523.25, 659.25, 783.99, 1046.5].map((f, i) => [i * 150, () => Sound.pluck(f, .9)]) },
+    { id: 'xylophone', art: INS_ART.xylophone, n: 'xylophone', len: 2100, ev: [523.25, 587.33, 659.25, 783.99, 1046.5].map((f, i) => [i * 240, () => Sound.mallet(f, .18)]) },
+    { id: 'triangle', art: INS_ART.triangle, n: 'triangle', len: 2800, ev: [[0, ding], [800, ding], [1400, ding], [1800, ding]] },
+    { id: 'cymbal', art: INS_ART.cymbal, n: 'cymbal', len: 2900, ev: [[0, () => Sound.crash()], [1500, () => Sound.crash()]] },
+    { id: 'tambourine', art: INS_ART.tambourine, n: 'tambourine', len: 1900, ev: [...Array.from({ length: 8 }, (_, i) => [i * 110, () => { Sound.noise(.1, .09, 6800); Sound.tone(4200, .06, 'sine', .02); }]), [1000, () => { Sound.tom(320); Sound.noise(.2, .1, 6000); }]] },
+    { id: 'maracas', art: INS_ART.maracas, n: 'maracas', len: 1900, ev: [0, 170, 520, 690, 1040, 1210].map(ms => [ms, () => Sound.noise(.11, .11, 4800)]) },
+    { id: 'whistle', art: INS_ART.whistle, n: 'whistle', len: 2200, ev: [[0, () => Sound.tone(1900, .32, 'sine', .07, { slide: 700, attack: .02 })], [520, () => Sound.tone(1900, .32, 'sine', .07, { slide: 700, attack: .02 })], [1040, () => { Sound.tone(1700, .5, 'sine', .07, { slide: 900, attack: .02 }); Sound.tone(2600, .5, 'sine', .07, { slide: -900, attack: .02, delay: .5 }); }]] }
   ];
+  /* which instrument, then now and then: higher or lower, fast or slow, louder or quieter, and how many dings */
+  const KINDS = ['which', 'pitch', 'which', 'tempo', 'which', 'count', 'loud'], SCALE = [392, 440, 493.88, 523.25, 587.33, 659.25, 783.99, 880];
   const deck = makeDeck(INST); let ear = null, cur = null, gen = 0;
   function hear(t) {
     if (!ctx.alive || !t) return;
     Sound.init(); const g = ++gen; t.ev.forEach(([ms, fn]) => ctx.timeout(() => { if (g === gen) fn(); }, ms));
     if (ear) { ear.classList.add('on'); ctx.timeout(() => { if (g === gen && ear) ear.classList.remove('on'); }, t.len); }
   }
+  const two = (val, ...pairs) => pairs.map(([v, node, label]) => ({ value: v, node, label }));
   quiz(el, ctx, {
     showClass: 'show-ins',
-    round(show) {
-      const t = deck(), others = sample(INST.filter(x => x !== t), S.choices - 1); cur = t;
+    round(show, info) {
+      const kind = KINDS[info.n % KINDS.length];
+      let t, spec;
+      if (kind === 'pitch') {
+        const i = rnd(SCALE.length), j = (() => { let k; do k = rnd(SCALE.length); while (Math.abs(k - i) < 2); return k; })(), up = j > i;
+        t = { len: 1800, ev: [[0, () => Sound.piano(SCALE[i])], [900, () => Sound.piano(SCALE[j])]] };
+        spec = { prompt: ['Higher or lower?', 'Listen to two sounds. Was the second sound higher or lower?'], options: two(0, ['up', emo('🐦'), 'higher'], ['down', emo('🐘'), 'lower']), answer: up ? 'up' : 'down',
+          right: `${praise()} The second sound was ${up ? 'higher, like a little bird' : 'lower, like a big elephant'}.`, wrong: o => `Listen again. The second sound was ${up ? 'higher' : 'lower'}.` };
+      } else if (kind === 'tempo') {
+        const fast = Math.random() < .5, gap = fast ? 170 : 720, n = fast ? 7 : 4;
+        t = { len: n * gap + 500, ev: Array.from({ length: n }, (_, i) => [i * gap, () => Sound.tom(i % 2 ? 190 : 150)]) };
+        spec = { prompt: ['Fast or slow?', 'Listen to the drum. Is it fast or slow?'], options: two(0, ['fast', emo('🐇'), 'fast'], ['slow', emo('🐢'), 'slow']), answer: fast ? 'fast' : 'slow',
+          right: `${praise()} That was ${fast ? 'fast, like a bunny' : 'slow, like a turtle'}!`, wrong: () => `Listen again. Was the drum fast or slow?` };
+      } else if (kind === 'loud') {
+        const loud = Math.random() < .5, v1 = loud ? .03 : .3, v2 = loud ? .3 : .03, hit = v => () => { Sound.tone(262, .7, 'triangle', v, { attack: .01 }); Sound.noise(.05, v * .3, 1800); };
+        t = { len: 1900, ev: [[0, hit(v1)], [1000, hit(v2)]] };
+        spec = { prompt: ['Louder or quieter?', 'Listen to two sounds. Was the second sound louder or quieter?'], options: two(0, ['loud', emo('📢'), 'louder'], ['quiet', emo('🤫'), 'quieter']), answer: loud ? 'loud' : 'quiet',
+          right: `${praise()} The second sound was ${loud ? 'louder' : 'quieter'}.`, wrong: () => 'Listen again. Was the second sound louder or quieter?' };
+      } else if (kind === 'count') {
+        const n = 1 + rnd(S.choices >= 3 ? 4 : 3), pool = [1, 2, 3, 4, 5].filter(x => x !== n);
+        t = { len: n * 560 + 900, ev: Array.from({ length: n }, (_, i) => [i * 560, () => Sound.bell(1047)]) };
+        spec = { prompt: ['How many sounds?', 'Listen and count the bells. How many can you hear?'], options: shuffle([n, ...sample(pool, Math.max(1, moreOpts(info) - 1))]).map(x => ({ value: x, node: h('span', { text: String(x) }), label: NUMW[x] })), answer: n,
+          right: `${praise()} ${capFirst(NUMW[n])}! You heard ${NUMW[n]} bell${n > 1 ? 's' : ''}.`, wrong: () => 'Listen again and count the bells.' };
+      } else {
+        const x = deck(), others = sample(INST.filter(y => y !== x), moreOpts(info) - 1); t = x;
+        spec = { prompt: ['Which instrument?', 'Listen! Which instrument is playing?'], options: shuffle([x, ...others]).map(y => ({ value: y.id, node: y.art ? y.art() : emo(y.e), label: y.n, x: y })), answer: x.id,
+          right: `${praise()} That is the ${x.n}!`, wrong: o => `That is the ${o.x.n}. Listen again!` };
+      }
+      cur = t;
       ear = h('button', { class: 'ins-ear', 'aria-label': 'Hear the sound again', onclick: () => hear(t) }, icon('speaker'));
       show.append(ear);
-      return {
-        prompt: ['Which instrument?', 'Listen! Which instrument is playing?'],
-        options: shuffle([t, ...others]).map(x => ({ value: x.id, node: emo(x.e), label: x.n, x })),
-        answer: t.id,
-        right: () => `${praise()} That is the ${t.n}!`,
-        wrong: o => { ctx.timeout(() => hear(t), 1700); return `That is the ${o.x.n}. Listen again!`; }
-      };
+      const w = spec.wrong; spec.wrong = o => { ctx.timeout(() => hear(t), 1700); return w(o); };
+      return spec;
     },
     onRound: () => { const t = cur; ctx.timeout(() => { if (cur === t) hear(t); }, S.voice ? 2500 : 500); }
   });
@@ -6756,14 +7041,24 @@ game('music', 'Which Instrument?', '🎺', (el, ctx) => {
    ===================================================================== */
 game('music', 'Copy the Beat', ICO.beat, (el, ctx) => {
   /* each beat is a drum (L or R) and when it comes, counted in beats */
-  const PATS = [
+  let PATS = [
     [['L', 0], ['R', 1]],
     [['L', 0], ['R', 1], ['L', 2]],
     [['L', 0], ['L', 1], ['R', 2], ['R', 3]],
     [['L', 0], ['R', 1], ['R', 1.5], ['L', 3]],
     [['L', 0], ['R', .5], ['L', 1], ['R', 2], ['L', 2.5], ['R', 3]]
   ];
-  const BEAT = 540, GOAL = PATS.length, TOL = .4;   // a tap may be 0.4 of a beat early or late (about a fifth of a second)
+  const BEAT = 540, GOAL = PATS.length, TOL = .4;
+  /* after a sticker the beats are made up fresh, and they get longer and have quicker taps in them */
+  function makePats(lv) {
+    return Array.from({ length: GOAL }, (_, i) => {
+      const len = Math.min(8, 4 + i + (lv > 1 ? 1 : 0)), steps = lv > 1 ? [.5, .5, 1, 1, 1.5] : [1, 1, 1, .5, 1.5];
+      let o = 0; const p = [];
+      for (let k = 0; k < len; k++) { p.push([Math.random() < .5 ? 'L' : 'R', o]); o += pick(steps); }
+      if (new Set(p.map(x => x[0])).size < 2) p[p.length - 1][0] = p[0][0] === 'L' ? 'R' : 'L';
+      return p;
+    });
+  }   // a tap may be 0.4 of a beat early or late (about a fifth of a second)
   const SIDE = { L: { say: 'red', f: 150, col: '#e0524a' }, R: { say: 'blue', f: 235, col: '#4f8fd6' } };
   const dotsEl = h('div', { class: 'bt-dots', 'aria-hidden': 'true' });
   const drums = {};
@@ -6771,7 +7066,7 @@ game('music', 'Copy the Beat', ICO.beat, (el, ctx) => {
   const bEar = h('button', { class: 'pt-b', 'aria-label': 'Hear the beat again', onclick: () => { if (phase !== 'done') { Sound.tap(); demo(); } } }, icon('speaker'));
   const trail = makeTrail(GOAL);
   el.append(h('div', { class: 'bt' }, dotsEl, h('div', { class: 'bt-pair' }, drums.L, drums.R)), h('div', { class: 'pt' }, bEar, trail.el));
-  let round = 0, phase = 'demo', at = 0, last = 0, gen = 0, idle = 0, slow = 0, misses = 0, dots = [];
+  let round = 0, level = 0, phase = 'demo', at = 0, last = 0, gen = 0, idle = 0, slow = 0, misses = 0, dots = [];
   const pat = () => PATS[round], tol = () => TOL * (misses >= 2 ? 1.5 : 1) * BEAT;
   const lit = (i, cls) => { const d = dots[i]; if (d) d.classList.add(cls); };
   function bounce(k) { const d = drums[k]; d.classList.remove('hit'); void d.offsetWidth; d.classList.add('hit'); }
@@ -6791,7 +7086,7 @@ game('music', 'Copy the Beat', ICO.beat, (el, ctx) => {
     p.forEach(([k, o], i) => ctx.timeout(() => { if (g !== gen) return; hitSound(k); lit(i, 'demo'); }, t0 + o * BEAT));
     ctx.timeout(() => {
       if (g !== gen) return; phase = 'play'; dots.forEach(d => d.classList.remove('demo')); hint();
-      UI.prompt('Your turn', round === 0 ? 'Your turn! Tap the red drum, then the blue drum.' : 'Your turn! Play the same beat.'); wake();
+      UI.prompt('Your turn', round === 0 && !level ? 'Your turn! Tap the red drum, then the blue drum.' : 'Your turn! Play the same beat.'); wake();
     }, t0 + p[p.length - 1][1] * BEAT + 700);
   }
   /* if nothing happens for a while, play it again */
@@ -6823,7 +7118,7 @@ game('music', 'Copy the Beat', ICO.beat, (el, ctx) => {
     phase = 'done'; const g = gen; hint();
     await ctx.wait(350); if (!ctx.alive || g !== gen) return;
     cheer(drums.R); const full = trail.add(); await UI.say(`${praise()} You copied the beat!`); await ctx.wait(500); if (!ctx.alive) return;
-    if (full) finale(ctx, { again: () => { trail.reset(); round = 0; newRound(); } }); else { round++; newRound(); }
+    if (full) finale(ctx, { again: () => { trail.reset(); round = 0; level++; PATS = makePats(level); newRound(); } }); else { round++; newRound(); }
   }
   ctx.on(window, 'keydown', e => { if (e.repeat) return; if (e.key === 'ArrowLeft' || e.key === 'a') beat('L'); else if (e.key === 'ArrowRight' || e.key === 'd') beat('R'); });
   newRound();
@@ -6849,19 +7144,20 @@ ICO.face = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' },
    Car Wash: rub the muddy vehicle with the soapy sponge, then rinse the soap away.
    ===================================================================== */
 game('play', 'Car Wash', ICO.carwash, (el, ctx) => {
-  const VEH = [['🚗', 'car'], ['🚌', 'bus'], ['🚚', 'lorry'], ['🚜', 'tractor'], ['🚒', 'fire engine'], ['🚓', 'police car'], ['🚑', 'ambulance'], ['🚕', 'taxi'], ['🚐', 'van']];
+  const VEH = [['🚗', 'car'], ['🚌', 'bus'], ['🚚', 'lorry'], ['🚜', 'tractor'], ['🚒', 'fire engine'], ['🚓', 'police car'], ['🚑', 'ambulance'], ['🚕', 'taxi'], ['🚐', 'van'],
+    ['🏎️', 'racing car'], ['🛻', 'pickup truck'], ['🚙', 'jeep'], ['🚛', 'big lorry'], ['🛵', 'scooter'], ['✈️', 'aeroplane'], ['🚁', 'helicopter'], ['🚂', 'train']];
   const deck = makeDeck(VEH), trail = makeTrail(4);
   const box = h('div', { class: 'play-box cwash' }), tool = h('div', { class: 'pt-b cw-tool', 'aria-hidden': 'true' }, emo('🧽'));
   el.append(box, h('div', { class: 'pt' }, tool, trail.el));
   let rp = 0; const repaint = () => { cancelAnimationFrame(rp); rp = requestAnimationFrame(() => { if (ctx.alive) paintAll(); }); };
   const A = fillCanvas(ctx, box, repaint, 'cw-a'), M = fillCanvas(ctx, box, repaint, 'cw-m', { willReadFrequently: true }), F = fillCanvas(ctx, box, () => {}, 'cw-f'), P = fillCanvas(ctx, box, () => {}, 'cw-p');
   ctx.onDestroy(() => cancelAnimationFrame(rp));
-  let veh = null, stage = 1, lay = null, inside = [], soap = [], rinse = [], nIn = 0, nSoap = 0, nRinse = 0, parts = [], lastTouch = 0, lastSnd = 0, lastP = new Map(), busy = false, nSparkle = 0, armed = true;
+  let veh = null, stage = 1, lay = null, inside = [], soap = [], rinse = [], nIn = 0, nSoap = 0, nRinse = 0, shine = [], nShine = 0, level = 0, parts = [], lastTouch = 0, lastSnd = 0, lastP = new Map(), busy = false, nSparkle = 0, armed = true;
   const layout = () => { const W = A.W, H = A.H, sz = Math.min(W * .7, H * .8); return { W, H, sz, cx: W / 2, cy: H * .5, r: sz * .085, cell: sz * .07 }; };
   const glyph = (g, L) => { g.font = `${L.sz}px ${EMOJI_FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(veh[0], L.cx, L.cy); };
   function paintAll() {
     if (!veh || !A.W) return;
-    if (stage === 2) { stage = 1; tool.firstChild.textContent = '🧽'; }   // a resize wipes the soap, so start washing again
+    if (stage === 2 || stage === 3) { stage = 1; tool.firstChild.textContent = '🧽'; }   // a resize wipes the soap, so start washing again
     const L = lay = layout(), g = A.g;
     g.clearRect(0, 0, L.W, L.H);
     g.fillStyle = 'rgba(60,70,90,.14)'; g.beginPath(); g.ellipse(L.cx, L.cy + L.sz * .36, L.sz * .52, L.sz * .06, 0, 0, TAU); g.fill();
@@ -6870,12 +7166,12 @@ game('play', 'Car Wash', ICO.carwash, (el, ctx) => {
     glyph(m, L); m.globalCompositeOperation = 'source-atop';
     m.fillStyle = 'rgba(122,88,58,.55)'; m.fillRect(0, 0, L.W, L.H);
     m.fillStyle = 'rgba(95,66,42,.9)';
-    for (let i = 0; i < 26; i++) { const a = Math.random() * TAU, d = Math.random() * L.sz * .42; m.beginPath(); m.arc(L.cx + Math.cos(a) * d * 1.15, L.cy + Math.sin(a) * d * .8, L.sz * (.03 + Math.random() * .06), 0, TAU); m.fill(); }
+    for (let i = 0; i < 26 + Math.min(level, 3) * 10; i++) { const a = Math.random() * TAU, d = Math.random() * L.sz * .42; m.beginPath(); m.arc(L.cx + Math.cos(a) * d * 1.15, L.cy + Math.sin(a) * d * .8, L.sz * (.03 + Math.random() * .06), 0, TAU); m.fill(); }
     m.globalCompositeOperation = 'source-over';
     F.g.clearRect(0, 0, L.W, L.H); P.g.clearRect(0, 0, L.W, L.H);
     /* which little squares of the vehicle are there to wash: where the mud has landed */
     const k = M.cv.width / Math.max(1, M.W), cols = Math.ceil(L.W / L.cell), rows = Math.ceil(L.H / L.cell);
-    inside = new Uint8Array(cols * rows); soap = new Uint8Array(cols * rows); rinse = new Uint8Array(cols * rows); nIn = nSoap = nRinse = 0;
+    inside = new Uint8Array(cols * rows); soap = new Uint8Array(cols * rows); rinse = new Uint8Array(cols * rows); shine = new Uint8Array(cols * rows); nIn = nSoap = nRinse = nShine = 0;
     L.cols = cols; L.rows = rows;
     for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
       const x = (i + .5) * L.cell, y = (j + .5) * L.cell; if (Math.abs(x - L.cx) > L.sz * .75 || Math.abs(y - L.cy) > L.sz * .62) continue;
@@ -6914,8 +7210,23 @@ game('play', 'Car Wash', ICO.carwash, (el, ctx) => {
       for (let i = 1; i <= n; i++) nRinse += touch(lx + (x - lx) * i / n, ly + (y - ly) * i / n, L.r * 1.5, rinse, soap);
       if (!calmNow()) for (let i = 0; i < 2 && parts.length < 60; i++) parts.push({ x: x + (Math.random() - .5) * L.r * 2, y: y - L.r, vx: (Math.random() - .5) * .05, vy: .04 + Math.random() * .08, r: L.r * (.08 + Math.random() * .1), life: 1, k: 1 });
       if (now - lastSnd > 100) { lastSnd = now; Sound.noise(.09, .05, 1500); Sound.blub(); }
-      if (nRinse / Math.max(1, nSoap) >= .9) finish();
+      if (nRinse / Math.max(1, nSoap) >= .9) rinsed();
+    } else if (stage === 3) {
+      /* polishing: white shiny streaks on the clean paint, and little sparkles */
+      const f = F.g; f.globalCompositeOperation = 'source-over'; f.strokeStyle = 'rgba(255,255,255,.55)'; f.lineCap = 'round'; f.lineWidth = L.r * 1.6; f.beginPath(); f.moveTo(lx, ly); f.lineTo(x + .01, y); f.stroke(); clipFoam();
+      const n = Math.max(1, Math.round(Math.hypot(x - lx, y - ly) / (L.r * .8)));
+      for (let i = 1; i <= n; i++) nShine += touch(lx + (x - lx) * i / n, ly + (y - ly) * i / n, L.r * 1.5, shine, rinse);
+      if (!calmNow() && parts.length < 60 && Math.random() < .5) parts.push({ x: x + (Math.random() - .5) * L.r * 2, y: y + (Math.random() - .5) * L.r * 2, vx: 0, vy: -.01, r: L.r * (.3 + Math.random() * .3), life: 1, k: 2 });
+      if (now - lastSnd > 140) { lastSnd = now; Sound.tone(1568 + Math.random() * 700, .12, 'sine', .035, { attack: .004 }); }
+      if (nShine / Math.max(1, nRinse) >= .8) finish();
     }
+  }
+  /* all rinsed: wipe off what is left, then polish it until it shines */
+  function rinsed() {
+    if (stage !== 2) return;
+    stage = 3; armed = false; tool.firstChild.textContent = '✨'; fx(tool, POP, 400); Sound.chime();
+    M.g.clearRect(0, 0, lay.W, lay.H); F.g.clearRect(0, 0, lay.W, lay.H);
+    UI.prompt('Make it shine', `All clean! Now polish the ${veh[1]} until it shines.`);
   }
   /* the vehicle is wearing soap all over: time to rinse */
   function soapy() {
@@ -6926,7 +7237,7 @@ game('play', 'Car Wash', ICO.carwash, (el, ctx) => {
     UI.prompt('Rinse it off', 'Lots of soap! Now rinse it off with the water.');
   }
   async function finish() {
-    if (stage === 3) return; stage = 3; busy = true;
+    if (stage === 4) return; stage = 4; busy = true;
     for (const c of [F.cv, M.cv]) { fx(c, [{ opacity: 1 }, { opacity: 0 }], 500, { fill: 'forwards' }); }
     parts.length = 0; for (let i = 0; i < 16; i++) parts.push({ x: lay.cx + (Math.random() - .5) * lay.sz * 1.1, y: lay.cy + (Math.random() - .5) * lay.sz * .7, vx: 0, vy: -.01, r: lay.sz * (.05 + Math.random() * .05), life: 1 + Math.random() * .6, k: 2 });
     Sound.chime(); cheer(box, true);
@@ -6938,7 +7249,7 @@ game('play', 'Car Wash', ICO.carwash, (el, ctx) => {
     const W = lay.W;
     await Promise.all([A.cv, M.cv, F.cv, P.cv].map(c => fx(c, [{ transform: 'translateX(0)' }, { transform: `translateX(${W * 1.15}px)` }], 850, { fill: 'forwards', easing: 'ease-in' }).finished));
     if (!ctx.alive) return;
-    if (full) finale(ctx, { again: () => { trail.reset(); start(); } }); else start();
+    if (full) finale(ctx, { again: () => { trail.reset(); level++; start(); } }); else start();
   }
   function start() {
     veh = deck(); stage = 1; busy = false; armed = true; nSparkle = 0; parts.length = 0;
@@ -6953,7 +7264,7 @@ game('play', 'Car Wash', ICO.carwash, (el, ctx) => {
     move: e => { if (busy || !lay || !armed) return; const [x, y] = localXY(P.cv, e), [lx, ly] = lastP.get(e.pointerId) || [x, y]; lastP.set(e.pointerId, [x, y]); brush(x, y, lx, ly); },
     up: e => lastP.delete(e.pointerId)
   });
-  ctx.interval(() => { if (!busy && performance.now() - lastTouch > 10000) { lastTouch = performance.now(); fx(tool, POP, 500); UI.say(stage === 1 ? 'Rub the muddy car with the sponge.' : 'Rub the soap to rinse it off.'); } }, 1500);
+  ctx.interval(() => { if (!busy && performance.now() - lastTouch > 10000) { lastTouch = performance.now(); fx(tool, POP, 500); UI.say(stage === 1 ? 'Rub the muddy car with the sponge.' : stage === 2 ? 'Rub the soap to rinse it off.' : 'Rub it to make it shine.'); } }, 1500);
   ctx.loop(dt => {
     const g = P.g; if (!parts.length && !nSparkle) return;
     g.clearRect(0, 0, P.W, P.H);
@@ -6980,15 +7291,27 @@ game('play', 'Tidy Up', '🧺', (el, ctx) => {
     { id: 'vehicles', say: 'vehicles', e: '🚗', col: '#ef8b7f', items: [['🚗', 'car'], ['🚌', 'bus'], ['🚜', 'tractor'], ['🚂', 'train'], ['🚲', 'bike'], ['🚒', 'fire engine'], ['✈️', 'aeroplane']] },
     { id: 'fruit', say: 'fruit', e: '🍎', col: '#86c08f', items: [['🍎', 'apple'], ['🍌', 'banana'], ['🍇', 'grapes'], ['🍓', 'strawberry'], ['🍐', 'pear'], ['🍊', 'orange']] },
     { id: 'clothes', say: 'clothes', e: '👕', col: '#b49ddc', items: [['👕', 't-shirt'], ['🧦', 'socks'], ['🧢', 'cap'], ['🧣', 'scarf'], ['🧤', 'gloves'], ['👖', 'jeans']] },
-    { id: 'music', say: 'instruments', e: '🎸', col: '#e88db4', items: [['🎸', 'guitar'], ['🥁', 'drum'], ['🎺', 'trumpet'], ['🎹', 'piano'], ['🎻', 'violin']] }
+    { id: 'music', say: 'instruments', e: '🎸', col: '#e88db4', items: [['🎸', 'guitar'], ['🥁', 'drum'], ['🎺', 'trumpet'], ['🎹', 'piano'], ['🎻', 'violin']] },
+    { id: 'sea', say: 'sea animals', e: '🐠', col: '#4fb3c8', clash: ['animals'], items: [['🐠', 'fish'], ['🐙', 'octopus'], ['🦀', 'crab'], ['🐳', 'whale'], ['🦈', 'shark'], ['🐬', 'dolphin']] },
+    { id: 'food', say: 'treats', e: '🍕', col: '#e0b13c', clash: ['fruit'], items: [['🍕', 'pizza'], ['🍔', 'burger'], ['🌭', 'hot dog'], ['🍟', 'chips'], ['🍦', 'ice cream'], ['🍩', 'donut']] },
+    { id: 'toys', say: 'toys', e: '🧸', col: '#c98d6b', items: [['🧸', 'teddy'], ['🪁', 'kite'], ['🪀', 'yo-yo'], ['🧩', 'puzzle piece'], ['🎲', 'dice'], ['🪆', 'doll']] },
+    { id: 'tools', say: 'tools', e: '🔨', col: '#8f9aa8', items: [['🔨', 'hammer'], ['🪛', 'screwdriver'], ['🔧', 'spanner'], ['🪚', 'saw'], ['🧰', 'toolbox']] }
   ];
-  const GOAL = 3, trail = makeTrail(GOAL), deck = makeDeck(CATS);
+  /* sorting by colour: every box is a colour, and each thing goes in the box that matches it */
+  const COLCATS = [
+    { id: 'red', say: 'red things', e: '🔴', col: '#e8594f', items: [['🍎', 'apple'], ['🍓', 'strawberry'], ['🚒', 'fire engine'], ['🌹', 'rose'], ['🍅', 'tomato'], ['🦞', 'lobster']] },
+    { id: 'yellow', say: 'yellow things', e: '🟡', col: '#e9b72f', items: [['🍌', 'banana'], ['🌻', 'sunflower'], ['🐥', 'chick'], ['⭐', 'star'], ['🍋', 'lemon'], ['🧀', 'cheese']] },
+    { id: 'blue', say: 'blue things', e: '🔵', col: '#4f8fd6', items: [['🐳', 'whale'], ['🫐', 'blueberries'], ['🦋', 'butterfly'], ['🧢', 'cap'], ['🐋', 'big whale']] },
+    { id: 'green', say: 'green things', e: '🟢', col: '#6fb35f', items: [['🐸', 'frog'], ['🥦', 'broccoli'], ['🐢', 'turtle'], ['🍀', 'clover'], ['🥒', 'cucumber'], ['🌲', 'tree']] }
+  ];
+  const GOAL = 3, trail = makeTrail(GOAL), deck = makeDeck(CATS), colDeck = makeDeck(COLCATS), RK = ['sort', 'sort', 'colour', 'sort', 'colour'];
   const rug = h('div', { class: 'td-rug' }), shelf = h('div', { class: 'td-boxes' });
   el.append(h('div', { class: 'td' }, rug, shelf), h('div', { class: 'pt' }, trail.el));
-  let cats = [], boxes = [], toys = [], left = 0, sel = null, misses = 0;
+  let cats = [], boxes = [], toys = [], left = 0, sel = null, misses = 0, rno = 0, level = 0;
   function newRound() {
-    const nC = S.choices >= 3 ? 3 : 2, per = nC === 2 ? 3 : 2, seen = new Set(); cats = [];
-    while (cats.length < nC) { const c = deck(); if (!seen.has(c.id)) { seen.add(c.id); cats.push(c); } }
+    const colour = RK[rno++ % RK.length] === 'colour', dk = colour ? colDeck : deck, nC = Math.min(4, (S.choices >= 3 ? 3 : 2) + (level > 0 ? 1 : 0)), per = nC === 2 ? 3 : 2, seen = new Set(); cats = [];
+    while (cats.length < nC) { const c = dk(); if (!seen.has(c.id) && !cats.some(x => (c.clash || []).includes(x.id) || (x.clash || []).includes(c.id))) { seen.add(c.id); cats.push(c); } }
+    shelf.className = 'td-boxes' + (nC > 3 ? ' n4' : '');
     toys = shuffle(cats.flatMap(c => sample(c.items, per).map(it => ({ c, it }))));
     sel = null; misses = 0; left = toys.length;
     boxes = cats.map(c => {
@@ -7002,14 +7325,14 @@ game('play', 'Tidy Up', '🧺', (el, ctx) => {
       const pic = emo(t.it[0]); pic.style.rotate = `${(Math.random() * 28 - 14).toFixed(0)}deg`;
       const p = h('button', { class: 'td-it', 'aria-label': t.it[1], style: `margin:${(Math.random() * 1.6).toFixed(1)}vmin` }, pic);
       p._t = t;
-      dragPiece(p, { canStart: () => !p.dataset.done, onLift: () => { unselect(); Sound.tap(); UI.say(`A ${t.it[1]}.`); }, onTap: pick1, onDrop: (pc, cancel) => { const bx = !cancel && nearest(pc.getBoundingClientRect(), boxes); if (bx) drop(pc, bx); else snapBack(pc); } });
+      dragPiece(p, { canStart: () => !p.dataset.done, onLift: () => { unselect(); Sound.tap(); UI.say(`${capFirst(aAn(t.it[1]))}.`); }, onTap: pick1, onDrop: (pc, cancel) => { const bx = !cancel && nearest(pc.getBoundingClientRect(), boxes); if (bx) drop(pc, bx); else snapBack(pc); } });
       return p;
     }));
     const say = cats.map(c => c.say);
-    UI.prompt('Tidy up', `Let’s tidy up! Put each toy in the right box. There are ${say.slice(0, -1).join(', ')} and ${say[say.length - 1]}.`);
+    UI.prompt('Tidy up', `Let’s tidy up${colour ? ' by colour' : ''}! Put each one in the right box. There are ${say.slice(0, -1).join(', ')} and ${say[say.length - 1]}.`);
   }
   function unselect() { if (sel) sel.classList.remove('sel'); sel = null; }
-  function pick1(p) { if (p.dataset.done) return; if (sel === p) { unselect(); return; } unselect(); sel = p; p.classList.add('sel'); Sound.tap(); UI.say(`A ${p._t.it[1]}. Which box does it go in?`); }
+  function pick1(p) { if (p.dataset.done) return; if (sel === p) { unselect(); return; } unselect(); sel = p; p.classList.add('sel'); Sound.tap(); UI.say(`${capFirst(aAn(p._t.it[1]))}. Which box does it go in?`); }
   async function drop(p, b) {
     const t = p._t;
     if (b._c !== t.c) {
@@ -7028,7 +7351,7 @@ game('play', 'Tidy Up', '🧺', (el, ctx) => {
     if (--left > 0) { UI.say(praise()); return; }
     Sound.chime(); cheer(shelf, true);
     const full = trail.add(); await UI.say(`${praise()} Everything is tidy!`); await ctx.wait(500); if (!ctx.alive) return;
-    if (full) finale(ctx, { again: () => { trail.reset(); newRound(); } }); else newRound();
+    if (full) finale(ctx, { again: () => { trail.reset(); level++; newRound(); } }); else newRound();
   }
   newRound();
 });
@@ -7037,7 +7360,7 @@ game('play', 'Tidy Up', '🧺', (el, ctx) => {
    Face Maker: choose the eyes, the nose, the mouth, a hat and a colour, then say hello.
    ===================================================================== */
 game('play', 'Face Maker', ICO.face, (el, ctx) => {
-  const INK = '#3b3550', heart = (cx, cy, r) => `M${cx} ${cy + r * .9}C${cx - r * 1.6} ${cy - r * .1} ${cx - r * .7} ${cy - r * 1.1} ${cx} ${cy - r * .35}C${cx + r * .7} ${cy - r * 1.1} ${cx + r * 1.6} ${cy - r * .1} ${cx} ${cy + r * .9}Z`;
+  const INK = '#3b3550', star = (cx, cy, R, r) => 'M' + Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; return (cx + Math.cos(a) * q).toFixed(1) + ' ' + (cy + Math.sin(a) * q).toFixed(1); }).join('L') + 'Z', heart = (cx, cy, r) => `M${cx} ${cy + r * .9}C${cx - r * 1.6} ${cy - r * .1} ${cx - r * .7} ${cy - r * 1.1} ${cx} ${cy - r * .35}C${cx + r * .7} ${cy - r * 1.1} ${cx + r * 1.6} ${cy - r * .1} ${cx} ${cy + r * .9}Z`;
   const line = (d, w = 6, c = INK) => s('path', { d, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
   const EYES = [
     { n: 'round eyes', d: () => [70, 130].map(x => s('g', null, s('circle', { cx: x, cy: 100, r: 13, fill: '#fff', stroke: INK, 'stroke-width': 3 }), s('circle', { cx: x + 2, cy: 102, r: 6.5, fill: INK }), s('circle', { cx: x + 4, cy: 99, r: 2, fill: '#fff' }))) },
@@ -7045,7 +7368,13 @@ game('play', 'Face Maker', ICO.face, (el, ctx) => {
     { n: 'big eyes', d: () => [70, 130].map(x => s('g', null, s('circle', { cx: x, cy: 98, r: 19, fill: '#fff', stroke: INK, 'stroke-width': 3 }), s('circle', { cx: x, cy: 100, r: 10, fill: '#3b8fd6' }), s('circle', { cx: x, cy: 100, r: 5, fill: '#1f2a44' }), s('circle', { cx: x + 4, cy: 95, r: 3, fill: '#fff' }))) },
     { n: 'happy eyes', d: () => [70, 130].map(x => line(`M${x - 14} 104Q${x} 86 ${x + 14} 104`)) },
     { n: 'heart eyes', d: () => [70, 130].map(x => s('path', { d: heart(x, 100, 15), fill: '#e8594f' })) },
-    { n: 'glasses', d: () => [s('path', { d: 'M87 98H113', stroke: INK, 'stroke-width': 4, fill: 'none' }), ...[70, 130].map(x => s('g', null, s('circle', { cx: x, cy: 100, r: 19, fill: 'rgba(255,255,255,.6)', stroke: INK, 'stroke-width': 4 }), s('circle', { cx: x, cy: 101, r: 6, fill: INK })))] }
+    { n: 'glasses', d: () => [s('path', { d: 'M87 98H113', stroke: INK, 'stroke-width': 4, fill: 'none' }), ...[70, 130].map(x => s('g', null, s('circle', { cx: x, cy: 100, r: 19, fill: 'rgba(255,255,255,.6)', stroke: INK, 'stroke-width': 4 }), s('circle', { cx: x, cy: 101, r: 6, fill: INK })))] },
+    { n: 'sleepy eyes', d: () => [70, 130].map(x => s('g', null, line(`M${x - 14} 98Q${x} 112 ${x + 14} 98`), line(`M${x - 12} 102L${x - 17} 108M${x} 107V114M${x + 12} 102L${x + 17} 108`, 3))) },
+    { n: 'a wink', d: () => [line('M56 104Q70 88 84 104'), s('g', null, s('circle', { cx: 130, cy: 100, r: 13, fill: '#fff', stroke: INK, 'stroke-width': 3 }), s('circle', { cx: 132, cy: 102, r: 6.5, fill: INK }), s('circle', { cx: 134, cy: 99, r: 2, fill: '#fff' }))] },
+    { n: 'star eyes', d: () => [70, 130].map(x => s('path', { d: star(x, 100, 18, 8), fill: '#f3c13a', stroke: '#d9a52f', 'stroke-width': 3, 'stroke-linejoin': 'round' })) },
+    { n: 'teary eyes', d: () => [70, 130].map(x => s('g', null, s('circle', { cx: x, cy: 98, r: 13, fill: '#fff', stroke: INK, 'stroke-width': 3 }), s('circle', { cx: x, cy: 101, r: 6.5, fill: INK }), s('circle', { cx: x + 3, cy: 98, r: 2, fill: '#fff' }), s('path', { d: `M${x + (x < 100 ? -9 : 9)} 114Q${x + (x < 100 ? -15 : 15)} 126 ${x + (x < 100 ? -9 : 9)} 130Q${x + (x < 100 ? -3 : 3)} 126 ${x + (x < 100 ? -9 : 9)} 114Z`, fill: '#7ec0ee', stroke: '#4f8fd6', 'stroke-width': 2 }))) },
+    { n: 'sparkly eyes', d: () => [70, 130].map(x => s('g', null, s('ellipse', { cx: x, cy: 100, rx: 14, ry: 17, fill: INK }), s('circle', { cx: x - 4, cy: 93, r: 5, fill: '#fff' }), s('circle', { cx: x + 5, cy: 106, r: 2.6, fill: '#fff' }))) },
+    { n: 'x eyes', d: () => [70, 130].map(x => line(`M${x - 9} 91L${x + 9} 109M${x + 9} 91L${x - 9} 109`, 6)) }
   ];
   const NOSES = [
     { n: 'a dot nose', d: c => [s('circle', { cx: 100, cy: 122, r: 5, fill: shade(c, -.28) })] },
@@ -7053,7 +7382,9 @@ game('play', 'Face Maker', ICO.face, (el, ctx) => {
     { n: 'a triangle nose', d: c => [s('path', { d: 'M100 110L89 130H111Z', fill: shade(c, -.2), stroke: shade(c, -.34), 'stroke-width': 2, 'stroke-linejoin': 'round' })] },
     { n: 'a clown nose', d: () => [s('circle', { cx: 100, cy: 123, r: 14, fill: '#e8594f' }), s('circle', { cx: 95, cy: 118, r: 4, fill: '#fff', opacity: .7 })] },
     { n: 'a pig nose', d: () => [s('ellipse', { cx: 100, cy: 124, rx: 18, ry: 13, fill: '#f4a3b3', stroke: '#d97a90', 'stroke-width': 2 }), s('ellipse', { cx: 93, cy: 124, rx: 3, ry: 5, fill: '#b05468' }), s('ellipse', { cx: 107, cy: 124, rx: 3, ry: 5, fill: '#b05468' })] },
-    { n: 'a cat nose', d: () => [s('path', { d: 'M90 117H110L100 129Z', fill: '#e88db4', stroke: '#c9648f', 'stroke-width': 2, 'stroke-linejoin': 'round' })] }
+    { n: 'a cat nose', d: () => [s('path', { d: 'M90 117H110L100 129Z', fill: '#e88db4', stroke: '#c9648f', 'stroke-width': 2, 'stroke-linejoin': 'round' })] },
+    { n: 'a long nose', d: c => [s('ellipse', { cx: 100, cy: 128, rx: 8, ry: 19, fill: shade(c, -.14), stroke: shade(c, -.3), 'stroke-width': 2 }), s('ellipse', { cx: 97, cy: 120, rx: 2.5, ry: 6, fill: shade(c, .4), opacity: .7 })] },
+    { n: 'a snout', d: () => [s('ellipse', { cx: 100, cy: 120, rx: 15, ry: 10, fill: INK }), s('ellipse', { cx: 95, cy: 117, rx: 5, ry: 2.6, fill: '#fff', opacity: .55 })] }
   ];
   const MOUTHS = [
     { n: 'a smile', d: () => [line('M76 140Q100 168 124 140')] },
@@ -7061,7 +7392,11 @@ game('play', 'Face Maker', ICO.face, (el, ctx) => {
     { n: 'a tongue', d: () => [s('path', { d: 'M92 154Q100 180 108 154Z', fill: '#e8708a', stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' }), line('M76 140Q100 168 124 140')] },
     { n: 'an o mouth', d: () => [s('ellipse', { cx: 100, cy: 152, rx: 10, ry: 13, fill: '#7a2f3a', stroke: INK, 'stroke-width': 4 })] },
     { n: 'a cat mouth', d: () => [line('M80 142Q90 158 100 146Q110 158 120 142', 5)] },
-    { n: 'a toothy grin', d: () => [s('path', { d: 'M72 140Q100 170 128 140Z', fill: '#fff', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' }), line('M87 142V150M100 142V154M113 142V150', 2.5)] }
+    { n: 'a toothy grin', d: () => [s('path', { d: 'M72 140Q100 170 128 140Z', fill: '#fff', stroke: INK, 'stroke-width': 4, 'stroke-linejoin': 'round' }), line('M87 142V150M100 142V154M113 142V150', 2.5)] },
+    { n: 'a sad mouth', d: () => [line('M78 158Q100 134 122 158')] },
+    { n: 'a straight mouth', d: () => [line('M82 150H118')] },
+    { n: 'a wobbly mouth', d: () => [line('M74 150Q82 140 90 150T106 150T122 150T130 148', 5)] },
+    { n: 'a kiss', d: () => [s('path', { d: heart(100, 152, 11), fill: '#e8594f', stroke: '#b8403a', 'stroke-width': 2, 'stroke-linejoin': 'round' })] }
   ];
   const HATS = [
     { n: 'no hat', d: () => [] },
@@ -7069,26 +7404,79 @@ game('play', 'Face Maker', ICO.face, (el, ctx) => {
     { n: 'a crown', d: () => [s('path', { d: 'M60 54L54 12L78 32L100 6L122 32L146 12L140 54Z', fill: '#f3c13a', stroke: '#d9a52f', 'stroke-width': 4, 'stroke-linejoin': 'round' }), s('circle', { cx: 78, cy: 42, r: 5, fill: '#e8594f' }), s('circle', { cx: 100, cy: 40, r: 5, fill: '#4f8fd6' }), s('circle', { cx: 122, cy: 42, r: 5, fill: '#8bc34a' })] },
     { n: 'a cap', d: () => [s('path', { d: 'M56 52Q58 4 100 4Q142 4 144 52Z', fill: '#4f8fd6', stroke: '#3a6fb0', 'stroke-width': 3, 'stroke-linejoin': 'round' }), s('path', { d: 'M140 46Q178 44 184 58Q152 60 140 54Z', fill: '#3a6fb0' }), s('circle', { cx: 100, cy: 5, r: 6, fill: '#3a6fb0' })] },
     { n: 'a top hat', d: () => [s('rect', { x: 72, y: -14, width: 56, height: 62, rx: 6, fill: INK }), s('rect', { x: 72, y: 28, width: 56, height: 12, fill: '#e8594f' }), s('ellipse', { cx: 100, cy: 48, rx: 54, ry: 9, fill: INK })] },
-    { n: 'a flower', d: () => [...Array.from({ length: 6 }, (_, i) => s('circle', { cx: 100 + Math.cos(i * 1.0472) * 15, cy: 30 + Math.sin(i * 1.0472) * 15, r: 10, fill: '#f7a6c2', stroke: '#e47aa0', 'stroke-width': 2 })), s('circle', { cx: 100, cy: 30, r: 9, fill: '#f3c13a' })] }
+    { n: 'a flower', d: () => [...Array.from({ length: 6 }, (_, i) => s('circle', { cx: 100 + Math.cos(i * 1.0472) * 15, cy: 30 + Math.sin(i * 1.0472) * 15, r: 10, fill: '#f7a6c2', stroke: '#e47aa0', 'stroke-width': 2 })), s('circle', { cx: 100, cy: 30, r: 9, fill: '#f3c13a' })] },
+    { n: 'a wizard hat', d: () => [s('path', { d: 'M100 -36L64 52H136Z', fill: '#6b4fb8', stroke: '#4d3590', 'stroke-width': 3, 'stroke-linejoin': 'round' }), s('ellipse', { cx: 100, cy: 52, rx: 58, ry: 10, fill: '#5a3fa3', stroke: '#4d3590', 'stroke-width': 3 }), s('path', { d: star(96, 8, 9, 4), fill: '#f3c13a' }), s('path', { d: star(112, 32, 6, 3), fill: '#f3c13a' })] },
+    { n: 'a chef hat', d: () => [...[[76, 26, 17], [100, 14, 20], [124, 26, 17]].map(([x, y, r]) => s('circle', { cx: x, cy: y, r, fill: '#fff', stroke: '#d9d2e6', 'stroke-width': 3 })), s('rect', { x: 68, y: 28, width: 64, height: 26, rx: 5, fill: '#fff', stroke: '#d9d2e6', 'stroke-width': 3 })] },
+    { n: 'a beanie', d: () => [s('path', { d: 'M58 54Q56 4 100 4Q144 4 142 54Z', fill: '#e8594f', stroke: '#b8403a', 'stroke-width': 3, 'stroke-linejoin': 'round' }), s('rect', { x: 52, y: 42, width: 96, height: 16, rx: 7, fill: '#c9403a' }), s('circle', { cx: 100, cy: 2, r: 11, fill: '#f6e7e0', stroke: '#d9b9a8', 'stroke-width': 2 })] },
+    { n: 'a bow', d: () => [s('path', { d: 'M138 34L112 18V50Z M138 34L164 18V50Z', fill: '#e86fa8', stroke: '#c9487f', 'stroke-width': 3, 'stroke-linejoin': 'round' }), s('circle', { cx: 138, cy: 34, r: 8, fill: '#c9487f' })] }
   ];
-  const SKIN = [['peach', '#ffd9b5'], ['tan', '#e9b98f'], ['brown', '#a8744f'], ['green', '#a7dba0'], ['blue', '#9fd3f2'], ['pink', '#f7b7c6']].map(([n, c]) => ({ n, c, d: () => [] }));
-  const TABS = [{ id: 'eyes', e: '👀', list: EYES, vb: '36 36 128 128', say: 'Pick some eyes.' }, { id: 'nose', e: '👃', list: NOSES, vb: '60 82 80 80', say: 'Pick a nose.' }, { id: 'mouth', e: '👄', list: MOUTHS, vb: '50 108 100 100', say: 'Pick a mouth.' },
-    { id: 'hat', e: '🎩', list: HATS, vb: '30 -50 160 160', say: 'Pick a hat.' }, { id: 'colour', e: '🎨', list: SKIN, vb: '24 34 152 152', say: 'Pick a colour.' }];
-  const pickd = { eyes: 0, nose: 0, mouth: 0, hat: 1, colour: 0 };
+  const SKIN = [['peach', '#ffd9b5'], ['tan', '#e9b98f'], ['brown', '#a8744f'], ['green', '#a7dba0'], ['blue', '#9fd3f2'], ['pink', '#f7b7c6'], ['yellow', '#fbe28a'], ['orange', '#f5b872']].map(([n, c]) => ({ n, c, d: () => [] }));
+  const BROWS = [
+    { n: 'no eyebrows', d: () => [] },
+    { n: 'happy brows', d: () => [70, 130].map(x => line(`M${x - 14} 82Q${x} 70 ${x + 14} 82`, 5)) },
+    { n: 'angry brows', d: () => [line('M54 68L86 82'), line('M146 68L114 82')].map(e => e) },
+    { n: 'worried brows', d: () => [line('M54 82L86 68'), line('M146 82L114 68')] },
+    { n: 'surprised brows', d: () => [70, 130].map(x => line(`M${x - 14} 74Q${x} 58 ${x + 14} 74`, 5)) },
+    { n: 'bushy brows', d: () => [70, 130].map(x => line(`M${x - 15} 80H${x + 15}`, 11, '#4a3a2c')) }
+  ];
+  const cap = col => s('path', { d: 'M27 112Q18 36 100 34Q182 36 173 112Q162 68 100 64Q38 68 27 112Z', fill: col, stroke: shade(col, -.25), 'stroke-width': 3, 'stroke-linejoin': 'round' });
+  const HAIR = [
+    { n: 'no hair' },
+    { n: 'short brown hair', front: () => [cap('#7a5232')] },
+    { n: 'curly black hair', front: () => Array.from({ length: 8 }, (_, i) => { const a = Math.PI * (1.08 + i * .12); return s('circle', { cx: 100 + Math.cos(a) * 70, cy: 112 + Math.sin(a) * 70, r: 17, fill: '#2f2a3a', stroke: '#1a1624', 'stroke-width': 2 }); }) },
+    { n: 'spiky yellow hair', front: () => [s('path', { d: 'M28 104L32 52L54 68L64 30L86 56L100 22L114 56L136 30L146 68L168 52L172 104Q148 66 100 66Q52 66 28 104Z', fill: '#f3c13a', stroke: '#d9a52f', 'stroke-width': 3, 'stroke-linejoin': 'round' })] },
+    { n: 'ginger pigtails', back: () => [[18, 128], [182, 128]].map(([x, y]) => s('ellipse', { cx: x, cy: y, rx: 14, ry: 26, fill: '#d9772f', stroke: '#a85a1f', 'stroke-width': 3 })), front: () => [cap('#d9772f'), ...[[22, 104], [178, 104]].map(([x, y]) => s('circle', { cx: x, cy: y, r: 7, fill: '#e8594f' }))] },
+    { n: 'long purple hair', back: () => [s('path', { d: 'M24 112Q16 28 100 28Q184 28 176 112L186 198Q100 210 14 198Z', fill: '#8e6bc9', stroke: '#6b4fa0', 'stroke-width': 3, 'stroke-linejoin': 'round' })], front: () => [cap('#8e6bc9')] },
+    { n: 'a bun', back: () => [s('circle', { cx: 100, cy: 26, r: 22, fill: '#4a3a2c', stroke: '#2f241a', 'stroke-width': 3 })], front: () => [cap('#4a3a2c')] },
+    { n: 'a red mohawk', front: () => [s('path', { d: 'M82 62L84 20L92 38L100 6L108 38L116 20L118 62Q100 56 82 62Z', fill: '#e8594f', stroke: '#b8403a', 'stroke-width': 3, 'stroke-linejoin': 'round' })] }
+  ];
+  const EXTRAS = [
+    { n: 'nothing extra', d: () => [] },
+    { n: 'freckles', d: c => [[60, 120], [72, 127], [54, 129], [140, 120], [128, 127], [146, 129]].map(([x, y]) => s('circle', { cx: x, cy: y, r: 2.6, fill: shade(c, -.32) })) },
+    { n: 'a moustache', d: () => [s('path', { d: 'M70 136Q86 120 100 130Q114 120 130 136Q114 142 100 136Q86 142 70 136Z', fill: '#4a3a2c', stroke: '#2f241a', 'stroke-width': 2, 'stroke-linejoin': 'round' })] },
+    { n: 'a beard', d: () => [s('path', { d: 'M32 122Q34 182 100 194Q166 182 168 122Q150 164 100 166Q50 164 32 122Z', fill: '#6b4a2f', stroke: '#4a3320', 'stroke-width': 3, 'stroke-linejoin': 'round' })] },
+    { n: 'a bow tie', d: () => [s('path', { d: 'M100 202L66 186V218Z M100 202L134 186V218Z', fill: '#4f8fd6', stroke: '#3a6fb0', 'stroke-width': 3, 'stroke-linejoin': 'round' }), s('circle', { cx: 100, cy: 202, r: 7, fill: '#3a6fb0' })] },
+    { n: 'big blush', d: () => [[50, 128], [150, 128]].map(([x, y]) => s('circle', { cx: x, cy: y, r: 15, fill: '#f08b9b', opacity: .55 })) },
+    { n: 'a plaster', d: () => [s('g', { transform: 'rotate(-24 146 126)' }, s('rect', { x: 130, y: 119, width: 32, height: 14, rx: 6, fill: '#f4c9a0', stroke: '#d9a070', 'stroke-width': 2 }), s('rect', { x: 142, y: 119, width: 8, height: 14, fill: '#e9b283' }))] }
+  ];
+  const TABS = [{ id: 'eyes', e: '👀', list: EYES, vb: '36 36 128 128', say: 'Pick some eyes.' }, { id: 'brows', e: '🤨', list: BROWS, vb: '36 44 128 128', say: 'Pick some eyebrows.' },
+    { id: 'nose', e: '👃', list: NOSES, vb: '60 82 80 80', say: 'Pick a nose.' }, { id: 'mouth', e: '👄', list: MOUTHS, vb: '50 108 100 100', say: 'Pick a mouth.' },
+    { id: 'hair', e: '💇', list: HAIR, vb: '6 -8 188 214', say: 'Pick some hair.' }, { id: 'hat', e: '🎩', list: HATS, vb: '30 -50 160 160', say: 'Pick a hat.' },
+    { id: 'extras', e: '🧔', list: EXTRAS, vb: '24 70 152 152', say: 'Pick something extra.' }, { id: 'colour', e: '🎨', list: SKIN, vb: '24 34 152 152', say: 'Pick a colour.' }];
+  const pickd = { eyes: 0, brows: 0, nose: 0, mouth: 0, hair: 0, hat: 1, extras: 0, colour: 0 };
   const skin = () => SKIN[pickd.colour].c;
   /* the head itself, with the chosen parts; sel overrides one part for the little previews */
   function face(vb, over) {
     const c = over?.colour != null ? SKIN[over.colour].c : skin(), g = k => over && over[k] != null ? over[k] : pickd[k];
+    const hair = HAIR[g('hair')];
     return s('svg', { viewBox: vb, 'aria-hidden': 'true', class: 'fm-svg' },
+      hair.back ? hair.back() : [],
       s('circle', { cx: 28, cy: 114, r: 17, fill: c, stroke: shade(c, -.18), 'stroke-width': 3 }), s('circle', { cx: 172, cy: 114, r: 17, fill: c, stroke: shade(c, -.18), 'stroke-width': 3 }),
       s('circle', { cx: 100, cy: 112, r: 74, fill: c, stroke: shade(c, -.18), 'stroke-width': 3 }),
       s('circle', { cx: 52, cy: 130, r: 10, fill: 'rgba(240,120,140,.32)' }), s('circle', { cx: 148, cy: 130, r: 10, fill: 'rgba(240,120,140,.32)' }),
-      EYES[g('eyes')].d(c), NOSES[g('nose')].d(c), MOUTHS[g('mouth')].d(c), HATS[g('hat')].d(c));
+      hair.front ? hair.front() : [],
+      EYES[g('eyes')].d(c), BROWS[g('brows')].d(c), NOSES[g('nose')].d(c), MOUTHS[g('mouth')].d(c), EXTRAS[g('extras')].d(c), HATS[g('hat')].d(c));
   }
   const stage = h('div', { class: 'fm-face' }), tabsEl = h('div', { class: 'fm-tabs' }), optsEl = h('div', { class: 'fm-opts' });
   const bRand = h('button', { class: 'pt-b', 'aria-label': 'Surprise me', onclick: () => { Sound.pop(); TABS.forEach(t => { pickd[t.id] = rnd(t.list.length); }); redraw(); UI.say('Ha ha, a new face!'); } }, emo('🎲'));
-  const bDone = h('button', { class: 'pt-b fm-done', 'aria-label': 'All done', onclick: () => hello() }, emo('👍'));
-  el.append(h('div', { class: 'fm' }, stage, h('div', { class: 'fm-ctl' }, tabsEl, optsEl, h('div', { class: 'pt' }, bRand, bDone))));
+  /* make a feeling face: ask for a feeling, the child picks the parts, the thumbs up checks them */
+  const nm = k => TABS.find(x => x.id === k).list[pickd[k]].n, has = (k, ...names) => names.includes(nm(k));
+  const ASK = [
+    { n: 'happy', fix: 'a mouth', ok: () => has('mouth', 'a smile', 'a big smile', 'a tongue', 'a toothy grin') }, { n: 'sad', fix: 'a mouth or some eyes', ok: () => has('mouth', 'a sad mouth') || has('eyes', 'teary eyes') },
+    { n: 'surprised', fix: 'a mouth', ok: () => has('mouth', 'an o mouth') }, { n: 'angry', fix: 'some eyebrows', ok: () => has('brows', 'angry brows') },
+    { n: 'worried', fix: 'some eyebrows', ok: () => has('brows', 'worried brows') }, { n: 'sleepy', fix: 'some eyes', ok: () => has('eyes', 'sleepy eyes') },
+    { n: 'silly', fix: 'parts', ok: () => has('mouth', 'a tongue') || has('eyes', 'x eyes', 'a wink') || has('nose', 'a clown nose') }
+  ], deckA = makeDeck(ASK);
+  let want = null;
+  const bAsk = h('button', { class: 'pt-b', 'aria-label': 'Make a feeling face', onclick: () => { want = deckA(); Sound.tap(); UI.prompt(`Make ${aAn(want.n)} face`, `Can you make ${aAn(want.n)} face? Pick the parts, then press the thumbs up.`); } }, emo('🎯'));
+  const bDone = h('button', { class: 'pt-b fm-done', 'aria-label': 'All done', onclick: () => { if (!want) { hello(); return; } check(); } }, emo('👍'));
+  el.append(h('div', { class: 'fm' }, stage, h('div', { class: 'fm-ctl' }, tabsEl, optsEl, h('div', { class: 'pt' }, bRand, bAsk, bDone))));
+  function check() {
+    if (want.ok()) {
+      const w = want; want = null; Sound.chime(); cheer(stage, true); fx(stage.firstChild, [{ transform: 'scale(1)' }, { transform: 'scale(1.06) rotate(-2deg)' }, { transform: 'none' }], 500);
+      UI.prompt('Hello!', `${praise()} That is ${aAn(w.n)} face! Press the target for another one.`);
+    } else { Sound.soft(); wobble(stage); UI.say(`Hmm, that does not look ${want.n} yet. Try ${want.fix}.`); }
+  }
   let tab = 0;
   const tabBtns = TABS.map((t, i) => h('button', { class: 'fm-tab', 'aria-label': t.id === 'colour' ? 'Colour' : capFirst(t.id), onclick: () => { Sound.tap(); showTab(i); UI.say(TABS[i].say); } }, emo(t.e)));
   tabsEl.append(...tabBtns);
@@ -7109,7 +7497,7 @@ game('play', 'Face Maker', ICO.face, (el, ctx) => {
     UI.prompt('Hello!', `Hello${S.name ? ', ' + S.name : ''}! I am your new friend!`);
   }
   redraw();
-  UI.prompt('Make a face', 'Let’s make a funny face! Pick the eyes, the nose, the mouth and a hat.');
+  UI.prompt('Make a face', 'Let’s make a funny face! Pick the eyes, the hair, the mouth and a hat. Or press the target to make a feeling face.');
 });
 
 /* =====================================================================
@@ -7123,13 +7511,17 @@ game('science', 'Weather Dress-up', '🌦️', (el, ctx) => {
   const t = (x, y, size, ch) => `<text x="${x}" y="${y}" font-size="${size}" text-anchor="middle" dy=".35em">${ch}</text>`;
   const ITEMS = {
     hat: { n: 'sun hat', e: '👒', w: 'sunny', art: t(160, 56, 54, '👒') },
-    shades: { n: 'sunglasses', e: '🕶️', w: 'sunny', art: t(160, 92, 36, '🕶️') },
+    shades: { n: 'sunglasses', pl: 1, e: '🕶️', w: 'sunny', art: t(160, 92, 36, '🕶️') },
     brolly: { n: 'umbrella', e: '☂️', w: 'rainy', art: t(160, 36, 92, '☂️') },
-    boots: { n: 'boots', e: '🥾', w: 'rainy', art: t(146, 190, 32, '🥾') + t(174, 190, 32, '🥾') },
+    boots: { n: 'boots', pl: 1, e: '🥾', w: 'rainy', art: t(146, 190, 32, '🥾') + t(174, 190, 32, '🥾') },
     scarf: { n: 'scarf', e: '🧣', w: 'snowy', art: t(160, 120, 46, '🧣') },
-    gloves: { n: 'gloves', e: '🧤', w: 'snowy', art: t(120, 148, 32, '🧤') + t(200, 148, 32, '🧤') },
+    gloves: { n: 'gloves', pl: 1, e: '🧤', w: 'snowy', art: t(120, 148, 32, '🧤') + t(200, 148, 32, '🧤') },
     kite: { n: 'kite', e: '🪁', w: 'windy', art: '<path d="M244 80Q236 120 202 148" stroke="#7d7592" stroke-width="2.2" fill="none" stroke-linecap="round"/>' + t(248, 56, 64, '🪁') },
-    jacket: { n: 'jacket', e: '🧥', w: 'windy', art: t(160, 142, 70, '🧥') }
+    jacket: { n: 'jacket', e: '🧥', w: 'windy', art: t(160, 142, 70, '🧥') },
+    sandals: { n: 'sandals', pl: 1, e: '🩴', w: 'sunny', art: t(146, 190, 26, '🩴') + t(174, 190, 26, '🩴') },
+    cream: { n: 'sun cream', e: '🧴', w: 'sunny', art: t(122, 150, 34, '🧴') },
+    sledge: { n: 'sledge', e: '🛷', w: 'snowy', art: t(252, 170, 56, '🛷') },
+    chime: { n: 'wind chime', e: '🎐', w: 'windy', art: t(46, 112, 46, '🎐') }
   };
   const drops = (n, cls, mk) => Array.from({ length: n }, (_, i) => `<g class="${cls}" style="animation-delay:${(-i * 1.37 % 1.6).toFixed(2)}s">${mk(i)}</g>`).join('');
   const WX = [
@@ -7142,32 +7534,60 @@ game('science', 'Weather Dress-up', '🌦️', (el, ctx) => {
     { n: 'windy', sky: 'linear-gradient(180deg,#cfe9f2,#eef8f6)', ground: '#a8d59a', items: ['kite', 'jacket'],
       art: `<g fill="#fff"><circle cx="70" cy="40" r="18"/><circle cx="92" cy="34" r="22"/><circle cx="116" cy="42" r="16"/><rect x="62" y="40" width="64" height="16" rx="8"/></g>` + [[40, 'M0 0H60q12 0 12-10t-12-10'], [92, 'M0 0H80q14 0 14 11t-14 11'], [140, 'M0 0H50q10 0 10-8t-10-8']].map(([y, d], i) => `<g class="wx-wind" style="animation-delay:${-i * 1.1}s"><path d="${d}" transform="translate(0 ${y})" stroke="#8ec3d6" stroke-width="4" fill="none" stroke-linecap="round"/></g>`).join('') }
   ];
-  WX[0].items = ['hat', 'shades']; WX[1].items = ['brolly', 'boots']; WX[2].items = ['scarf', 'gloves'];
+  WX[0].items = ['hat', 'shades', 'sandals', 'cream']; WX[1].items = ['brolly', 'boots']; WX[2].items = ['scarf', 'gloves', 'sledge']; WX[3].items = ['kite', 'jacket', 'chime'];
+  const WXE = { sunny: '☀️', rainy: '🌧️', snowy: '❄️', windy: '💨' };
   const kit = sceneKit(el, ctx, '0 0 320 210', WX[0].sky), trail = makeTrail(5), deck = makeDeck(WX);
   el.append(trail.el);
-  let wx = null, answer = null, busy = false, misses = 0, rightBtn = null;
-  const ALL = Object.keys(ITEMS);
+  /* wear = what do we put on, weather = what weather is it when we need this, two = pick two things for the day */
+  const KINDS = ['wear', 'weather', 'two', 'wear', 'weather', 'two'], ALL = Object.keys(ITEMS);
+  let wx = null, answer = null, need = null, got = 0, busy = false, misses = 0, kind = 'wear', level = 0, rno = 0, opts = [];
+  const KID = `<g id="wx-kid"><rect x="140" y="152" width="16" height="34" rx="7" fill="#4f6fa0"/><rect x="164" y="152" width="16" height="34" rx="7" fill="#4f6fa0"/><ellipse cx="146" cy="188" rx="13" ry="6" fill="#3b3550"/><ellipse cx="174" cy="188" rx="13" ry="6" fill="#3b3550"/><path d="M136 124L120 148M184 124L200 148" stroke="#f3c9a1" stroke-width="9" stroke-linecap="round"/><rect x="134" y="114" width="52" height="46" rx="15" fill="#e8594f"/>${t(160, 90, 64, '🧒')}</g><g id="wx-worn"></g>`;
+  const be = it => it.pl ? 'are' : 'is', them = it => it.pl ? 'them' : 'it';
+  const hintBtn = () => opts.find(o => o.right && !o.el.classList.contains('yes'))?.el;
+  function scene(w, bubble) {
+    kit.board.style.background = w ? w.sky : 'linear-gradient(180deg,#dfe9f4,#f1f5fa)';
+    kit.svg.innerHTML = `<rect x="-900" y="172" width="2120" height="600" fill="${w ? w.ground : '#b9d9a4'}"/>${w ? w.art : ''}` +
+      (w && w.n === 'rainy' ? '<ellipse cx="60" cy="196" rx="26" ry="5" fill="#9fcdee" opacity=".8"/><ellipse cx="262" cy="199" rx="20" ry="4" fill="#9fcdee" opacity=".8"/>' : '') + KID + (bubble || '');
+  }
+  function wear(k) { const g = s('g'); g.innerHTML = ITEMS[k].art; kit.svg.querySelector('#wx-worn').append(g); fx(g, [{ opacity: 0 }, { opacity: 1 }], 400); }
   function newRound() {
-    wx = deck(); answer = pick(wx.items); busy = false; misses = 0;
-    kit.board.style.background = wx.sky;
-    kit.svg.innerHTML = `<rect x="-900" y="172" width="2120" height="600" fill="${wx.ground}"/>${wx.art}` +
-      (wx.n === 'rainy' ? '<ellipse cx="60" cy="196" rx="26" ry="5" fill="#9fcdee" opacity=".8"/><ellipse cx="262" cy="199" rx="20" ry="4" fill="#9fcdee" opacity=".8"/>' : '') +
-      `<g id="wx-kid"><rect x="140" y="152" width="16" height="34" rx="7" fill="#4f6fa0"/><rect x="164" y="152" width="16" height="34" rx="7" fill="#4f6fa0"/><ellipse cx="146" cy="188" rx="13" ry="6" fill="#3b3550"/><ellipse cx="174" cy="188" rx="13" ry="6" fill="#3b3550"/><path d="M136 124L120 148M184 124L200 148" stroke="#f3c9a1" stroke-width="9" stroke-linecap="round"/><rect x="134" y="114" width="52" height="46" rx="15" fill="#e8594f"/>${t(160, 90, 64, '🧒')}</g><g id="wx-worn"></g>`;
-    const list = shuffle([answer, ...sample(ALL.filter(k => ITEMS[k].w !== wx.n), S.choices - 1)]).map(k => ({ label: ITEMS[k].n, node: emo(ITEMS[k].e), k, right: k === answer }));
-    setChoices(kit, list, pick1); rightBtn = list.find(o => o.right)?.el;
-    UI.prompt(`It is ${wx.n}!`, `Look, it is ${wx.n}! What shall we put on, or take with us?`);
+    wx = deck(); kind = KINDS[rno++ % KINDS.length]; busy = false; misses = 0; got = 0;
+    const n = clamp(S.choices + (level > 0 ? 1 : 0), 2, 4);
+    if (kind === 'weather') {
+      answer = pick(wx.items); const it = ITEMS[answer];
+      scene(null, `<path d="M196 12h100a12 12 0 0 1 12 12v58a12 12 0 0 1-12 12h-48l-12 16-8-16h-32a12 12 0 0 1-12-12V24a12 12 0 0 1 12-12z" fill="#fff" stroke="#d9d2e6" stroke-width="2"/>${t(246, 54, 54, it.e)}`);
+      opts = shuffle([wx, ...sample(WX.filter(w => w !== wx), n - 1)]).map(w => ({ label: w.n, node: emo(WXE[w.n]), w, right: w === wx }));
+      setChoices(kit, opts, pick1);
+      UI.prompt('What is the weather?', `Look, the ${it.n}! What is the weather like when we need ${them(it)}?`);
+      return;
+    }
+    scene(wx);
+    let ks;
+    if (kind === 'two') { need = new Set(sample(wx.items, 2)); ks = shuffle([...need, ...sample(ALL.filter(k => ITEMS[k].w !== wx.n), clamp(n, 2, 3))]); }
+    else { answer = pick(wx.items); need = new Set([answer]); ks = shuffle([answer, ...sample(ALL.filter(k => ITEMS[k].w !== wx.n), n - 1)]); }
+    opts = ks.map(k => ({ label: ITEMS[k].n, node: emo(ITEMS[k].e), k, right: need.has(k) }));
+    setChoices(kit, opts, pick1);
+    UI.prompt(`It is ${wx.n}!`, kind === 'two' ? `Look, it is ${wx.n}! Pick two things we need.` : `Look, it is ${wx.n}! What shall we put on, or take with us?`);
+  }
+  async function finish(line) {
+    busy = true; hintBtn()?.classList.remove('hint');
+    const full = trail.add();
+    await UI.say(line); if (!ctx.alive) return;
+    await ctx.wait(calmNow() ? 500 : 900); if (!ctx.alive) return;
+    if (full) finale(ctx, { again: () => { trail.reset(); level++; newRound(); } }); else newRound();
   }
   async function pick1(o, b) {
-    if (busy) return;
+    if (busy || b.classList.contains('yes')) return;
+    if (kind === 'weather') {
+      if (!o.right) { wobble(b); Sound.soft(); misses++; if (misses >= 2) hintBtn()?.classList.add('hint'); UI.say(`We do not need the ${ITEMS[answer].n} when it is ${o.w.n}. When do we need ${them(ITEMS[answer])}?`); return; }
+      busy = true; b.classList.add('yes'); scene(wx); wear(answer); Sound.chime(); cheer(b, true);
+      finish(`${praise()} We need the ${ITEMS[answer].n} when it is ${wx.n}!`); return;
+    }
     const it = ITEMS[o.k];
-    if (it.w !== wx.n) { wobble(b); Sound.soft(); misses++; if (misses >= 2) rightBtn?.classList.add('hint'); UI.say(`The ${it.n} is for a ${it.w} day. What do we need when it is ${wx.n}?`); return; }
-    busy = true; b.classList.add('yes'); rightBtn?.classList.remove('hint');
-    const g = s('g'); g.innerHTML = it.art; kit.svg.querySelector('#wx-worn').append(g); fx(g, [{ opacity: 0 }, { opacity: 1 }], 400);
-    Sound.chime(); cheer(b, true);
-    const full = trail.add();
-    await UI.say(`${praise()} The ${it.n} is just right for a ${wx.n} day!`); if (!ctx.alive) return;
-    await ctx.wait(calmNow() ? 500 : 900); if (!ctx.alive) return;
-    if (full) finale(ctx, { again: () => { trail.reset(); newRound(); } }); else newRound();
+    if (it.w !== wx.n) { wobble(b); Sound.soft(); misses++; if (misses >= 2) hintBtn()?.classList.add('hint'); UI.say(`The ${it.n} ${be(it)} for a ${it.w} day. What do we need when it is ${wx.n}?`); return; }
+    b.classList.add('yes'); b.classList.remove('hint'); wear(o.k); Sound.chime(); cheer(b, true);
+    if (kind === 'two' && ++got < 2) { misses = 0; UI.say(`${praise()} The ${it.n}! Now one more thing for a ${wx.n} day.`); return; }
+    finish(kind === 'two' ? `${praise()} Now we are ready for a ${wx.n} day!` : `${praise()} The ${it.n} ${be(it)} just right for a ${wx.n} day!`);
   }
   newRound();
 });
@@ -7188,14 +7608,44 @@ game('science', 'Where Do I Live?', '🏞️', (el, ctx) => {
     { id: 'mountains', n: 'mountains', e: '⛰️', in: 'in the mountains', ani: [['🦅', 'eagle'], ['🐐', 'goat'], ['🦙', 'llama']] }
   ];
   const POOL = HOMES.flatMap(hm => hm.ani.map(a => ({ e: a[0], n: a[1], hm }))), deck = makeDeck(POOL), homes = makeDeck(HOMES);
-  /* Each set of five: "Where does the cow live?" (pick the home) mixed with "Who lives in the sea?" (pick the animal). */
+  /* what each animal eats: [animal, name, food, food name, other things it eats too (so they are never a wrong answer)] */
+  const FOODS = [['🐮', 'cow', '🌱', 'grass', []], ['🐰', 'rabbit', '🥕', 'carrots', ['grass', 'leaves']], ['🐵', 'monkey', '🍌', 'bananas', ['nuts']], ['🐼', 'panda', '🎋', 'bamboo', ['leaves']],
+    ['🐝', 'bee', '🌸', 'flowers', ['honey']], ['🐿️', 'squirrel', '🌰', 'nuts', ['corn']], ['🐻', 'bear', '🍯', 'honey', ['fish']], ['🐱', 'cat', '🐟', 'fish', []],
+    ['🐭', 'mouse', '🧀', 'cheese', ['corn', 'nuts']], ['🐶', 'dog', '🦴', 'bones', []], ['🐛', 'caterpillar', '🍃', 'leaves', []], ['🐔', 'hen', '🌽', 'corn', ['grass']],
+    ['🦒', 'giraffe', '🍃', 'leaves', ['grass']], ['🐘', 'elephant', '🥜', 'peanuts', ['grass', 'bananas', 'leaves']], ['🐧', 'penguin', '🐟', 'fish', []], ['🐴', 'horse', '🍎', 'apples', ['carrots', 'grass']]];
+  const deckF = makeDeck(FOODS);
+  /* Each set of six: "Where does the cow live?" (pick the home), "Who lives in the sea?" (pick the animal), "What does the monkey eat?" and
+     "Which one lives somewhere else?" (the odd one out), mixed up. */
   let n = 0, kinds = [];
   quiz(el, ctx, {
     showClass: 'show-wd',
-    round(show) {
-      if (n % 5 === 0) kinds = ['animal', ...shuffle(['animal', 'animal', 'home', 'home'])];
-      if (kinds[n++ % 5] === 'home') {
-        const hm = homes(), t = pick(hm.ani), others = sample(HOMES.filter(x => x !== hm), Math.max(1, S.choices - 1)).map(x => { const a = pick(x.ani); return { e: a[0], n: a[1], hm: x }; });
+    round(show, info) {
+      if (n % 6 === 0) kinds = ['animal', ...shuffle(['animal', 'home', 'home', 'food', 'odd'])];
+      const kind = kinds[n++ % 6], cnt = Math.max(2, moreOpts(info));
+      if (kind === 'food') {
+        const f = deckF(), bad = new Set([f[3], ...f[4]]), others = sample(FOODS.filter(x => !bad.has(x[3])), cnt - 1);
+        show.append(emo(f[0], 'wd-an'));
+        return {
+          prompt: [`What does the ${f[1]} eat?`, `What does the ${f[1]} like to eat?`],
+          options: shuffle([f, ...others.filter((x, i, a) => a.findIndex(y => y[3] === x[3]) === i)]).map(x => ({ value: x[3], node: emo(x[2]), label: x[3], f: x })),
+          answer: f[3],
+          right: () => `${praise()} The ${f[1]} eats ${f[3]}!`,
+          wrong: o => `The ${f[1]} does not eat ${o.f[3]}. What does it eat?`
+        };
+      }
+      if (kind === 'odd') {
+        const hm = pick(HOMES.filter(x => x.ani.length >= 3)), same = sample(hm.ani, Math.max(2, Math.min(cnt - 1, hm.ani.length))), away = pick(HOMES.filter(x => x !== hm)), o1 = pick(away.ani);
+        show.append(h('div', { class: 'wd-hh' }, emo(hm.e), h('b', { text: capFirst(hm.n) })));
+        return {
+          prompt: [`Who lives somewhere else?`, `These animals live ${hm.in}. But one lives somewhere else. Which one?`],
+          options: shuffle([...same.map(a => ({ e: a[0], n: a[1], hm })), { e: o1[0], n: o1[1], hm: away }]).map(a => ({ value: a.n, node: emo(a.e), label: a.n, a })),
+          answer: o1[1],
+          right: () => `${praise()} The ${o1[1]} lives ${away.in}, not ${hm.in}!`,
+          wrong: o => `The ${o.a.n} does live ${hm.in}. Which one lives somewhere else?`
+        };
+      }
+      if (kind === 'home') {
+        const hm = homes(), t = pick(hm.ani), others = sample(HOMES.filter(x => x !== hm), Math.max(1, moreOpts(info) - 1)).map(x => { const a = pick(x.ani); return { e: a[0], n: a[1], hm: x }; });
         show.append(h('div', { class: 'wd-hh' }, emo(hm.e), h('b', { text: capFirst(hm.n) })));
         return {
           prompt: [`Who lives ${hm.in}?`, `Who lives ${hm.in}?`],
@@ -7205,7 +7655,7 @@ game('science', 'Where Do I Live?', '🏞️', (el, ctx) => {
           wrong: o => `The ${o.a.n} lives ${o.a.hm.in}. Who lives ${hm.in}?`
         };
       }
-      const a = deck(), others = sample(HOMES.filter(x => x !== a.hm), Math.max(1, S.choices - 1));
+      const a = deck(), others = sample(HOMES.filter(x => x !== a.hm), Math.max(1, moreOpts(info) - 1));
       show.append(emo(a.e, 'wd-an'));
       return {
         prompt: [`Where does the ${a.n} live?`, `Where does the ${a.n} live?`],
@@ -7232,20 +7682,30 @@ game('numbers', 'Count the Cakes', '🧁', (el, ctx) => {
   const bServe = h('button', { class: 'cc-serve', 'aria-label': 'Serve the cakes', onclick: () => serve() }, s('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }, s('path', { d: 'M5 12.5l5 5L19 7', stroke: '#fff', 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })));
   el.append(h('div', { class: 'cc' }, h('div', { class: 'cc-top' }, who, bubble), h('div', { class: 'cc-mid' }, plate, h('div', { class: 'cc-ctl' }, bAdd, bServe))), trail.el);
   const maxN = Math.min(10, Math.max(2, S.upto || 10)), deckN = makeDeck(Array.from({ length: maxN }, (_, i) => i + 1));
-  let n = 1, who1 = null, cakes = [], busy = false, misses = 0, kind = CAKES[0];
+  /* serve = put N on the plate; more = the plate has some, add some more; fewer = the plate has too many, take some away */
+  const RK = ['serve', 'more', 'serve', 'fewer', 'serve'], cs = x => `cake${x > 1 ? 's' : ''}`;
+  let n = 1, who1 = null, cakes = [], busy = false, misses = 0, kind = CAKES[0], rk = 'serve', rno = 0, k0 = 0, d0 = 0;
   const size = () => plate.style.setProperty('--k', cakes.length <= 6 ? 1.45 : 1);   // few cakes are drawn big, many are drawn small
+  function mk() { const c = h('button', { class: 'cc-cake emo', 'aria-label': 'A cake. Tap to take it off.', text: kind, onclick: () => take(c) }); cakes.push(c); plate.append(c); return c; }
   function newRound() {
-    n = deckN(); who1 = folk(); kind = pick(CAKES); cakes = []; busy = false; misses = 0;
-    plate.replaceChildren(); size(); who.textContent = who1[0]; num.textContent = n; word.textContent = capFirst(NUMW[n]); bAdd.firstChild.textContent = kind;
+    who1 = folk(); kind = pick(CAKES); cakes = []; busy = false; misses = 0; rk = RK[rno++ % RK.length]; k0 = d0 = 0;
+    if (maxN < 2 && rk !== 'serve') rk = 'serve';
+    if (rk === 'more') { d0 = maxN >= 4 && Math.random() < .4 ? 2 : 1; k0 = 1 + rnd(maxN - d0); n = k0 + d0; }
+    else if (rk === 'fewer') { d0 = maxN >= 4 && Math.random() < .4 ? 2 : 1; n = 1 + rnd(maxN - d0); k0 = n + d0; }
+    else n = deckN();
+    plate.replaceChildren(); for (let i = 0; i < k0; i++) mk(); size(); who.textContent = who1[0]; bAdd.firstChild.textContent = kind;
+    if (rk === 'serve') { num.textContent = n; word.textContent = capFirst(NUMW[n]); }
+    else { num.textContent = (rk === 'more' ? '+' : '−') + d0; word.textContent = rk === 'more' ? `${capFirst(NUMW[d0])} more` : `Take ${NUMW[d0]} away`; }
     bAdd.classList.remove('hint'); bServe.classList.remove('hint');
     if (!calmNow()) fx(bubble, POP, 400);
-    UI.prompt(`${capFirst(NUMW[n])} cake${n > 1 ? 's' : ''}, please`, `The ${who1[1]} would like ${NUMW[n]} cake${n > 1 ? 's' : ''}, please! Tap the cake to put one on the plate.`);
+    if (rk === 'serve') UI.prompt(`${capFirst(NUMW[n])} ${cs(n)}, please`, `The ${who1[1]} would like ${NUMW[n]} ${cs(n)}, please! Tap the cake to put one on the plate.`);
+    else if (rk === 'more') UI.prompt(`${capFirst(NUMW[d0])} more, please`, `There ${k0 > 1 ? 'are' : 'is'} ${NUMW[k0]} ${cs(k0)} on the plate. The ${who1[1]} would like ${NUMW[d0]} more! Tap the cake to add ${d0 > 1 ? 'them' : 'one'}, then tap the tick.`);
+    else UI.prompt(`Take ${NUMW[d0]} away`, `There ${k0 > 1 ? 'are' : 'is'} ${NUMW[k0]} ${cs(k0)} on the plate, but the ${who1[1]} is full! Tap ${d0 > 1 ? 'two cakes' : 'a cake'} to take ${d0 > 1 ? 'them' : 'it'} away, then tap the tick.`);
   }
   function add() {
     if (busy) return;
     if (cakes.length >= 10) { UI.say('The plate is full!'); wobble(plate); return; }
-    Sound.pop(); const c = h('button', { class: 'cc-cake emo', 'aria-label': 'A cake. Tap to take it off.', text: kind, onclick: () => take(c) });
-    cakes.push(c); plate.append(c); size(); fx(c, POP, 300); UI.say(NUMW[cakes.length]);
+    Sound.pop(); const c = mk(); size(); fx(c, POP, 300); UI.say(NUMW[cakes.length]);
     bAdd.classList.remove('hint');
   }
   function take(c) {
@@ -7261,7 +7721,7 @@ game('numbers', 'Count the Cakes', '🧁', (el, ctx) => {
     for (let i = 0; i < have; i++) { const c = cakes[i]; c.classList.add('cnt'); Sound.tap(); await Promise.all([UI.say(NUMW[i + 1]), ctx.wait(420)]); if (!ctx.alive) return; c.classList.remove('cnt'); }
     if (have === n) {
       Sound.chime(); cheer(who, true); fx(who, [{ transform: 'translateY(0)' }, { transform: 'translateY(-12%)' }, { transform: 'none' }], 500);
-      const full = trail.add(); await UI.say(`${praise()} ${capFirst(NUMW[n])} cake${n > 1 ? 's' : ''}! Thank you!`); if (!ctx.alive) return;
+      const full = trail.add(); await UI.say(rk === 'more' ? `${praise()} ${capFirst(NUMW[k0])} and ${NUMW[d0]} more makes ${NUMW[n]}! Thank you!` : rk === 'fewer' ? `${praise()} ${capFirst(NUMW[k0])}, take away ${NUMW[d0]}, leaves ${NUMW[n]}! Thank you!` : `${praise()} ${capFirst(NUMW[n])} ${cs(n)}! Thank you!`); if (!ctx.alive) return;
       await ctx.wait(500); if (!ctx.alive) return;
       if (full) finale(ctx, { again: () => { trail.reset(); newRound(); } }); else newRound();
       return;
@@ -7365,7 +7825,11 @@ const HELP = {
   rest: { e: '🛏️', n: 'a rest', f: 'sleepy', say: 'Time for a little rest. Close your eyes and breathe slowly.', fx: ['💤'] },
   story: { e: '📖', n: 'a quiet story', f: 'sleepy', say: 'Let’s share a quiet story together.', fx: ['📖', '💤'] },
   dance: { e: '💃', n: 'jumping and wiggling', f: 'excited', say: 'Jump and wiggle! Shake it all out!', fx: ['🎵', '✨'] },
-  love: { e: '💗', n: 'saying I love you', f: 'loved', say: 'Say it out loud: I love you!', fx: ['💗', '💕'] }
+  love: { e: '💗', n: 'saying I love you', f: 'loved', say: 'Say it out loud: I love you!', fx: ['💗', '💕'] },
+  music: { e: '🎵', n: 'listening to music', f: 'sad', say: 'Put on some quiet music and listen. La la la.', fx: ['🎵', '🎶'] },
+  draw: { e: '🎨', n: 'drawing a picture', f: 'angry', say: 'Draw a picture of how you feel. Scribble, scribble, scribble!', fx: ['🎨', '✏️'] },
+  outside: { e: '🌳', n: 'going outside', f: 'excited', say: 'Go outside for some fresh air. Run, run, run!', fx: ['🌳', '☀️'] },
+  water: { e: '🥛', n: 'a drink of water', f: 'worried', say: 'Have a drink of cool water. Sip, sip, sip.', fx: ['💧'] }
 };
 const helpIcon = k => HELP[k].svg ? HELP[k].svg() : emo(HELP[k].e);
 const FEEL_IDEAS = { happy: ['tell', 'dance'], sad: ['cuddle', 'teddy', 'tell'], angry: ['breathe', 'stomp', 'tell'], scared: ['cuddle', 'hand', 'tell'], surprised: ['tell', 'breathe'], sleepy: ['rest', 'cuddle', 'story'],
@@ -7405,15 +7869,34 @@ async function breatheWith(ctx, el, count = 3, on = () => true, { inMs = 3800, o
 /* ---------- Feeling Faces: find the face that feels sad ---------- */
 ICO.faces = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('g', { transform: 'translate(2 8) scale(.64)' }, faceG('happy')), s('g', { transform: 'translate(36 34) scale(.64)' }, faceG('sad')));
 game('feelings', 'Feeling Faces', ICO.faces, (el, ctx) => {
-  const pool = feelPool(), next = makeDeck(pool);
+  /* find the face that feels it, find the face that is different, and find the same face as this one */
+  const pool = feelPool(), next = makeDeck(pool), KINDS = ['find', 'odd', 'match', 'find', 'odd'];
   let n = 0;
   quiz(el, ctx, {
-    round() {
-      const id = next(), f = FEEL[id], ids = [id, ...otherFeels(id, pool, Math.max(1, S.choices - 1))];
+    showClass: 'show-fe',
+    round(show, info) {
+      const id = next(), f = FEEL[id], kind = KINDS[(info.step + info.level) % KINDS.length], k = moreOpts(info) - 1;
+      if (kind === 'odd') {
+        const B = otherFeels(id, pool, 1)[0], total = Math.min(4, k + 2), FB = FEEL[B];
+        const opts = Array.from({ length: total - 1 }, (_, i) => ({ value: 'same' + i, node: faceSvg(id), label: f.n + ' face' })).concat({ value: 'odd', node: faceSvg(B), label: FB.n + ' face' });
+        return {
+          prompt: ['Which face is different?', 'Look at the faces. Which face is different from the others?'],
+          options: shuffle(opts), answer: 'odd',
+          right: `${praise()} That face feels ${FB.n}. The others feel ${f.n}.`,
+          wrong: () => `That face feels ${f.n}, like the others. Which face is different?`
+        };
+      }
+      const options = shuffle([id, ...otherFeels(id, pool, k)]).map(x => ({ value: x, node: faceSvg(x), label: FEEL[x].n + ' face', fe: FEEL[x] }));
+      if (kind === 'match') {
+        show.append(h('div', { class: 'fe-big' }, faceSvg(id, true)));
+        return {
+          prompt: ['Find the same face', `This face feels ${f.n}. Can you find the same face?`], options, answer: id,
+          right: `${praise()} They both feel ${f.n}.`,
+          wrong: o => `That face feels ${o.fe.n}. Find the face that feels ${f.n}, like this one.`
+        };
+      }
       return {
-        prompt: [`Find the ${f.n} face`, `Can you find the ${f.n} face?`],
-        options: shuffle(ids).map(x => ({ value: x, node: faceSvg(x), label: FEEL[x].n + ' face', fe: FEEL[x] })),
-        answer: id,
+        prompt: [`Find the ${f.n} face`, `Can you find the ${f.n} face?`], options, answer: id,
         right: () => ++n % 2 ? [`${praise()} That face feels ${f.n}.`, `Can you make ${feelA(id)} ${f.n} face?`, { gap: 2600 }] : `${praise()} That face feels ${f.n}.`,
         wrong: o => `That face feels ${o.fe.n}. Can you find the face that feels ${f.n}?`
       };
@@ -7479,15 +7962,58 @@ const SCENES = [
   ['🐵', '🤪', 'silly', 'The monkey is pulling funny faces and giggling.', 'the monkey'],
   ['🐱', '📖', 'calm', 'The kitten is snuggled up, listening to a quiet story.', 'the kitten'], ['🐢', '🌊', 'calm', 'The turtle is floating slowly in the warm water.', 'the turtle'],
   ['🐰', '🤗', 'loved', 'The bunny got a big cuddle and a kiss goodnight.', 'the bunny'], ['🐻', '❤️', 'loved', 'All the bear’s friends said “We love you!”', 'the bear'],
-  ['🐥', '🏫', 'worried', 'It is the duckling’s first day at a new school.', 'the duckling'], ['🐷', '🌧️', 'worried', 'The piggy’s friend has not come back yet, and it is getting late.', 'the piggy']
+  ['🐥', '🏫', 'worried', 'It is the duckling’s first day at a new school.', 'the duckling'], ['🐷', '🌧️', 'worried', 'The piggy’s friend has not come back yet, and it is getting late.', 'the piggy'],
+  ['🐸', '🌈', 'happy', 'The frog saw a rainbow after the rain.', 'the frog'], ['🐹', '🧁', 'happy', 'The hamster got a little cake for his birthday.', 'the hamster'],
+  ['🐨', '🤗', 'happy', 'The koala is hugging her best friend.', 'the koala'], ['🐙', '🎶', 'happy', 'The octopus is dancing to the music.', 'the octopus'],
+  ['🐻', '🦆', 'sad', 'The bear’s toy duck is broken.', 'the bear'], ['🐥', '🌧️', 'sad', 'It is raining, and the duckling cannot go out to play.', 'the duckling'], ['🐶', '🏠', 'sad', 'The puppy’s best friend moved to a new house.', 'the puppy'],
+  ['🦁', '🍪', 'angry', 'Someone ate all the lion’s biscuits.', 'the lion'], ['🐮', '🚧', 'angry', 'Someone pushed in front of the cow in the line.', 'the cow'], ['🐷', '🎨', 'angry', 'Someone scribbled on the piggy’s picture.', 'the piggy'],
+  ['🐭', '🕷️', 'scared', 'A big, hairy spider ran past the mouse.', 'the mouse'], ['🐥', '🐺', 'scared', 'The duckling heard a big, loud howl.', 'the duckling'], ['🐰', '⚡', 'scared', 'There was a flash and a loud crash outside.', 'the bunny'],
+  ['🐰', '🎈', 'surprised', 'The bunny opened the door, and a big balloon floated out!', 'the bunny'], ['🐱', '🎂', 'surprised', 'A big cake came out with candles. Surprise!', 'the kitten'], ['🐶', '🧸', 'surprised', 'The puppy found a toy under his bed. He did not know it was there!', 'the puppy'],
+  ['🐼', '🥱', 'sleepy', 'The panda yawned and rubbed his eyes.', 'the panda'], ['🐻', '🌜', 'sleepy', 'It is nearly bedtime, and the bear’s eyes are closing.', 'the bear'],
+  ['🐹', '🎪', 'excited', 'The hamster is going to the circus!', 'the hamster'], ['🐯', '🎠', 'excited', 'The tiger is going on the big roundabout!', 'the tiger'],
+  ['🐵', '🪣', 'silly', 'The monkey put a bucket on his head.', 'the monkey'], ['🐷', '🥳', 'silly', 'The piggy is making funny noises and wiggling.', 'the piggy'],
+  ['🐱', '🛁', 'calm', 'The kitten is having a warm, bubbly bath.', 'the kitten'], ['🐻', '🎵', 'calm', 'The bear is listening to soft, slow music.', 'the bear'],
+  ['🐰', '💝', 'loved', 'Mummy gave the bunny a big kiss.', 'the bunny'], ['🐥', '🎂', 'loved', 'Everybody sang happy birthday to the duckling.', 'the duckling'],
+  ['🐼', '🏫', 'worried', 'It is the panda’s turn to talk in front of everyone.', 'the panda'], ['🐻', '🩺', 'worried', 'The bear is going to see the doctor.', 'the bear']
+];
+/* [who, first thing, what happened, the feeling then, second thing, what happened next, the feeling now, the name] */
+const STORIES = [
+  ['🐻', '🎈', 'The bear has a big, shiny balloon.', 'happy', '💥', 'Then the balloon goes pop!', 'sad', 'the bear'],
+  ['🐰', '🍦', 'The bunny has a yummy ice cream.', 'happy', '💧', 'Then it falls on the ground.', 'sad', 'the bunny'],
+  ['🐱', '⛈️', 'There is a loud thunderstorm.', 'scared', '🤗', 'Then the kitten gets a big cuddle.', 'happy', 'the kitten'],
+  ['🐶', '🧱', 'The puppy builds a tall tower.', 'happy', '💥', 'Then someone knocks it down.', 'angry', 'the puppy'],
+  ['🐥', '🧸', 'The duckling is playing with her teddy.', 'happy', '🔍', 'Then she cannot find it anywhere.', 'sad', 'the duckling'],
+  ['🐷', '🎁', 'The piggy gets a big box.', 'excited', '🧸', 'Inside is a lovely teddy!', 'happy', 'the piggy'],
+  ['🐸', '🏫', 'It is the frog’s first day at school.', 'worried', '🤝', 'The frog makes a new friend.', 'happy', 'the frog'],
+  ['🐼', '🎉', 'The panda is waiting by the door.', 'worried', '🎁', 'Everybody jumps out and shouts “Surprise!”', 'surprised', 'the panda'],
+  ['🦊', '🌑', 'It is dark, and the fox is scared.', 'scared', '💡', 'Then the light comes on.', 'happy', 'the fox'],
+  ['🐹', '🏃', 'The hamster has been running all day.', 'excited', '😴', 'Now it is bedtime.', 'sleepy', 'the hamster'],
+  ['🐮', '🥛', 'The cow has a cup of milk.', 'happy', '🐕', 'A dog bumps her, and the milk spills.', 'angry', 'the cow'],
+  ['🐵', '🍌', 'The monkey has a yummy banana.', 'happy', '🙋', 'A friend shares another one with him.', 'excited', 'the monkey'],
+  ['🐨', '🌧️', 'It is raining, and the koala is sad.', 'sad', '🌈', 'Then a beautiful rainbow comes out.', 'happy', 'the koala'],
+  ['🐻', '🧩', 'The bear cannot do his puzzle.', 'angry', '💪', 'Then he tries again and finishes it!', 'happy', 'the bear']
 ];
 game('feelings', 'What Happened?', ICO.surprised, (el, ctx) => {
-  const pool = feelPool(), next = makeDeck(SCENES.filter(c => pool.includes(c[2])));
+  /* a scene and how they feel, and now and then a little story where the feeling changes */
+  const pool = feelPool(), next = makeDeck(SCENES.filter(c => pool.includes(c[2]))), nextStory = makeDeck(STORIES.filter(c => pool.includes(c[6])));
   let row = null;
   quiz(el, ctx, {
     showClass: 'show-fe',
-    round(show) {
-      const [who, what, id, line, nm] = next(), f = FEEL[id], ids = [id, ...otherFeels(id, pool, Math.max(1, S.choices - 1))];
+    round(show, info) {
+      const k = moreOpts(info) - 1;
+      if ([1, 3].includes((info.step + info.level) % 5)) {
+        const [who, e1, l1, , e2, l2, f2, nm] = nextStory(), F2 = FEEL[f2], ids = [f2, ...otherFeels(f2, pool, k)];
+        row = h('div', { class: 'fe-row s4' }, emo(who), emo(e1), h('span', { class: 'fe-arrow emo', text: '➡️', 'aria-hidden': 'true' }), emo(e2));
+        show.append(h('div', { class: 'fe-sc' }, row, h('p', { text: `${l1} ${l2}` })));
+        return {
+          prompt: [`How does ${nm} feel now?`, `${l1} ${l2} How does ${nm} feel now?`],
+          options: shuffle(ids).map(x => ({ value: x, node: faceSvg(x), label: FEEL[x].n + ' face', fe: FEEL[x] })),
+          answer: f2,
+          right: () => `${praise()} Now ${nm} feels ${F2.n}.`,
+          wrong: () => `Have another look. ${l2} How does ${nm} feel now?`
+        };
+      }
+      const [who, what, id, line, nm] = next(), f = FEEL[id], ids = [id, ...otherFeels(id, pool, k)];
       row = h('div', { class: 'fe-row' }, emo(who), emo(what));
       show.append(h('div', { class: 'fe-sc' }, row, h('p', { text: line })));
       return {
@@ -7505,30 +8031,58 @@ game('feelings', 'What Happened?', ICO.surprised, (el, ctx) => {
 /* ---------- What Helps?: something to do about a feeling ---------- */
 ICO.worried = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('g', { transform: 'translate(0 8) scale(.86)' }, faceG('sad')), s('path', { d: 'M78 6 C64 -4 62 16 78 28 C94 16 92 -4 78 6Z', fill: '#e8567a' }));
 const HELPS = {
-  sad: { yes: ['cuddle', 'teddy', 'tell', 'hand'], no: ['stomp', 'dance', 'count'] },
-  angry: { yes: ['breathe', 'pillow', 'stomp', 'count'], no: ['rest', 'story', 'hand'] },
+  sad: { yes: ['cuddle', 'teddy', 'tell', 'hand', 'music', 'draw'], no: ['stomp', 'dance', 'count'] },
+  angry: { yes: ['breathe', 'pillow', 'stomp', 'count', 'draw', 'outside', 'water'], no: ['rest', 'story', 'hand'] },
   scared: { yes: ['cuddle', 'hand', 'tell', 'teddy'], no: ['stomp', 'dance', 'count'] },
   sleepy: { yes: ['rest', 'cuddle', 'story', 'teddy'], no: ['stomp', 'dance', 'count'] },
-  excited: { yes: ['dance', 'breathe'], no: ['rest', 'story', 'teddy'] },
-  worried: { yes: ['tell', 'breathe', 'cuddle', 'hand'], no: ['stomp', 'dance', 'count'] }
+  excited: { yes: ['dance', 'breathe', 'outside'], no: ['rest', 'story', 'teddy'] },
+  worried: { yes: ['tell', 'breathe', 'cuddle', 'hand', 'music', 'water'], no: ['stomp', 'dance', 'count'] }
 };
+/* How many taps each one takes when it is tried together (breathing has its own slow rhythm) */
+const TRY = { cuddle: 3, teddy: 3, hand: 2, tell: 2, pillow: 3, stomp: 3, count: 10, rest: 2, story: 3, dance: 4, love: 3, music: 3, draw: 4, outside: 4, water: 3 };
 game('feelings', 'What Helps?', ICO.worried, (el, ctx) => {
   const ids = S.choices >= 4 ? ['sad', 'angry', 'scared', 'sleepy', 'excited', 'worried'] : S.choices === 3 ? ['sad', 'angry', 'scared', 'sleepy', 'excited'] : ['sad', 'angry', 'scared', 'sleepy'], next = makeDeck(ids);
-  let face = null, hold = null;
+  const WIGGLE = [{ transform: 'scale(1)' }, { transform: 'scale(.9) rotate(-4deg)' }, { transform: 'scale(1.06) rotate(4deg)' }, { transform: 'scale(1)' }];
+  /* the right answer is picked, and then it is tried together: a few taps (or slow breaths), and the face feels better */
+  async function tryIt(show, hold, k) {
+    const hp = HELP[k];
+    if (k === 'breathe') { UI.prompt('Breathe', 'Let’s try it together. Breathe with the face.'); await breatheWith(ctx, hold, 2); }
+    else {
+      const need = TRY[k] || 3, b = h('button', { class: 'fe-idea fe-try', 'aria-label': hp.n }, helpIcon(k));
+      let n = 0;
+      show.append(b); fx(b, POP, 420);
+      UI.prompt(capFirst(hp.n), `Let’s try it together. ${k === 'count' ? 'Tap to count up to ten.' : 'Tap the picture.'}`);
+      await new Promise(res => {
+        ctx.onDestroy(res);
+        b.addEventListener('click', () => {
+          n++; Sound.tap(); feelBits(hold, hp.fx, 3);
+          if (k === 'stomp' || k === 'pillow') Sound.kick();
+          if (k === 'count') { b.replaceChildren(h('span', { class: 'fe-num', text: String(n) })); Sound.tone(330 + n * 45, .16, 'sine', .09); }
+          hold.animate(WIGGLE, { duration: 300 });
+          if (n === 1 && k !== 'count') UI.say(hp.say);
+          if (n >= need) { b.disabled = true; res(); }
+        });
+      });
+      b.remove();
+    }
+    if (!ctx.alive) return;
+    hold.replaceChildren(faceSvg('calm', true)); fx(hold, POP, 520); Sound.chime();
+    await UI.say(k === 'count' ? 'Ten! That helped. You feel a bit better.' : 'That helped. You feel a bit better.');
+  }
   quiz(el, ctx, {
     showClass: 'show-fe',
-    round(show) {
-      const id = next(), f = FEEL[id], H = HELPS[id], right = pick(H.yes), picks = [right, ...sample(H.no, Math.max(1, S.choices - 1))];
-      hold = h('div', { class: 'fe-big' }, faceSvg(id, true)); show.append(hold);
+    round(show, info) {
+      const id = next(), f = FEEL[id], H = HELPS[id], right = pick(H.yes), picks = [right, ...sample(H.no, Math.max(1, moreOpts(info) - 1))];
+      const hold = h('div', { class: 'fe-big' }, faceSvg(id, true)); show.append(hold);
       return {
         prompt: [`Feeling ${f.n}. What can help?`, `When we feel ${f.n}, what can help?`],
         options: shuffle(picks).map(k => ({ value: k, node: helpIcon(k), label: HELP[k].n, hp: HELP[k] })),
         answer: right,
         right: () => `${praise()} ${capFirst(HELP[right].n)} can help when we feel ${f.n}.`,
-        wrong: o => `${capFirst(o.hp.n)} can help when we feel ${FEEL[o.hp.f].n}. What can help when we feel ${f.n}?`
+        wrong: o => `${capFirst(o.hp.n)} can help when we feel ${FEEL[o.hp.f].n}. What can help when we feel ${f.n}?`,
+        after: () => tryIt(show, hold, right)
       };
-    },
-    onRight() { if (hold) { hold.replaceChildren(faceSvg('calm', true)); fx(hold, POP, 520); } }
+    }
   });
 });
 
@@ -7540,15 +8094,37 @@ const KIND = {
   look: { e: '🔍', n: 'help look', say: w => `help ${w} look for it` },
   build: { e: '🧱', n: 'build it again', say: w => `help ${w} build it again` },
   hand: { e: '🤝', n: 'hold a hand', say: w => `hold ${w}’s hand` },
-  ask: { e: '💬', n: 'ask if they are okay', say: w => `ask ${w} if they are okay` }
+  ask: { e: '💬', n: 'ask if they are okay', say: w => `ask ${w} if they are okay` },
+  helpup: { e: '🙌', n: 'help them up', say: w => `help ${w} up` },
+  plaster: { e: '🩹', n: 'a plaster', say: w => `get ${w} a plaster` },
+  clap: { e: '👏', n: 'clap and cheer', say: w => `clap and cheer for ${w}` },
+  thanks: { e: '💐', n: 'say thank you', say: w => `say thank you to ${w}` },
+  sorry: { e: '🙏', n: 'say sorry', say: w => `say sorry to ${w}` },
+  calm: { e: '🌬️', n: 'take slow breaths together', say: w => `take slow breaths with ${w}` },
+  turns: { e: '🔄', n: 'take turns', say: w => `take turns with ${w}` },
+  tell: { e: '🗣️', n: 'tell a grown-up', say: w => `tell a grown-up about ${w}` }
 };
+/* Kind things that fit the same time, so they are not put side by side as the right answer and a wrong one */
+const KIND_NEAR = { hug: ['hand', 'ask', 'calm', 'sorry'], hand: ['hug', 'ask', 'calm'], ask: ['hug', 'tell', 'plaster', 'helpup', 'sorry'], tell: ['ask', 'plaster'], plaster: ['ask', 'tell', 'helpup'], helpup: ['ask', 'hug', 'plaster'],
+  play: ['turns', 'share'], share: ['play', 'turns'], turns: ['share', 'play'], clap: ['thanks'], thanks: ['clap'], sorry: ['ask', 'hug'], calm: ['hug', 'hand'], look: [], build: [] };
 /* [who, how they feel, what happened, the name to ask about, the kind thing to do] */
 const KIND_SCENES = [
   ['🐰', 'sad', 'The bunny is crying.', 'the bunny', 'hug'], ['🐨', 'sad', 'The koala is feeling sad today.', 'the koala', 'hug'],
   ['🐻', 'sad', 'The bear fell over and hurt his knee.', 'the bear', 'ask'], ['🐹', 'sad', 'The hamster bumped her head.', 'the hamster', 'ask'],
   ['🐱', 'sad', 'The kitten has no toys to play with.', 'the kitten', 'share'], ['🐸', 'sad', 'The frog has nothing to play with.', 'the frog', 'share'],
   ['🐶', 'sad', 'The puppy is all on his own. Nobody is playing with him.', 'the puppy', 'play'], ['🐷', 'sad', 'The piggy’s tower fell down.', 'the piggy', 'build'],
-  ['🐥', 'worried', 'The chick cannot find her ball.', 'the chick', 'look'], ['🦊', 'scared', 'The fox is scared of the dark.', 'the fox', 'hand']
+  ['🐥', 'worried', 'The chick cannot find her ball.', 'the chick', 'look'], ['🦊', 'scared', 'The fox is scared of the dark.', 'the fox', 'hand'],
+  ['🐹', 'sad', 'The hamster fell over in the playground.', 'the hamster', 'helpup'], ['🐻', 'sad', 'The bear is lying on the ground. He tripped over!', 'the bear', 'helpup'],
+  ['🐱', 'sad', 'The kitten scraped her knee.', 'the kitten', 'plaster'], ['🐸', 'sad', 'The frog has a sore finger.', 'the frog', 'plaster'],
+  ['🐶', 'happy', 'The puppy drew a lovely picture.', 'the puppy', 'clap'], ['🐰', 'happy', 'The bunny just learned to ride a bike!', 'the bunny', 'clap'],
+  ['🐷', 'happy', 'The piggy gave you a present.', 'the piggy', 'thanks'], ['🐥', 'happy', 'The chick gave you a yummy biscuit.', 'the chick', 'thanks'],
+  ['🐵', 'sad', 'You knocked over the monkey’s tower by accident.', 'the monkey', 'sorry'], ['🐨', 'sad', 'You bumped the koala, and he dropped his toy.', 'the koala', 'sorry'],
+  ['🐼', 'sad', 'You took the panda’s toy without asking.', 'the panda', 'sorry'],
+  ['🐰', 'angry', 'The bunny is very cross and stamping her feet.', 'the bunny', 'calm'], ['🐯', 'angry', 'The tiger is really angry. His face is all scrunched up.', 'the tiger', 'calm'],
+  ['🐸', 'sad', 'The frog really wants a go on the swing.', 'the frog', 'turns'], ['🦊', 'sad', 'The fox wants a turn with the red car.', 'the fox', 'turns'],
+  ['🐻', 'worried', 'The bear is new, and he does not know anyone.', 'the bear', 'play'], ['🐱', 'scared', 'The kitten is scared of the thunder.', 'the kitten', 'hug'],
+  ['🐷', 'scared', 'The piggy is scared of the big dog.', 'the piggy', 'hand'], ['🐶', 'worried', 'The puppy cannot find his mummy.', 'the puppy', 'tell'],
+  ['🐹', 'sad', 'The hamster is hurt and needs a grown-up to help.', 'the hamster', 'tell'], ['🐰', 'sad', 'The bunny is hungry and has no snack.', 'the bunny', 'share']
 ];
 ICO.kind = () => s('svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' }, s('g', { transform: 'translate(0 20) scale(.6)' }, faceG('happy')), s('g', { transform: 'translate(40 20) scale(.6)' }, faceG('loved')),
   s('path', { d: 'M50 12 C38 4 34 20 50 30 C66 20 62 4 50 12Z', fill: '#e8567a' }));
@@ -7557,8 +8133,8 @@ game('feelings', 'Kind Friends', ICO.kind, (el, ctx) => {
   let fc = null;
   quiz(el, ctx, {
     showClass: 'show-fe',
-    round(show) {
-      const [who, feel, line, nm, act] = next(), others = sample(Object.keys(KIND).filter(k => k !== act), Math.max(1, S.choices - 1));
+    round(show, info) {
+      const [who, feel, line, nm, act] = next(), far = Object.keys(KIND).filter(k => k !== act && !(KIND_NEAR[act] || []).includes(k)), others = sample(far, Math.max(1, moreOpts(info) - 1));
       fc = h('div', { class: 'fe-big sm' }, faceSvg(feel, true));
       show.append(h('div', { class: 'fe-sc' }, h('div', { class: 'fe-row' }, emo(who), fc), h('p', { text: line })));
       return {
