@@ -818,14 +818,39 @@ if (Voice.ok) {
    nothing harsh, no buzzers, no losing noises.
    ===================================================================== */
 const Sound = {
-  ac: null, out: null,
-  init() {
-    if (this.ac) { if (this.ac.state !== 'running') this.ac.resume().catch(() => {}); return true; }   // iOS leaves it 'interrupted' after a lock
+  ac: null, out: null, stale: false, ran: false, madeAt: 0, base: null, gen: 0,
+  /* iOS can leave an audio context silent for good (after a lock, a call, an app switch or the voice talking): it says
+     'interrupted', or even 'running', and never plays again until the app is closed. resume() does not always bring it back,
+     so a context that has been interrupted, left in the background or stopped counting is thrown away and a new one is built. */
+  make() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return false;
-    try { this.ac = new AC(); } catch { return false; }
-    this.out = this.ac.createGain(); this.out.gain.value = S.volume; this.out.connect(this.ac.destination);
+    let ac; try { ac = new AC(); } catch { return false; }
+    const old = this.ac;
+    this.ac = ac; this.out = ac.createGain(); this.out.gain.value = S.volume; this.out.connect(ac.destination);
+    this.stale = false; this.ran = ac.state === 'running'; this.madeAt = performance.now(); this.base = null; this.gen++;
+    ac.onstatechange = () => {
+      if (this.ac !== ac) return;
+      if (ac.state === 'running') this.ran = true;
+      else if (ac.state === 'interrupted' || ac.state === 'closed' || this.ran) this.stale = true;   // it was playing, and now it is not
+    };
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    if (old) { old.onstatechange = null; try { old.close().catch(() => {}); } catch { /* already closed */ } }
     return true;
+  },
+  init() {
+    if (!this.ac) return this.make();
+    if (this.stale && performance.now() - this.madeAt > 1200) return this.make();
+    if (this.ac.state !== 'running') this.ac.resume().catch(() => {});
+    return true;
+  },
+  /* A context that says 'running' but whose clock has stopped is dead too. Checked once a second while the page is showing. */
+  probe() {
+    const ac = this.ac;
+    if (!ac || document.hidden || ac.state !== 'running') { this.base = null; return; }
+    const now = performance.now();
+    if (this.base && now - this.base.w > 800 && ac.currentTime - this.base.c < (now - this.base.w) / 1000 * .2) this.stale = true;
+    if (!this.base || now - this.base.w > 800) this.base = { w: now, c: ac.currentTime };
   },
   setVol(v) { if (this.out) this.out.gain.value = v; },
   get live() { return S.sound && !!this.ac; },
@@ -8873,7 +8898,13 @@ function applySettings(key) {
 /* ---------- little-hands guards ---------- */
 app.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('visibilitychange', () => { if (document.hidden) Voice.stop(); else if (started) { Sound.init(); Voice.refresh(); } });   // after a lock or app switch, try to wake the sound straight away
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { Voice.stop(); if (Sound.ac) Sound.stale = true; }   // anything that was in the background gets a fresh audio context at the next tap
+  else if (started) { Sound.init(); Voice.refresh(); }   // after a lock or app switch, try to wake the sound straight away
+});
+addEventListener('pageshow', e => { if (e.persisted && Sound.ac) Sound.stale = true; });
+document.addEventListener('freeze', () => { if (Sound.ac) Sound.stale = true; });
+setInterval(() => Sound.probe(), 1000);
 ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'].forEach(ev => addEventListener(ev, () => { if (started) Sound.init(); }, { capture: true, passive: true }));
 addEventListener('click', () => { if (started) Voice.unlock(); }, { capture: true, passive: true });
 
